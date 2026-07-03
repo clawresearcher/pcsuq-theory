@@ -1,0 +1,1651 @@
+rep,seed,alpha,method,method_label,n_boot_per_model,total_models,test_region,metric,value
+0,0,0.1,linear,linear only,50,50,calibration,gamma,8.828706480562687
+0,0,0.1,linear,linear only,50,50,in_dist,coverage,0.859
+0,0,0.1,linear,linear only,50,50,in_dist,avg_length,1.059079583986517
+0,0,0.1,linear,linear only,50,50,in_dist,median_length,1.0096400897479725
+0,0,0.1,linear,linear only,50,50,in_dist,interval_score,1.4380797016062814
+0,0,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21981341621186523
+0,0,0.1,linear,linear only,50,50,right_extrap,coverage,0.0405
+0,0,0.1,linear,linear only,50,50,right_extrap,avg_length,2.4517041007587412
+0,0,0.1,linear,linear only,50,50,right_extrap,median_length,2.4410129055768497
+0,0,0.1,linear,linear only,50,50,right_extrap,interval_score,72.43189778954422
+0,0,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.483416595206737
+0,0,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.630090539343655
+0,0,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8555
+0,0,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.022597462626353
+0,0,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8838761664811107
+0,0,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.440063300458041
+0,0,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20709747820554447
+0,0,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.074
+0,0,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,4.773982940118094
+0,0,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.373856726588457
+0,0,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,49.62868028859138
+0,0,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.921562544111466
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.9559913743287325
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.855
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.052112906514023
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0301586499297806
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.507541525480115
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21068411488423547
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.326
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.880227420046782
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.720955358762064
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,26.015134509170753
+0,0,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.372476417854882
+1,1,0.1,linear,linear only,50,50,calibration,gamma,9.144394745118916
+1,1,0.1,linear,linear only,50,50,in_dist,coverage,0.9195
+1,1,0.1,linear,linear only,50,50,in_dist,avg_length,1.209556310054677
+1,1,0.1,linear,linear only,50,50,in_dist,median_length,1.1180642696747376
+1,1,0.1,linear,linear only,50,50,in_dist,interval_score,1.39364012282232
+1,1,0.1,linear,linear only,50,50,in_dist,center_rmse,0.24012336350543315
+1,1,0.1,linear,linear only,50,50,right_extrap,coverage,0.076
+1,1,0.1,linear,linear only,50,50,right_extrap,avg_length,2.9180077428038813
+1,1,0.1,linear,linear only,50,50,right_extrap,median_length,2.8842063754839913
+1,1,0.1,linear,linear only,50,50,right_extrap,interval_score,68.46735415342663
+1,1,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.619681722575418
+1,1,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.828505443409085
+1,1,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.903
+1,1,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.12088891939335
+1,1,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9194973979177347
+1,1,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3489214034112105
+1,1,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22425356947507052
+1,1,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1275
+1,1,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.463491175578883
+1,1,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.995022300506861
+1,1,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,42.01175911160861
+1,1,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.016221846768618
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.670189471915364
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.933
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.36809413396751
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.2279298779327084
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5312595380940752
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22953308813097376
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.7645
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.986844182462227
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.719091918906155
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,9.715679514612733
+1,1,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.480024323468116
+2,2,0.1,linear,linear only,50,50,calibration,gamma,7.7805928234010935
+2,2,0.1,linear,linear only,50,50,in_dist,coverage,0.929
+2,2,0.1,linear,linear only,50,50,in_dist,avg_length,1.237279754966585
+2,2,0.1,linear,linear only,50,50,in_dist,median_length,1.2172037436516572
+2,2,0.1,linear,linear only,50,50,in_dist,interval_score,1.4076749742998427
+2,2,0.1,linear,linear only,50,50,in_dist,center_rmse,0.23445318441094057
+2,2,0.1,linear,linear only,50,50,right_extrap,coverage,0.0175
+2,2,0.1,linear,linear only,50,50,right_extrap,avg_length,2.175753538018178
+2,2,0.1,linear,linear only,50,50,right_extrap,median_length,2.1581682429681743
+2,2,0.1,linear,linear only,50,50,right_extrap,interval_score,78.24147088299245
+2,2,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.816678349975876
+2,2,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.313165450468659
+2,2,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.871
+2,2,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.0828479343259982
+2,2,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9122936658095406
+2,2,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3921602744723354
+2,2,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22225781579386325
+2,2,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.0355
+2,2,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.8027596677264395
+2,2,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.538821490554817
+2,2,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,58.277637035127775
+2,2,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.450703532593279
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.345009951852262
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.886
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0446239674271123
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9059884294559258
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.298511817314326
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.23121311153018814
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.1445
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.568636604924422
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.360399717560597
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,44.91915624912713
+2,2,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.758366182260223
+3,3,0.1,linear,linear only,50,50,calibration,gamma,9.851700504310429
+3,3,0.1,linear,linear only,50,50,in_dist,coverage,0.905
+3,3,0.1,linear,linear only,50,50,in_dist,avg_length,1.1552990238080822
+3,3,0.1,linear,linear only,50,50,in_dist,median_length,1.0820422754298906
+3,3,0.1,linear,linear only,50,50,in_dist,interval_score,1.3864222699019806
+3,3,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22698752414014833
+3,3,0.1,linear,linear only,50,50,right_extrap,coverage,0.0435
+3,3,0.1,linear,linear only,50,50,right_extrap,avg_length,2.8011447570332266
+3,3,0.1,linear,linear only,50,50,right_extrap,median_length,2.7911476997618623
+3,3,0.1,linear,linear only,50,50,right_extrap,interval_score,72.502292464996
+3,3,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.706592015945272
+3,3,0.1,quadratic,quadratic only,50,50,calibration,gamma,8.715461118146777
+3,3,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8955
+3,3,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2890304603243499
+3,3,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9667486646541134
+3,3,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5881607367394106
+3,3,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21976384860994588
+3,3,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.5125
+3,3,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.322430052022236
+3,3,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.971701389450631
+3,3,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,21.923855973389248
+3,3,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.986063001379157
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.27797466609627
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.886
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2104447119818642
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9905157652140617
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5468619936607086
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21713785890506182
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.759
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.978523902145433
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.679539028044889
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,10.369508221203828
+3,3,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.53085078993191
+4,4,0.1,linear,linear only,50,50,calibration,gamma,6.915089848451316
+4,4,0.1,linear,linear only,50,50,in_dist,coverage,0.873
+4,4,0.1,linear,linear only,50,50,in_dist,avg_length,1.1969671771977983
+4,4,0.1,linear,linear only,50,50,in_dist,median_length,1.1628832751742006
+4,4,0.1,linear,linear only,50,50,in_dist,interval_score,1.5546132617294475
+4,4,0.1,linear,linear only,50,50,in_dist,center_rmse,0.23782533451543392
+4,4,0.1,linear,linear only,50,50,right_extrap,coverage,0.0285
+4,4,0.1,linear,linear only,50,50,right_extrap,avg_length,2.828086492249161
+4,4,0.1,linear,linear only,50,50,right_extrap,median_length,2.825647634965317
+4,4,0.1,linear,linear only,50,50,right_extrap,interval_score,73.79947162076851
+4,4,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.202358135330939
+4,4,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.508187886327505
+4,4,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9195
+4,4,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2377000832601834
+4,4,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.0384499631655797
+4,4,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4174333962557628
+4,4,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.23590619396863188
+4,4,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.3705
+4,4,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.035321505393879
+4,4,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.605209829769165
+4,4,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,22.747868622749287
+4,4,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.177253925732076
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.781664561480284
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8955
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2884080268358216
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1365826827887664
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5637996022275806
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22060272926878358
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.7165
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.565608533556263
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.201537541267664
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,10.714071191283013
+4,4,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,4.87183844189572
+5,5,0.1,linear,linear only,50,50,calibration,gamma,10.52519677579403
+5,5,0.1,linear,linear only,50,50,in_dist,coverage,0.8995
+5,5,0.1,linear,linear only,50,50,in_dist,avg_length,1.15752215796814
+5,5,0.1,linear,linear only,50,50,in_dist,median_length,1.1309054869644815
+5,5,0.1,linear,linear only,50,50,in_dist,interval_score,1.4173509385950802
+5,5,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22123754133261106
+5,5,0.1,linear,linear only,50,50,right_extrap,coverage,0.047
+5,5,0.1,linear,linear only,50,50,right_extrap,avg_length,2.158960245167212
+5,5,0.1,linear,linear only,50,50,right_extrap,median_length,2.157793915582874
+5,5,0.1,linear,linear only,50,50,right_extrap,interval_score,73.74048964303515
+5,5,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.546507110844522
+5,5,0.1,quadratic,quadratic only,50,50,calibration,gamma,8.55192903894931
+5,5,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9155
+5,5,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.339851031882363
+5,5,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1435042369827415
+5,5,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5676471429092809
+5,5,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21037639516437465
+5,5,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.33
+5,5,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.110909763666492
+5,5,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.914780983141032
+5,5,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,30.13765499697127
+5,5,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.329956203360655
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,8.017089906148612
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9165
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2117284988937804
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0619677612202647
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4486440387173671
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2179452945625967
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.3925
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.519216569199129
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.465840198246439
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,25.810293684741392
+5,5,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.5081033910373405
+6,6,0.1,linear,linear only,50,50,calibration,gamma,9.02449522446841
+6,6,0.1,linear,linear only,50,50,in_dist,coverage,0.893
+6,6,0.1,linear,linear only,50,50,in_dist,avg_length,1.2192585966635734
+6,6,0.1,linear,linear only,50,50,in_dist,median_length,1.1588018777159044
+6,6,0.1,linear,linear only,50,50,in_dist,interval_score,1.471783006267779
+6,6,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21236438125362242
+6,6,0.1,linear,linear only,50,50,right_extrap,coverage,0.144
+6,6,0.1,linear,linear only,50,50,right_extrap,avg_length,2.751569083557231
+6,6,0.1,linear,linear only,50,50,right_extrap,median_length,2.77036325006351
+6,6,0.1,linear,linear only,50,50,right_extrap,interval_score,63.24052455603668
+6,6,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.4326645047597095
+6,6,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.801620261743665
+6,6,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8915
+6,6,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.113488755916072
+6,6,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9081522717143432
+6,6,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3733250269894013
+6,6,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21015672895996493
+6,6,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.2165
+6,6,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.903510214809745
+6,6,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.709503357027835
+6,6,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,36.94929079017341
+6,6,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.608157000310538
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.734489407390356
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9155
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2682855108648978
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1822511735159609
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.498406062387826
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.19833895675198848
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.692
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.388027737957572
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.036727754158973
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,10.808497488495783
+6,6,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.210348469812437
+7,7,0.1,linear,linear only,50,50,calibration,gamma,9.527722453698516
+7,7,0.1,linear,linear only,50,50,in_dist,coverage,0.919
+7,7,0.1,linear,linear only,50,50,in_dist,avg_length,1.2615584592019062
+7,7,0.1,linear,linear only,50,50,in_dist,median_length,1.1711932039828103
+7,7,0.1,linear,linear only,50,50,in_dist,interval_score,1.469316880385055
+7,7,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21794123911202412
+7,7,0.1,linear,linear only,50,50,right_extrap,coverage,0.0615
+7,7,0.1,linear,linear only,50,50,right_extrap,avg_length,2.93193149925258
+7,7,0.1,linear,linear only,50,50,right_extrap,median_length,2.895899717251165
+7,7,0.1,linear,linear only,50,50,right_extrap,interval_score,70.08342650253437
+7,7,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.364512169737509
+7,7,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.194540304131806
+7,7,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9095
+7,7,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1324738623527641
+7,7,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9886133448531104
+7,7,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3668934342915209
+7,7,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2109837906952326
+7,7,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1955
+7,7,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.809219712962728
+7,7,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.4997329742699765
+7,7,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,38.37212874986682
+7,7,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.884751744652268
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.335825463756919
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9035
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0800028000395006
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9480111205019217
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.3493097820493567
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21400499493158032
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.4615
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.690097531499828
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.447212042129661
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,18.965253144386143
+7,7,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.268756026624928
+8,8,0.1,linear,linear only,50,50,calibration,gamma,6.858492287807167
+8,8,0.1,linear,linear only,50,50,in_dist,coverage,0.917
+8,8,0.1,linear,linear only,50,50,in_dist,avg_length,1.2239165689751292
+8,8,0.1,linear,linear only,50,50,in_dist,median_length,1.1705653877386402
+8,8,0.1,linear,linear only,50,50,in_dist,interval_score,1.4262971214635762
+8,8,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22569673562696643
+8,8,0.1,linear,linear only,50,50,right_extrap,coverage,0.06
+8,8,0.1,linear,linear only,50,50,right_extrap,avg_length,3.0912930281449773
+8,8,0.1,linear,linear only,50,50,right_extrap,median_length,3.080935453823008
+8,8,0.1,linear,linear only,50,50,right_extrap,interval_score,72.11145990381199
+8,8,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.5489188622953645
+8,8,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.999555083923042
+8,8,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8885
+8,8,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1619700808407716
+8,8,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9739014244661093
+8,8,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4536932782587053
+8,8,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22710243573603325
+8,8,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.27
+8,8,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.354151312796774
+8,8,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.047696866624135
+8,8,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,35.61974562674641
+8,8,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.632137060533703
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.542120447382331
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8805
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1428768396799742
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9052237161568457
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4880022724027022
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21578611581083837
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.674
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.411675464818089
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.115848045918259
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,12.588164516745254
+8,8,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.346563896150093
+9,9,0.1,linear,linear only,50,50,calibration,gamma,8.812254372052848
+9,9,0.1,linear,linear only,50,50,in_dist,coverage,0.8975
+9,9,0.1,linear,linear only,50,50,in_dist,avg_length,1.2573337892910705
+9,9,0.1,linear,linear only,50,50,in_dist,median_length,1.1949811282928726
+9,9,0.1,linear,linear only,50,50,in_dist,interval_score,1.5149238182080653
+9,9,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2190637600028613
+9,9,0.1,linear,linear only,50,50,right_extrap,coverage,0.082
+9,9,0.1,linear,linear only,50,50,right_extrap,avg_length,2.7419685068100716
+9,9,0.1,linear,linear only,50,50,right_extrap,median_length,2.770931447351897
+9,9,0.1,linear,linear only,50,50,right_extrap,interval_score,66.88347832808417
+9,9,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.5630247982198755
+9,9,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.36609049513936
+9,9,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8985
+9,9,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2648257610446048
+9,9,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.2289346191422785
+9,9,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.535929903277059
+9,9,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21756606405002543
+9,9,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.198
+9,9,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.512945570052334
+9,9,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.162600041179034
+9,9,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,35.92325586443923
+9,9,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.721915206279363
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.472452154383063
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.886
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2244657357891169
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1537865447743454
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5412528818913238
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2139692495290697
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.695
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.474706724430325
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.204703773115915
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,11.171776752540824
+9,9,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.35232547367386
+10,10,0.1,linear,linear only,50,50,calibration,gamma,8.010061730630696
+10,10,0.1,linear,linear only,50,50,in_dist,coverage,0.882
+10,10,0.1,linear,linear only,50,50,in_dist,avg_length,1.0718807353769768
+10,10,0.1,linear,linear only,50,50,in_dist,median_length,1.0442065842893058
+10,10,0.1,linear,linear only,50,50,in_dist,interval_score,1.380710086483874
+10,10,0.1,linear,linear only,50,50,in_dist,center_rmse,0.23650411753600456
+10,10,0.1,linear,linear only,50,50,right_extrap,coverage,0.0545
+10,10,0.1,linear,linear only,50,50,right_extrap,avg_length,2.5158899431901474
+10,10,0.1,linear,linear only,50,50,right_extrap,median_length,2.52009059616997
+10,10,0.1,linear,linear only,50,50,right_extrap,interval_score,72.15838978647326
+10,10,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.804156080649649
+10,10,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.1191968861967325
+10,10,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8825
+10,10,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.092623033307087
+10,10,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8526535419816099
+10,10,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3816588501927758
+10,10,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22676772337009396
+10,10,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.169
+10,10,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.438404181138729
+10,10,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.194968773179283
+10,10,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,45.28940214815835
+10,10,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.527828225980445
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.492490325123072
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.902
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.124043232999194
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.8685441864403198
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.356931787005834
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2291016724748072
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.292
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.246411928183772
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.033936230713781
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,29.537641744376504
+10,10,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.7402865990621095
+11,11,0.1,linear,linear only,50,50,calibration,gamma,8.820688368752599
+11,11,0.1,linear,linear only,50,50,in_dist,coverage,0.937
+11,11,0.1,linear,linear only,50,50,in_dist,avg_length,1.2860075362841235
+11,11,0.1,linear,linear only,50,50,in_dist,median_length,1.1913243586012277
+11,11,0.1,linear,linear only,50,50,in_dist,interval_score,1.4320284257440448
+11,11,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22244877120494466
+11,11,0.1,linear,linear only,50,50,right_extrap,coverage,0.073
+11,11,0.1,linear,linear only,50,50,right_extrap,avg_length,3.028902268129712
+11,11,0.1,linear,linear only,50,50,right_extrap,median_length,3.0484363624650364
+11,11,0.1,linear,linear only,50,50,right_extrap,interval_score,72.94043308956222
+11,11,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.716343329958736
+11,11,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.676139920018613
+11,11,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.882
+11,11,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.032736011520848
+11,11,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9224692489970947
+11,11,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.356194470291917
+11,11,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2167217572053197
+11,11,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.142
+11,11,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.505268249678162
+11,11,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.379494711264373
+11,11,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,50.91758647348857
+11,11,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.4685672855331005
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.5582643346861005
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8935
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.101095475224693
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9533521131133255
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.377529857467026
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21785813818333463
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.1445
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.850046332239967
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.638234542066763
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,43.5636818895842
+11,11,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.671537858169352
+12,12,0.1,linear,linear only,50,50,calibration,gamma,8.081673014909029
+12,12,0.1,linear,linear only,50,50,in_dist,coverage,0.8945
+12,12,0.1,linear,linear only,50,50,in_dist,avg_length,1.1703714328297852
+12,12,0.1,linear,linear only,50,50,in_dist,median_length,1.1402055934133015
+12,12,0.1,linear,linear only,50,50,in_dist,interval_score,1.4582801359778441
+12,12,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22556578070702343
+12,12,0.1,linear,linear only,50,50,right_extrap,coverage,0.088
+12,12,0.1,linear,linear only,50,50,right_extrap,avg_length,2.876849616725055
+12,12,0.1,linear,linear only,50,50,right_extrap,median_length,2.877888788846671
+12,12,0.1,linear,linear only,50,50,right_extrap,interval_score,68.83924968891361
+12,12,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.457813797031998
+12,12,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.803023291751742
+12,12,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.912
+12,12,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.288176304108203
+12,12,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1007962161043783
+12,12,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5058854892637983
+12,12,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21949204506921494
+12,12,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.3205
+12,12,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.210431533755731
+12,12,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.994683150229462
+12,12,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,26.099358054041033
+12,12,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.566749426482844
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.3161036260426044
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9155
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.338089497948474
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.2128313530581443
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5497651270820247
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2158298062096679
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.8925
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.857307061951217
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.495844000598367
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,7.498253761772212
+12,12,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.287677754423533
+13,13,0.1,linear,linear only,50,50,calibration,gamma,6.337188486941159
+13,13,0.1,linear,linear only,50,50,in_dist,coverage,0.851
+13,13,0.1,linear,linear only,50,50,in_dist,avg_length,1.051259629529491
+13,13,0.1,linear,linear only,50,50,in_dist,median_length,1.001371953826791
+13,13,0.1,linear,linear only,50,50,in_dist,interval_score,1.455337956008765
+13,13,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22664646847515224
+13,13,0.1,linear,linear only,50,50,right_extrap,coverage,0.047
+13,13,0.1,linear,linear only,50,50,right_extrap,avg_length,2.349581368203415
+13,13,0.1,linear,linear only,50,50,right_extrap,median_length,2.350141943053729
+13,13,0.1,linear,linear only,50,50,right_extrap,interval_score,70.31125458018536
+13,13,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.437348233710492
+13,13,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.794725728221238
+13,13,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8575
+13,13,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1527798162674918
+13,13,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9117348272517068
+13,13,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5445795792379886
+13,13,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21212773404420784
+13,13,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.103
+13,13,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.578389072252307
+13,13,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.3038675689930725
+13,13,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,40.95286646223236
+13,13,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.020024639549986
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.5217802338302135
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.78
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,0.9367098565926416
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.7663572035781654
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5830198641578728
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2193527736154948
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.145
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,3.944030293544466
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,3.7109826183586523
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,41.65755667312492
+13,13,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.321824134890055
+14,14,0.1,linear,linear only,50,50,calibration,gamma,7.186079326085746
+14,14,0.1,linear,linear only,50,50,in_dist,coverage,0.8585
+14,14,0.1,linear,linear only,50,50,in_dist,avg_length,1.0208628164239542
+14,14,0.1,linear,linear only,50,50,in_dist,median_length,0.9680702481656397
+14,14,0.1,linear,linear only,50,50,in_dist,interval_score,1.4093382345449086
+14,14,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2346213519737537
+14,14,0.1,linear,linear only,50,50,right_extrap,coverage,0.0615
+14,14,0.1,linear,linear only,50,50,right_extrap,avg_length,2.3189191641668723
+14,14,0.1,linear,linear only,50,50,right_extrap,median_length,2.3309334741724457
+14,14,0.1,linear,linear only,50,50,right_extrap,interval_score,70.90475252001272
+14,14,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.606502808262112
+14,14,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.7223859475925565
+14,14,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.876
+14,14,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.0904309983426708
+14,14,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9062730741604388
+14,14,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.445203160314546
+14,14,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22754633477154892
+14,14,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1105
+14,14,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.314155390800837
+14,14,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.125249262516627
+14,14,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,47.56141376259584
+14,14,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.426384749385566
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.245847325772047
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.889
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1274303624826143
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9904706780713133
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4076159544788025
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.23015395430792626
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.243
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.181225987611686
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.979964359253274
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,36.627671036317906
+14,14,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.556749820138558
+15,15,0.1,linear,linear only,50,50,calibration,gamma,7.2211699625477195
+15,15,0.1,linear,linear only,50,50,in_dist,coverage,0.903
+15,15,0.1,linear,linear only,50,50,in_dist,avg_length,1.2462353746526085
+15,15,0.1,linear,linear only,50,50,in_dist,median_length,1.1935280251589275
+15,15,0.1,linear,linear only,50,50,in_dist,interval_score,1.5104815095471473
+15,15,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21505534014125255
+15,15,0.1,linear,linear only,50,50,right_extrap,coverage,0.0795
+15,15,0.1,linear,linear only,50,50,right_extrap,avg_length,2.7162760480200596
+15,15,0.1,linear,linear only,50,50,right_extrap,median_length,2.7047351678997984
+15,15,0.1,linear,linear only,50,50,right_extrap,interval_score,69.88560784557312
+15,15,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.531660767388046
+15,15,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.0482499012723565
+15,15,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.887
+15,15,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2865464877905404
+15,15,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9926001395562163
+15,15,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.62757737631711
+15,15,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2093532508529137
+15,15,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.246
+15,15,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.562416383697754
+15,15,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.325822456691727
+15,15,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,34.76587578670919
+15,15,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.677951898314146
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.725615001283586
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8855
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2271621862861577
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0492278513697866
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.554513248413046
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.19933620708304517
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.6055
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.195455956016903
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.868863364419978
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,11.918739561645983
+15,15,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.334258725813855
+16,16,0.1,linear,linear only,50,50,calibration,gamma,9.252014962024987
+16,16,0.1,linear,linear only,50,50,in_dist,coverage,0.925
+16,16,0.1,linear,linear only,50,50,in_dist,avg_length,1.2606702231909501
+16,16,0.1,linear,linear only,50,50,in_dist,median_length,1.2060089917820243
+16,16,0.1,linear,linear only,50,50,in_dist,interval_score,1.4338311457336868
+16,16,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21785000884184666
+16,16,0.1,linear,linear only,50,50,right_extrap,coverage,0.057
+16,16,0.1,linear,linear only,50,50,right_extrap,avg_length,2.5052307760748334
+16,16,0.1,linear,linear only,50,50,right_extrap,median_length,2.478579490383865
+16,16,0.1,linear,linear only,50,50,right_extrap,interval_score,73.8177484603739
+16,16,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.630844848310598
+16,16,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.306854344904423
+16,16,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.893
+16,16,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1412778400598633
+16,16,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9726446590671276
+16,16,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4333351449417433
+16,16,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2131736431142976
+16,16,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.225
+16,16,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,4.819064967549522
+16,16,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.428730361411166
+16,16,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,36.81337440361784
+16,16,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.763865827459632
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.046286441385746
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8795
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1294440797566168
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0525100285453735
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.497895083206097
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20525881180589703
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.5405
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.064818747131876
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.6724935688271145
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,16.3856552991677
+16,16,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.381520956301794
+17,17,0.1,linear,linear only,50,50,calibration,gamma,9.151887185871601
+17,17,0.1,linear,linear only,50,50,in_dist,coverage,0.8845
+17,17,0.1,linear,linear only,50,50,in_dist,avg_length,1.2275830925912055
+17,17,0.1,linear,linear only,50,50,in_dist,median_length,1.1237411610070658
+17,17,0.1,linear,linear only,50,50,in_dist,interval_score,1.522384149727368
+17,17,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2308036918986924
+17,17,0.1,linear,linear only,50,50,right_extrap,coverage,0.05
+17,17,0.1,linear,linear only,50,50,right_extrap,avg_length,2.9683623399263435
+17,17,0.1,linear,linear only,50,50,right_extrap,median_length,2.977492247301695
+17,17,0.1,linear,linear only,50,50,right_extrap,interval_score,71.63198480857793
+17,17,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.611488476598945
+17,17,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.4164376873523
+17,17,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.856
+17,17,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2413378957477943
+17,17,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9396593009386611
+17,17,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.6702775256598839
+17,17,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2293891639172755
+17,17,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.278
+17,17,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.229418111738863
+17,17,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.996385512901714
+17,17,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,37.54900991490853
+17,17,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.598221814299025
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.71903813816607
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8605
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.182919256573115
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0040476714597508
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.58237248048887
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.23034158367474802
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.1415
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.711775279050728
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.460286931738919
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,46.024664709177294
+17,17,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.607596101047061
+18,18,0.1,linear,linear only,50,50,calibration,gamma,11.789900864474475
+18,18,0.1,linear,linear only,50,50,in_dist,coverage,0.919
+18,18,0.1,linear,linear only,50,50,in_dist,avg_length,1.6632659588794223
+18,18,0.1,linear,linear only,50,50,in_dist,median_length,1.580826179085311
+18,18,0.1,linear,linear only,50,50,in_dist,interval_score,1.903941082853878
+18,18,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2116331949069434
+18,18,0.1,linear,linear only,50,50,right_extrap,coverage,0.1475
+18,18,0.1,linear,linear only,50,50,right_extrap,avg_length,4.355371745111346
+18,18,0.1,linear,linear only,50,50,right_extrap,median_length,4.346466101859551
+18,18,0.1,linear,linear only,50,50,right_extrap,interval_score,61.3885098944139
+18,18,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.603517745156537
+18,18,0.1,quadratic,quadratic only,50,50,calibration,gamma,9.77484367415309
+18,18,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9225
+18,18,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.6301670151165149
+18,18,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.2912819261486381
+18,18,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.8495705441616574
+18,18,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2241694154890221
+18,18,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.985
+18,18,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,10.079758822026095
+18,18,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,9.79031884364796
+18,18,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,10.133694210893344
+18,18,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.546139693068584
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.975305366329849
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.922
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.4564334612390943
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.34399822467842
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6874050196115404
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20960447508389166
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,1.0
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,9.79359033877873
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,9.34823252669692
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,9.79359033877873
+18,18,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.205519659819982
+19,19,0.1,linear,linear only,50,50,calibration,gamma,10.449882534332573
+19,19,0.1,linear,linear only,50,50,in_dist,coverage,0.938
+19,19,0.1,linear,linear only,50,50,in_dist,avg_length,1.566397896685291
+19,19,0.1,linear,linear only,50,50,in_dist,median_length,1.436144558337234
+19,19,0.1,linear,linear only,50,50,in_dist,interval_score,1.7296052513125988
+19,19,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22598703132382036
+19,19,0.1,linear,linear only,50,50,right_extrap,coverage,0.2085
+19,19,0.1,linear,linear only,50,50,right_extrap,avg_length,3.508156368382486
+19,19,0.1,linear,linear only,50,50,right_extrap,median_length,3.5059566197035297
+19,19,0.1,linear,linear only,50,50,right_extrap,interval_score,58.4790975434127
+19,19,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.571986734541127
+19,19,0.1,quadratic,quadratic only,50,50,calibration,gamma,9.379913056269288
+19,19,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9505
+19,19,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.5727496367303273
+19,19,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.3427104289883756
+19,19,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.686793284296966
+19,19,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2195853617775679
+19,19,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.6255
+19,19,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.9485912313432365
+19,19,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,7.7434358607016875
+19,19,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,18.124884929359318
+19,19,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.037957470604445
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,8.027792196720839
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9415
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.4917697296381633
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.299476975849431
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6623592588876723
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21930731341372772
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.8745
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,7.4136521749636435
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,7.141258100550443
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,8.415169524513244
+19,19,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.4253229731365415
+20,20,0.1,linear,linear only,50,50,calibration,gamma,8.727238941006362
+20,20,0.1,linear,linear only,50,50,in_dist,coverage,0.924
+20,20,0.1,linear,linear only,50,50,in_dist,avg_length,1.4327432399904387
+20,20,0.1,linear,linear only,50,50,in_dist,median_length,1.357201039424254
+20,20,0.1,linear,linear only,50,50,in_dist,interval_score,1.6233875875792445
+20,20,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2162837780781681
+20,20,0.1,linear,linear only,50,50,right_extrap,coverage,0.113
+20,20,0.1,linear,linear only,50,50,right_extrap,avg_length,3.9669878114438655
+20,20,0.1,linear,linear only,50,50,right_extrap,median_length,3.970344852722778
+20,20,0.1,linear,linear only,50,50,right_extrap,interval_score,64.05137715986154
+20,20,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.56510674097262
+20,20,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.634272051975131
+20,20,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.935
+20,20,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.4929206350712112
+20,20,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1959612715496806
+20,20,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.6605525595888169
+20,20,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21334177623564407
+20,20,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.6375
+20,20,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.249923367036939
+20,20,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,7.0504031037603845
+20,20,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,15.068973512856072
+20,20,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.295198532175137
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.40060056746006
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.945
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.4888160239306505
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.2119188844055162
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6285238644798736
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21534595828529648
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.593
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.566457490097327
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.26978644196241
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,14.968521623082928
+20,20,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.509660933694609
+21,21,0.1,linear,linear only,50,50,calibration,gamma,7.0927108423784375
+21,21,0.1,linear,linear only,50,50,in_dist,coverage,0.9105
+21,21,0.1,linear,linear only,50,50,in_dist,avg_length,1.2415405215831452
+21,21,0.1,linear,linear only,50,50,in_dist,median_length,1.207382931633894
+21,21,0.1,linear,linear only,50,50,in_dist,interval_score,1.4551761529080356
+21,21,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2346450255662242
+21,21,0.1,linear,linear only,50,50,right_extrap,coverage,0.1105
+21,21,0.1,linear,linear only,50,50,right_extrap,avg_length,3.013921004858993
+21,21,0.1,linear,linear only,50,50,right_extrap,median_length,2.9632473524433554
+21,21,0.1,linear,linear only,50,50,right_extrap,interval_score,64.08271366295386
+21,21,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.438148048743709
+21,21,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.35552616417408
+21,21,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.884
+21,21,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.171257801999352
+21,21,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.0152578818845726
+21,21,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4626707544130244
+21,21,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22427936838461576
+21,21,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.2765
+21,21,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.5992033792538045
+21,21,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.283289369026946
+21,21,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,39.77921745691165
+21,21,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.882964857496734
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.1451064217835665
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9215
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.387985300260763
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1859116220110049
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5762438002070984
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22764772509205206
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.702
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.479576967129678
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.974107996254983
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,10.470769486177792
+21,21,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.3548433801366935
+22,22,0.1,linear,linear only,50,50,calibration,gamma,8.466982456855476
+22,22,0.1,linear,linear only,50,50,in_dist,coverage,0.892
+22,22,0.1,linear,linear only,50,50,in_dist,avg_length,1.1673268596053499
+22,22,0.1,linear,linear only,50,50,in_dist,median_length,1.0954598310248238
+22,22,0.1,linear,linear only,50,50,in_dist,interval_score,1.4778061582686932
+22,22,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21091063863834256
+22,22,0.1,linear,linear only,50,50,right_extrap,coverage,0.029
+22,22,0.1,linear,linear only,50,50,right_extrap,avg_length,2.577229901453824
+22,22,0.1,linear,linear only,50,50,right_extrap,median_length,2.575359739812101
+22,22,0.1,linear,linear only,50,50,right_extrap,interval_score,72.2619264025926
+22,22,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.590377494211541
+22,22,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.436378428712487
+22,22,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.894
+22,22,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1817863331146803
+22,22,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9772701366293068
+22,22,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.441373815950823
+22,22,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2105861828255163
+22,22,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.2295
+22,22,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.966123392025034
+22,22,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.7927398566143875
+22,22,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,38.16321984915478
+22,22,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.779574150318749
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.679814965464175
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.916
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.257136785198197
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0343862853292745
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4732743791837675
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20483976452274114
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.811
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.855927348758118
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.575200956184531
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,8.411684415820178
+22,22,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.421766272619
+23,23,0.1,linear,linear only,50,50,calibration,gamma,8.230236959643662
+23,23,0.1,linear,linear only,50,50,in_dist,coverage,0.857
+23,23,0.1,linear,linear only,50,50,in_dist,avg_length,1.1867202388601763
+23,23,0.1,linear,linear only,50,50,in_dist,median_length,1.091608326723457
+23,23,0.1,linear,linear only,50,50,in_dist,interval_score,1.5567885283325649
+23,23,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21546257786145898
+23,23,0.1,linear,linear only,50,50,right_extrap,coverage,0.102
+23,23,0.1,linear,linear only,50,50,right_extrap,avg_length,2.887952440788898
+23,23,0.1,linear,linear only,50,50,right_extrap,median_length,2.9148837996880825
+23,23,0.1,linear,linear only,50,50,right_extrap,interval_score,64.9615298760486
+23,23,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.416560787690418
+23,23,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.196177792735398
+23,23,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.903
+23,23,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2484778843288613
+23,23,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.099236640571657
+23,23,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5036028524862897
+23,23,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20768405780974117
+23,23,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.236
+23,23,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.712628925236605
+23,23,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.6283924890771715
+23,23,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,43.01517066849053
+23,23,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.63522963206825
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.585450963117182
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8675
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2063302775710172
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0404626260462269
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6234402743499536
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20699062059449885
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.639
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.215096256875455
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.952474183052569
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,12.693151261084594
+23,23,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.276583402329516
+24,24,0.1,linear,linear only,50,50,calibration,gamma,8.763705626130104
+24,24,0.1,linear,linear only,50,50,in_dist,coverage,0.9115
+24,24,0.1,linear,linear only,50,50,in_dist,avg_length,1.3029578208827897
+24,24,0.1,linear,linear only,50,50,in_dist,median_length,1.2496526902867688
+24,24,0.1,linear,linear only,50,50,in_dist,interval_score,1.5399959309157703
+24,24,0.1,linear,linear only,50,50,in_dist,center_rmse,0.24991100707750247
+24,24,0.1,linear,linear only,50,50,right_extrap,coverage,0.0175
+24,24,0.1,linear,linear only,50,50,right_extrap,avg_length,2.6301878579816504
+24,24,0.1,linear,linear only,50,50,right_extrap,median_length,2.6240212729996264
+24,24,0.1,linear,linear only,50,50,right_extrap,interval_score,74.81965835714792
+24,24,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.833440160758738
+24,24,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.97617781162262
+24,24,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9325
+24,24,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.4952483392894047
+24,24,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1904324247625702
+24,24,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.6650061191771197
+24,24,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.255515197487307
+24,24,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.0735
+24,24,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.282645156667572
+24,24,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.8961238479735165
+24,24,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,48.36110836040261
+24,24,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,6.039854169542969
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.769714688882232
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9095
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.3588801137719577
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1381366545677036
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6133003229138954
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2497026797104243
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.0175
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.344599872965037
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.1220549414040235
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,74.23758917366379
+24,24,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.879935339541369
+25,25,0.1,linear,linear only,50,50,calibration,gamma,9.37609845213592
+25,25,0.1,linear,linear only,50,50,in_dist,coverage,0.9295
+25,25,0.1,linear,linear only,50,50,in_dist,avg_length,1.362514023713326
+25,25,0.1,linear,linear only,50,50,in_dist,median_length,1.3043282342300033
+25,25,0.1,linear,linear only,50,50,in_dist,interval_score,1.5536189768868416
+25,25,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2326363816092814
+25,25,0.1,linear,linear only,50,50,right_extrap,coverage,0.1465
+25,25,0.1,linear,linear only,50,50,right_extrap,avg_length,3.024700099884657
+25,25,0.1,linear,linear only,50,50,right_extrap,median_length,2.9908963326616567
+25,25,0.1,linear,linear only,50,50,right_extrap,interval_score,63.10817238749698
+25,25,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.309004541120363
+25,25,0.1,quadratic,quadratic only,50,50,calibration,gamma,8.249403949826956
+25,25,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9335
+25,25,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.5754229435025309
+25,25,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.374409805504589
+25,25,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.7603749487832583
+25,25,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22448616883806063
+25,25,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.6895
+25,25,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.804627671303597
+25,25,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,7.300307773767148
+25,25,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,13.533636290834497
+25,25,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.928302035969636
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.994444183073938
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.938
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.5692368260726643
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.3364325404340733
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.7603706779853554
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2277699998731925
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.962
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,7.5420164613480365
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,7.129240703591862
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,7.665331079303147
+25,25,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.2219330872984875
+26,26,0.1,linear,linear only,50,50,calibration,gamma,7.9886748269200325
+26,26,0.1,linear,linear only,50,50,in_dist,coverage,0.8635
+26,26,0.1,linear,linear only,50,50,in_dist,avg_length,1.1461879449265895
+26,26,0.1,linear,linear only,50,50,in_dist,median_length,1.0840243317731584
+26,26,0.1,linear,linear only,50,50,in_dist,interval_score,1.5404970504118292
+26,26,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22240582187223598
+26,26,0.1,linear,linear only,50,50,right_extrap,coverage,0.1055
+26,26,0.1,linear,linear only,50,50,right_extrap,avg_length,2.757991033736235
+26,26,0.1,linear,linear only,50,50,right_extrap,median_length,2.7608495160088546
+26,26,0.1,linear,linear only,50,50,right_extrap,interval_score,69.15044945256264
+26,26,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.717033592842859
+26,26,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.559825531207025
+26,26,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.882
+26,26,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.221984911246122
+26,26,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9401044848701803
+26,26,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5566860902303377
+26,26,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21287495217160995
+26,26,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1745
+26,26,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.911663765085539
+26,26,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.638661876328436
+26,26,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,45.91415909187424
+26,26,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.266133999215937
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.7717497162520885
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.856
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0835174867210622
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9117108603996275
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5079753789894752
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21976387667033093
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.3835
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.219554658633186
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.059747840222617
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,25.40397648505079
+26,26,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.637995447575078
+27,27,0.1,linear,linear only,50,50,calibration,gamma,9.776014106348157
+27,27,0.1,linear,linear only,50,50,in_dist,coverage,0.953
+27,27,0.1,linear,linear only,50,50,in_dist,avg_length,1.3612357805641522
+27,27,0.1,linear,linear only,50,50,in_dist,median_length,1.2688218711035848
+27,27,0.1,linear,linear only,50,50,in_dist,interval_score,1.4698515836674024
+27,27,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2286064899914417
+27,27,0.1,linear,linear only,50,50,right_extrap,coverage,0.1205
+27,27,0.1,linear,linear only,50,50,right_extrap,avg_length,3.220412048162114
+27,27,0.1,linear,linear only,50,50,right_extrap,median_length,3.2238845246546957
+27,27,0.1,linear,linear only,50,50,right_extrap,interval_score,66.12682239588665
+27,27,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.464853007716588
+27,27,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.866319073364139
+27,27,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9105
+27,27,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.3166247067403027
+27,27,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1789750281109317
+27,27,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5514391174092481
+27,27,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21355309756664678
+27,27,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.4055
+27,27,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.153219109047348
+27,27,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.038079750908224
+27,27,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,27.36059049230074
+27,27,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.052292666822209
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.104030912742019
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.907
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.253075815285131
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1112975603087176
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4969786193687167
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22122605637641038
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.4855
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.813834208256545
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.650698555871005
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,19.763446672930353
+27,27,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.349992092845496
+28,28,0.1,linear,linear only,50,50,calibration,gamma,9.953654638491571
+28,28,0.1,linear,linear only,50,50,in_dist,coverage,0.927
+28,28,0.1,linear,linear only,50,50,in_dist,avg_length,1.5388152344424535
+28,28,0.1,linear,linear only,50,50,in_dist,median_length,1.4496998660584337
+28,28,0.1,linear,linear only,50,50,in_dist,interval_score,1.7278700637898914
+28,28,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2170247901607535
+28,28,0.1,linear,linear only,50,50,right_extrap,coverage,0.091
+28,28,0.1,linear,linear only,50,50,right_extrap,avg_length,3.4306940871185745
+28,28,0.1,linear,linear only,50,50,right_extrap,median_length,3.431934313052378
+28,28,0.1,linear,linear only,50,50,right_extrap,interval_score,66.16380780560516
+28,28,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.487222553852928
+28,28,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.570482232607901
+28,28,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9175
+28,28,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.218483742447851
+28,28,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1507888857100288
+28,28,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.459958117668472
+28,28,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22217342086941255
+28,28,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.401
+28,28,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.095194335584445
+28,28,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.866714276377651
+28,28,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,25.326573176603592
+28,28,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.668190287868187
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.369074521586299
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.918
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.326733193951591
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.230540719703734
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5640937490416627
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21187711391330064
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.8065
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.8323320442248985
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.606552767955323
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,9.009338639361602
+28,28,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.325666553736178
+29,29,0.1,linear,linear only,50,50,calibration,gamma,8.646850345656276
+29,29,0.1,linear,linear only,50,50,in_dist,coverage,0.8885
+29,29,0.1,linear,linear only,50,50,in_dist,avg_length,1.1568301047181084
+29,29,0.1,linear,linear only,50,50,in_dist,median_length,1.1322124130966502
+29,29,0.1,linear,linear only,50,50,in_dist,interval_score,1.4506962964218317
+29,29,0.1,linear,linear only,50,50,in_dist,center_rmse,0.23499393647360756
+29,29,0.1,linear,linear only,50,50,right_extrap,coverage,0.0955
+29,29,0.1,linear,linear only,50,50,right_extrap,avg_length,2.7425914711056043
+29,29,0.1,linear,linear only,50,50,right_extrap,median_length,2.7204698280162596
+29,29,0.1,linear,linear only,50,50,right_extrap,interval_score,66.20042327019182
+29,29,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.291333395770641
+29,29,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.040931778028607
+29,29,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8725
+29,29,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1800955456022144
+29,29,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9922303694833338
+29,29,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5655225592130793
+29,29,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22026102558677393
+29,29,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1725
+29,29,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,4.72489026141414
+29,29,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.451353846211026
+29,29,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,46.97413798210783
+29,29,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.983763282066186
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.591782609932125
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.868
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1065736096203422
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9340424661082857
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4984253505876655
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22528791894562267
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.259
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.351293861821463
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.1135201102044014
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,32.80603411381055
+29,29,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.232615071854256
+30,30,0.1,linear,linear only,50,50,calibration,gamma,8.762835710309446
+30,30,0.1,linear,linear only,50,50,in_dist,coverage,0.8945
+30,30,0.1,linear,linear only,50,50,in_dist,avg_length,1.183574961555201
+30,30,0.1,linear,linear only,50,50,in_dist,median_length,1.0956006861177592
+30,30,0.1,linear,linear only,50,50,in_dist,interval_score,1.4532226441064777
+30,30,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22628155962318106
+30,30,0.1,linear,linear only,50,50,right_extrap,coverage,0.147
+30,30,0.1,linear,linear only,50,50,right_extrap,avg_length,2.8889403387117705
+30,30,0.1,linear,linear only,50,50,right_extrap,median_length,2.8814269235026373
+30,30,0.1,linear,linear only,50,50,right_extrap,interval_score,60.868605069882776
+30,30,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.4111789954843905
+30,30,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.457996999844909
+30,30,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9035
+30,30,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2739376377854188
+30,30,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.109369685758061
+30,30,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.529630289629753
+30,30,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.24355331862097596
+30,30,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.4395
+30,30,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.722649399264854
+30,30,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.294438013651724
+30,30,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,19.180968146921902
+30,30,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.54538106138484
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.2309970166534185
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8925
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.344641706392301
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1736744293843406
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.644831724199869
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21283473348601367
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.681
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.297342332629205
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.972828420239721
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,10.778800958560423
+30,30,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.186409373436056
+31,31,0.1,linear,linear only,50,50,calibration,gamma,6.883419330231845
+31,31,0.1,linear,linear only,50,50,in_dist,coverage,0.902
+31,31,0.1,linear,linear only,50,50,in_dist,avg_length,1.1104976180680046
+31,31,0.1,linear,linear only,50,50,in_dist,median_length,1.0665592163506896
+31,31,0.1,linear,linear only,50,50,in_dist,interval_score,1.3398796175607495
+31,31,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22256947478010514
+31,31,0.1,linear,linear only,50,50,right_extrap,coverage,0.0375
+31,31,0.1,linear,linear only,50,50,right_extrap,avg_length,2.4404988173403335
+31,31,0.1,linear,linear only,50,50,right_extrap,median_length,2.4235348563801895
+31,31,0.1,linear,linear only,50,50,right_extrap,interval_score,71.90761717869458
+31,31,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.386043180914991
+31,31,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.5436075469478965
+31,31,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.878
+31,31,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.099259254850503
+31,31,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8779491355931093
+31,31,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.450293581314163
+31,31,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21531429952026648
+31,31,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.242
+31,31,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.120613930520305
+31,31,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.764449698080547
+31,31,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,34.11913299381062
+31,31,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.6111296694696575
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.362597733736038
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.857
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0175794753499803
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.8514306441163283
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4363006149430848
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21172017677254557
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.448
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.083546695454159
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.863236005930312
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,21.33113195069213
+31,31,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.253624727568954
+32,32,0.1,linear,linear only,50,50,calibration,gamma,9.090368785895407
+32,32,0.1,linear,linear only,50,50,in_dist,coverage,0.905
+32,32,0.1,linear,linear only,50,50,in_dist,avg_length,1.3203816573982416
+32,32,0.1,linear,linear only,50,50,in_dist,median_length,1.2827758755128948
+32,32,0.1,linear,linear only,50,50,in_dist,interval_score,1.606083548765061
+32,32,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22022649471228034
+32,32,0.1,linear,linear only,50,50,right_extrap,coverage,0.0915
+32,32,0.1,linear,linear only,50,50,right_extrap,avg_length,2.742754693746943
+32,32,0.1,linear,linear only,50,50,right_extrap,median_length,2.7331744520551675
+32,32,0.1,linear,linear only,50,50,right_extrap,interval_score,68.4384089920148
+32,32,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.321491737403165
+32,32,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.0632937317714095
+32,32,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8865
+32,32,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2766050164263316
+32,32,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.06821457308149
+32,32,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.600998022286008
+32,32,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2154924163341897
+32,32,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1865
+32,32,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.172764324362555
+32,32,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.919367360739199
+32,32,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,37.58631898016378
+32,32,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.231761644888405
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.545099632814527
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2727579425731914
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.058631551612884
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5681396307015671
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21805829316805805
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.1335
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.684014744402602
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.397567744358129
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,42.473681488502024
+32,32,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.291148600500117
+33,33,0.1,linear,linear only,50,50,calibration,gamma,7.083892594091594
+33,33,0.1,linear,linear only,50,50,in_dist,coverage,0.898
+33,33,0.1,linear,linear only,50,50,in_dist,avg_length,1.1703547952024291
+33,33,0.1,linear,linear only,50,50,in_dist,median_length,1.1388523621793807
+33,33,0.1,linear,linear only,50,50,in_dist,interval_score,1.4522988412259543
+33,33,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21341866327452153
+33,33,0.1,linear,linear only,50,50,right_extrap,coverage,0.0185
+33,33,0.1,linear,linear only,50,50,right_extrap,avg_length,2.4964560598985344
+33,33,0.1,linear,linear only,50,50,right_extrap,median_length,2.4821950041794065
+33,33,0.1,linear,linear only,50,50,right_extrap,interval_score,79.34105088656233
+33,33,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.67038159148333
+33,33,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.56013036519289
+33,33,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8925
+33,33,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2388607192890395
+33,33,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.0506334671473658
+33,33,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5448693359706274
+33,33,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20315426358727803
+33,33,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1
+33,33,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.82573011430004
+33,33,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.523939994382778
+33,33,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,50.78249568328362
+33,33,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.981995518666551
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.625083769671619
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8945
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2399356876439496
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.098090545947206
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5385265216843262
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20838734780120888
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.5565
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.434979581193156
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.1419535203341535
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,14.734201579632556
+33,33,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.5668892343460845
+34,34,0.1,linear,linear only,50,50,calibration,gamma,8.16492628492415
+34,34,0.1,linear,linear only,50,50,in_dist,coverage,0.9045
+34,34,0.1,linear,linear only,50,50,in_dist,avg_length,1.2534300728512835
+34,34,0.1,linear,linear only,50,50,in_dist,median_length,1.1846801588804268
+34,34,0.1,linear,linear only,50,50,in_dist,interval_score,1.5123350318182365
+34,34,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22379918276094735
+34,34,0.1,linear,linear only,50,50,right_extrap,coverage,0.0905
+34,34,0.1,linear,linear only,50,50,right_extrap,avg_length,2.594996524347259
+34,34,0.1,linear,linear only,50,50,right_extrap,median_length,2.589001693298849
+34,34,0.1,linear,linear only,50,50,right_extrap,interval_score,67.39129777090568
+34,34,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.4639728797966
+34,34,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.694056202657521
+34,34,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.94
+34,34,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.3302787642723521
+34,34,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.0736258620547052
+34,34,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4460845580745922
+34,34,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21597455797682777
+34,34,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1445
+34,34,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.138094167754458
+34,34,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.929664412764295
+34,34,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,49.64136587873646
+34,34,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.077763484389684
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.545330035500228
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.922
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2565255951149434
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0600015010107864
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4385417527902495
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21802220231185154
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.204
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.754322192720103
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.516884369861533
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,33.29175353336522
+34,34,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.356815157538591
+35,35,0.1,linear,linear only,50,50,calibration,gamma,7.7608983013778925
+35,35,0.1,linear,linear only,50,50,in_dist,coverage,0.8475
+35,35,0.1,linear,linear only,50,50,in_dist,avg_length,1.0980400383986875
+35,35,0.1,linear,linear only,50,50,in_dist,median_length,1.100501036381448
+35,35,0.1,linear,linear only,50,50,in_dist,interval_score,1.581139085386644
+35,35,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22212699985480183
+35,35,0.1,linear,linear only,50,50,right_extrap,coverage,0.0455
+35,35,0.1,linear,linear only,50,50,right_extrap,avg_length,2.2486983530478954
+35,35,0.1,linear,linear only,50,50,right_extrap,median_length,2.221558454985005
+35,35,0.1,linear,linear only,50,50,right_extrap,interval_score,70.83199780464935
+35,35,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.306758959174145
+35,35,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.589285439811647
+35,35,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.869
+35,35,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.0877256215978433
+35,35,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9311187981507834
+35,35,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4525713033504073
+35,35,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2074565440906502
+35,35,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.0695
+35,35,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,4.359810982605754
+35,35,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,4.039393656296182
+35,35,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,53.81792376888361
+35,35,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.7760451826894395
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.6177206533029675
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.868
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0537775614338458
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9506969993384957
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4256989228052954
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2125623935783815
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.2085
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.480116646892159
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.232690507657415
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,29.372907025460712
+35,35,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.195734447615062
+36,36,0.1,linear,linear only,50,50,calibration,gamma,8.44962414726615
+36,36,0.1,linear,linear only,50,50,in_dist,coverage,0.8935
+36,36,0.1,linear,linear only,50,50,in_dist,avg_length,1.1776958482814892
+36,36,0.1,linear,linear only,50,50,in_dist,median_length,1.0762713786433182
+36,36,0.1,linear,linear only,50,50,in_dist,interval_score,1.4570749225654303
+36,36,0.1,linear,linear only,50,50,in_dist,center_rmse,0.227294099294911
+36,36,0.1,linear,linear only,50,50,right_extrap,coverage,0.0295
+36,36,0.1,linear,linear only,50,50,right_extrap,avg_length,2.7062558486836052
+36,36,0.1,linear,linear only,50,50,right_extrap,median_length,2.7127239021295457
+36,36,0.1,linear,linear only,50,50,right_extrap,interval_score,76.72424511001304
+36,36,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.694660248744795
+36,36,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.625924843363464
+36,36,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8375
+36,36,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,0.9872028443470233
+36,36,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8721833773727047
+36,36,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4567194369220036
+36,36,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22134688051919305
+36,36,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.025
+36,36,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,3.73998132354878
+36,36,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,3.711457724826232
+36,36,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,53.47019031725221
+36,36,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.490930145927314
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.554254944436252
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.826
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,0.9395593847176837
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.7964975140729856
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4141236434325615
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2262673929001176
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.039
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,3.5406240901906068
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,3.4602162929942475
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,50.72873033945798
+36,36,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.663241565170637
+37,37,0.1,linear,linear only,50,50,calibration,gamma,6.550475099124014
+37,37,0.1,linear,linear only,50,50,in_dist,coverage,0.8835
+37,37,0.1,linear,linear only,50,50,in_dist,avg_length,1.0596178672720689
+37,37,0.1,linear,linear only,50,50,in_dist,median_length,1.0252572622245801
+37,37,0.1,linear,linear only,50,50,in_dist,interval_score,1.3575195581873443
+37,37,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22255724283606737
+37,37,0.1,linear,linear only,50,50,right_extrap,coverage,0.0465
+37,37,0.1,linear,linear only,50,50,right_extrap,avg_length,2.3120196169503644
+37,37,0.1,linear,linear only,50,50,right_extrap,median_length,2.309252194553552
+37,37,0.1,linear,linear only,50,50,right_extrap,interval_score,73.66032017370951
+37,37,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.534888132236131
+37,37,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.261040018871427
+37,37,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.937
+37,37,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.5711828355409858
+37,37,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1528545793785354
+37,37,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.7260333161574781
+37,37,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21354331295835344
+37,37,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.5345
+37,37,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,10.153687764270357
+37,37,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,9.842902739545083
+37,37,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,24.229457662142003
+37,37,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.373871309210744
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.163095536641777
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9095
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2458314299418798
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0078460550687312
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4594265898324654
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21927396166001614
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.309
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.527201774142435
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,6.275681238539708
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,29.40116004375823
+37,37,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.501470588656565
+38,38,0.1,linear,linear only,50,50,calibration,gamma,7.7025646306574345
+38,38,0.1,linear,linear only,50,50,in_dist,coverage,0.8935
+38,38,0.1,linear,linear only,50,50,in_dist,avg_length,1.1331182729994485
+38,38,0.1,linear,linear only,50,50,in_dist,median_length,1.0915945469229937
+38,38,0.1,linear,linear only,50,50,in_dist,interval_score,1.393485458839913
+38,38,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22844313439071742
+38,38,0.1,linear,linear only,50,50,right_extrap,coverage,0.0615
+38,38,0.1,linear,linear only,50,50,right_extrap,avg_length,2.772494090620304
+38,38,0.1,linear,linear only,50,50,right_extrap,median_length,2.7646279546481054
+38,38,0.1,linear,linear only,50,50,right_extrap,interval_score,71.39749046430082
+38,38,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.707851081749854
+38,38,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.8544082045555115
+38,38,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9305
+38,38,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.3880673178909726
+38,38,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1003514900040798
+38,38,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.555436861429318
+38,38,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21569097032028392
+38,38,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.367
+38,38,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.949576351079831
+38,38,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,7.6386447704263265
+38,38,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,30.503337942651044
+38,38,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.436982713590252
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.911868833936751
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9005
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.185998730342879
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.970160672471361
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4282743400216023
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2255271722538307
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.4005
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.853593291273829
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.60325872906685
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,23.23216992105771
+38,38,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.642575521627762
+39,39,0.1,linear,linear only,50,50,calibration,gamma,9.042253602296114
+39,39,0.1,linear,linear only,50,50,in_dist,coverage,0.901
+39,39,0.1,linear,linear only,50,50,in_dist,avg_length,1.3050269472758778
+39,39,0.1,linear,linear only,50,50,in_dist,median_length,1.181592363229392
+39,39,0.1,linear,linear only,50,50,in_dist,interval_score,1.555745152376931
+39,39,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2163503562561323
+39,39,0.1,linear,linear only,50,50,right_extrap,coverage,0.168
+39,39,0.1,linear,linear only,50,50,right_extrap,avg_length,3.2848031931147115
+39,39,0.1,linear,linear only,50,50,right_extrap,median_length,3.2741929318334
+39,39,0.1,linear,linear only,50,50,right_extrap,interval_score,60.741836963711265
+39,39,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.529927524852882
+39,39,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.379770968109369
+39,39,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9025
+39,39,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.31424454377683
+39,39,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.0590524274175972
+39,39,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.573614844618641
+39,39,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21843128032027237
+39,39,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.3795
+39,39,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.930673299327599
+39,39,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.61166491060278
+39,39,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,28.373082805623316
+39,39,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.614739835331364
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.8679223991930485
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9195
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.3944048031709673
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.2133037222034475
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6424572441981797
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20840699732004192
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.9895
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,7.505737664207003
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,7.063493495236749
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,7.53458388096144
+39,39,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.31878234166184
+40,40,0.1,linear,linear only,50,50,calibration,gamma,7.415002093650401
+40,40,0.1,linear,linear only,50,50,in_dist,coverage,0.917
+40,40,0.1,linear,linear only,50,50,in_dist,avg_length,1.117146581992134
+40,40,0.1,linear,linear only,50,50,in_dist,median_length,1.0732776138308044
+40,40,0.1,linear,linear only,50,50,in_dist,interval_score,1.3317208559674294
+40,40,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22838461675917165
+40,40,0.1,linear,linear only,50,50,right_extrap,coverage,0.0375
+40,40,0.1,linear,linear only,50,50,right_extrap,avg_length,2.2303383436167823
+40,40,0.1,linear,linear only,50,50,right_extrap,median_length,2.2174859008616763
+40,40,0.1,linear,linear only,50,50,right_extrap,interval_score,77.9749055492962
+40,40,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.694228023774485
+40,40,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.571485790424049
+40,40,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8705
+40,40,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.0734636710606984
+40,40,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9470041647837424
+40,40,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4048528222326142
+40,40,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2165499336997486
+40,40,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1125
+40,40,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.330531886409462
+40,40,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.099771794079858
+40,40,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,41.27233929534095
+40,40,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.2430422090593956
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.822312759235501
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.883
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1416448333120133
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.987282470594448
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4557145506417646
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.21747928599441135
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.4125
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.738956545496243
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.511971453116839
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,20.883225191057456
+40,40,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.586016768680937
+41,41,0.1,linear,linear only,50,50,calibration,gamma,9.830011223442852
+41,41,0.1,linear,linear only,50,50,in_dist,coverage,0.9105
+41,41,0.1,linear,linear only,50,50,in_dist,avg_length,1.2110437650360566
+41,41,0.1,linear,linear only,50,50,in_dist,median_length,1.1800375704840396
+41,41,0.1,linear,linear only,50,50,in_dist,interval_score,1.433051608464084
+41,41,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22796404166239417
+41,41,0.1,linear,linear only,50,50,right_extrap,coverage,0.0325
+41,41,0.1,linear,linear only,50,50,right_extrap,avg_length,2.9292819688312277
+41,41,0.1,linear,linear only,50,50,right_extrap,median_length,2.924816525740406
+41,41,0.1,linear,linear only,50,50,right_extrap,interval_score,74.70468953369746
+41,41,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.666962228234507
+41,41,0.1,quadratic,quadratic only,50,50,calibration,gamma,8.123022393323481
+41,41,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9165
+41,41,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.156567072005884
+41,41,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9993723324337027
+41,41,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.3405575313746685
+41,41,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21831805167165097
+41,41,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.207
+41,41,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.370234083992582
+41,41,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.089763223300446
+41,41,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,35.49184064203086
+41,41,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.102696492133587
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,7.020690185949206
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.932
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.2477792372655627
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.134700631544306
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4002729608121005
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2218475788997736
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.586
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.21300286495435
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.92005393424335
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,13.788877260329222
+41,41,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.553152187536974
+42,42,0.1,linear,linear only,50,50,calibration,gamma,7.4998342376202345
+42,42,0.1,linear,linear only,50,50,in_dist,coverage,0.8465
+42,42,0.1,linear,linear only,50,50,in_dist,avg_length,1.092544168118937
+42,42,0.1,linear,linear only,50,50,in_dist,median_length,1.0243727272392655
+42,42,0.1,linear,linear only,50,50,in_dist,interval_score,1.5272425957866391
+42,42,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21958813565087149
+42,42,0.1,linear,linear only,50,50,right_extrap,coverage,0.0695
+42,42,0.1,linear,linear only,50,50,right_extrap,avg_length,2.5638004540670933
+42,42,0.1,linear,linear only,50,50,right_extrap,median_length,2.560143475251431
+42,42,0.1,linear,linear only,50,50,right_extrap,interval_score,67.58853309259024
+42,42,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.477307391068887
+42,42,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.008728741668165
+42,42,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.8935
+42,42,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2404342967865105
+42,42,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.941704223123299
+42,42,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.569331975264963
+42,42,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20621189019742953
+42,42,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.2895
+42,42,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.181169706223147
+42,42,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.938392620656439
+42,42,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,41.441891433533804
+42,42,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.033391426602894
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.91481970064342
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8595
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1602621136563545
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9758808123297426
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5814187263900055
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2130781508065647
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.5305
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,6.014694811202547
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.902555129185259
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,19.491942867765474
+42,42,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.3803206998008815
+43,43,0.1,linear,linear only,50,50,calibration,gamma,6.80452680401504
+43,43,0.1,linear,linear only,50,50,in_dist,coverage,0.859
+43,43,0.1,linear,linear only,50,50,in_dist,avg_length,1.055168327140982
+43,43,0.1,linear,linear only,50,50,in_dist,median_length,0.9980824725861588
+43,43,0.1,linear,linear only,50,50,in_dist,interval_score,1.4269681158214549
+43,43,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21721980838963031
+43,43,0.1,linear,linear only,50,50,right_extrap,coverage,0.04
+43,43,0.1,linear,linear only,50,50,right_extrap,avg_length,2.312238992078863
+43,43,0.1,linear,linear only,50,50,right_extrap,median_length,2.3455948612571054
+43,43,0.1,linear,linear only,50,50,right_extrap,interval_score,75.74928355071606
+43,43,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.68585286365576
+43,43,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.4376828372478485
+43,43,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.872
+43,43,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.155197875021372
+43,43,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8776937905242724
+43,43,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.4879691949086795
+43,43,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20983439136879156
+43,43,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.1405
+43,43,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.981763714151248
+43,43,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.806809850441857
+43,43,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,50.66373994438613
+43,43,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.406211105349805
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.206085194833577
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.876
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1112401683951916
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9101883919889935
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4345235025659162
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2117570534559903
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.2425
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.736387622992932
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.601824515193201
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,37.43993026124962
+43,43,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.626994492219147
+44,44,0.1,linear,linear only,50,50,calibration,gamma,9.280405851081014
+44,44,0.1,linear,linear only,50,50,in_dist,coverage,0.9185
+44,44,0.1,linear,linear only,50,50,in_dist,avg_length,1.3154997241563169
+44,44,0.1,linear,linear only,50,50,in_dist,median_length,1.2376249927231588
+44,44,0.1,linear,linear only,50,50,in_dist,interval_score,1.494862712443513
+44,44,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2173454787681586
+44,44,0.1,linear,linear only,50,50,right_extrap,coverage,0.196
+44,44,0.1,linear,linear only,50,50,right_extrap,avg_length,3.3255783943989825
+44,44,0.1,linear,linear only,50,50,right_extrap,median_length,3.3273444870857434
+44,44,0.1,linear,linear only,50,50,right_extrap,interval_score,60.896769143724526
+44,44,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.513285194270087
+44,44,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.581215560436249
+44,44,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.912
+44,44,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.2917905384313884
+44,44,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.136263666680203
+44,44,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.502958253289737
+44,44,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22860370151435228
+44,44,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.59
+44,44,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.248011915987121
+44,44,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.865070892766104
+44,44,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,14.442859467637614
+44,44,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.506311986755999
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.202993170358241
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.8975
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.3364964623148763
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.2581807450516966
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.6181399489693122
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20262453133241623
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.9155
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,7.6355967443352855
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,7.291960119817578
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,8.086589284639526
+44,44,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.137474979384621
+45,45,0.1,linear,linear only,50,50,calibration,gamma,5.760419411584735
+45,45,0.1,linear,linear only,50,50,in_dist,coverage,0.8585
+45,45,0.1,linear,linear only,50,50,in_dist,avg_length,1.131833521233214
+45,45,0.1,linear,linear only,50,50,in_dist,median_length,0.9792173952124865
+45,45,0.1,linear,linear only,50,50,in_dist,interval_score,1.5069758431477207
+45,45,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22969733485664548
+45,45,0.1,linear,linear only,50,50,right_extrap,coverage,0.1085
+45,45,0.1,linear,linear only,50,50,right_extrap,avg_length,3.202991187834936
+45,45,0.1,linear,linear only,50,50,right_extrap,median_length,3.200929569905158
+45,45,0.1,linear,linear only,50,50,right_extrap,interval_score,67.06471395092609
+45,45,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.753677781306386
+45,45,0.1,quadratic,quadratic only,50,50,calibration,gamma,4.343892217613757
+45,45,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.839
+45,45,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1255695057795203
+45,45,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8497342643256304
+45,45,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5936471936957892
+45,45,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.21179883631547544
+45,45,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.303
+45,45,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,6.391780402029719
+45,45,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.098979455286051
+45,45,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,33.807172250636356
+45,45,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.077101924794109
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,3.7525271642953157
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.823
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.0045380869396412
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.8024416766320548
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5507711613123925
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.22114854227789013
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.4175
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.5109385749999875
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.31374524582083
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,22.94869258352434
+45,45,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.596098639038742
+46,46,0.1,linear,linear only,50,50,calibration,gamma,8.075999489054084
+46,46,0.1,linear,linear only,50,50,in_dist,coverage,0.9335
+46,46,0.1,linear,linear only,50,50,in_dist,avg_length,1.5386843136934494
+46,46,0.1,linear,linear only,50,50,in_dist,median_length,1.3969966062956198
+46,46,0.1,linear,linear only,50,50,in_dist,interval_score,1.7018300089443605
+46,46,0.1,linear,linear only,50,50,in_dist,center_rmse,0.20913630703622288
+46,46,0.1,linear,linear only,50,50,right_extrap,coverage,0.2605
+46,46,0.1,linear,linear only,50,50,right_extrap,avg_length,3.8886447120593877
+46,46,0.1,linear,linear only,50,50,right_extrap,median_length,3.876966501560581
+46,46,0.1,linear,linear only,50,50,right_extrap,interval_score,53.17367787890107
+46,46,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.528798894826686
+46,46,0.1,quadratic,quadratic only,50,50,calibration,gamma,7.1738130478188396
+46,46,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9125
+46,46,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.463127154568747
+46,46,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.1977845087657761
+46,46,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.6651017970380408
+46,46,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.206416668092669
+46,46,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.698
+46,46,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,8.75348410846109
+46,46,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,8.455877730175995
+46,46,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,14.158765069118722
+46,46,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.675973237975873
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,5.737837885506451
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.9195
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.4504575642033803
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.1472245521973092
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.651105811278198
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20456494989533486
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,1.0
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,8.476854102900543
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,8.065986555919793
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,8.476854102900543
+46,46,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.301191938136787
+47,47,0.1,linear,linear only,50,50,calibration,gamma,7.981869945302606
+47,47,0.1,linear,linear only,50,50,in_dist,coverage,0.879
+47,47,0.1,linear,linear only,50,50,in_dist,avg_length,1.202347035116994
+47,47,0.1,linear,linear only,50,50,in_dist,median_length,1.0620447013862464
+47,47,0.1,linear,linear only,50,50,in_dist,interval_score,1.5853806923665457
+47,47,0.1,linear,linear only,50,50,in_dist,center_rmse,0.22516435942435564
+47,47,0.1,linear,linear only,50,50,right_extrap,coverage,0.108
+47,47,0.1,linear,linear only,50,50,right_extrap,avg_length,2.9990974896793516
+47,47,0.1,linear,linear only,50,50,right_extrap,median_length,3.0202546249431106
+47,47,0.1,linear,linear only,50,50,right_extrap,interval_score,70.35975353606317
+47,47,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.5433328894688865
+47,47,0.1,quadratic,quadratic only,50,50,calibration,gamma,5.4940632823854685
+47,47,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.821
+47,47,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,0.9701767033377032
+47,47,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.8450609757767109
+47,47,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.5072578617288668
+47,47,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.22185688004304846
+47,47,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.2155
+47,47,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.122834964940933
+47,47,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.0332699748114615
+47,47,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,37.15918861780446
+47,47,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,4.850899999919955
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,4.736836450174451
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.809
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,0.9896542451448516
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9280302541270959
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.612011400269593
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2162369660912719
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.461
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.554376406804088
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.528629007284357
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,21.44545233157227
+47,47,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.367949992561611
+48,48,0.1,linear,linear only,50,50,calibration,gamma,7.362240536138415
+48,48,0.1,linear,linear only,50,50,in_dist,coverage,0.879
+48,48,0.1,linear,linear only,50,50,in_dist,avg_length,1.1197897739152636
+48,48,0.1,linear,linear only,50,50,in_dist,median_length,1.0415656909757396
+48,48,0.1,linear,linear only,50,50,in_dist,interval_score,1.4536674469981108
+48,48,0.1,linear,linear only,50,50,in_dist,center_rmse,0.21867808080442977
+48,48,0.1,linear,linear only,50,50,right_extrap,coverage,0.069
+48,48,0.1,linear,linear only,50,50,right_extrap,avg_length,2.569162034319781
+48,48,0.1,linear,linear only,50,50,right_extrap,median_length,2.549314707113013
+48,48,0.1,linear,linear only,50,50,right_extrap,interval_score,69.64715899210347
+48,48,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.557821281472337
+48,48,0.1,quadratic,quadratic only,50,50,calibration,gamma,8.400609275326133
+48,48,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.9295
+48,48,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.5109416772810287
+48,48,0.1,quadratic,quadratic only,50,50,in_dist,median_length,1.236791976081094
+48,48,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.6838842960808282
+48,48,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.20892249594451084
+48,48,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.3695
+48,48,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,7.119325912191722
+48,48,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,6.831890382536985
+48,48,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,34.37034543009145
+48,48,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.1113903584718186
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.883833354339004
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.91
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.3284942547426573
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,1.0996337163839898
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.5673927911752465
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.20985179549193397
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.478
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,5.9876642059492635
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,5.758394448409122
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,21.646166466118142
+48,48,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.42697315486796
+49,49,0.1,linear,linear only,50,50,calibration,gamma,9.283219354227185
+49,49,0.1,linear,linear only,50,50,in_dist,coverage,0.93
+49,49,0.1,linear,linear only,50,50,in_dist,avg_length,1.383362049378698
+49,49,0.1,linear,linear only,50,50,in_dist,median_length,1.2492448361317732
+49,49,0.1,linear,linear only,50,50,in_dist,interval_score,1.5534140649645856
+49,49,0.1,linear,linear only,50,50,in_dist,center_rmse,0.2194735343272521
+49,49,0.1,linear,linear only,50,50,right_extrap,coverage,0.1625
+49,49,0.1,linear,linear only,50,50,right_extrap,avg_length,3.6822228078434716
+49,49,0.1,linear,linear only,50,50,right_extrap,median_length,3.706003305243949
+49,49,0.1,linear,linear only,50,50,right_extrap,interval_score,57.79170731949209
+49,49,0.1,linear,linear only,50,50,right_extrap,center_rmse,5.411121119636787
+49,49,0.1,quadratic,quadratic only,50,50,calibration,gamma,6.669019970111549
+49,49,0.1,quadratic,quadratic only,50,50,in_dist,coverage,0.879
+49,49,0.1,quadratic,quadratic only,50,50,in_dist,avg_length,1.1850995543198741
+49,49,0.1,quadratic,quadratic only,50,50,in_dist,median_length,0.9792877869621919
+49,49,0.1,quadratic,quadratic only,50,50,in_dist,interval_score,1.519609655437878
+49,49,0.1,quadratic,quadratic only,50,50,in_dist,center_rmse,0.2114851873134134
+49,49,0.1,quadratic,quadratic only,50,50,right_extrap,coverage,0.194
+49,49,0.1,quadratic,quadratic only,50,50,right_extrap,avg_length,5.56411007121384
+49,49,0.1,quadratic,quadratic only,50,50,right_extrap,median_length,5.347010923566758
+49,49,0.1,quadratic,quadratic only,50,50,right_extrap,interval_score,48.54542656568772
+49,49,0.1,quadratic,quadratic only,50,50,right_extrap,center_rmse,5.064718447780361
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,calibration,gamma,6.34669429436326
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,coverage,0.884
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,avg_length,1.1714872969349455
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,median_length,0.9484860845732759
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,interval_score,1.4804540097625853
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,in_dist,center_rmse,0.2153947981086517
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,coverage,0.2285
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,avg_length,4.90284970983787
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,median_length,4.791239493519758
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,interval_score,32.49367843259676
+49,49,0.1,linear_quadratic,linear and quadratic,50,100,right_extrap,center_rmse,5.331068632226196

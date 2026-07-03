@@ -1,0 +1,37 @@
+dgp: gaussian
+n: 1000
+n_test: 1000
+n_reps: 10
+train_frac: 0.5
+n_train: 500
+n_calib: 500
+alphas:
+- 0.05
+- 0.2
+p_grid:
+- 0.01
+- 0.1
+- 0.5
+- 0.9
+- 0.99
+tau1_grid: logspace:-2:2:11
+tau1_range:
+- 0.01
+- 0.025118864315095794
+- 0.06309573444801933
+- 0.1584893192461114
+- 0.3981071705534973
+- 1.0
+- 2.5118864315095824
+- 6.309573444801936
+- 15.848931924611142
+- 39.810717055349734
+- 100.0
+methods:
+- pcs
+- conformal
+- studentized
+- studentized-linear
+no_theory: false
+seed: 0
+out_dir: results/20260419_074833
