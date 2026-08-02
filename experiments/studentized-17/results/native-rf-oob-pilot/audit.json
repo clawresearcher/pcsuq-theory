@@ -1,0 +1,17 @@
+{
+  "analyzer_sha256": "fdf9a7b5fed001c20d73db2e6ac9c38dc40c7170b7e07d7a6d62d69f8d854b14",
+  "expected_datasets": [
+    "data_energy_efficiency",
+    "data_insurance",
+    "data_airfoil",
+    "data_qsar"
+  ],
+  "expected_seeds": [
+    777,
+    778
+  ],
+  "jobs": 8,
+  "protocol": "native_rf_oob_absolute_residual_v1",
+  "source_digest": "96b09bdb2f05cf657514223fb1c5a2d8c8b1c49e5f7e26bdb616d49c72f16534",
+  "status": "ok"
+}

@@ -1,0 +1,101 @@
+
+ aligned17 n 13 margin quantiles {0.0: 5.6683266858037484e-08, 0.25: 2.2115111741882743e-07, 0.5: 0.00036725451461716574, 0.75: 0.01547430001307859, 0.9: 0.016727395065107408, 1.0: 0.020157682415206768}
+runnerups {'XGBoost': 7, 'RandomForest': 6}
+              dataset  seed    runner_up  winner_r2  runner_up_r2        margin
+            data_qsar   779 RandomForest 0.70867845    0.68852077   0.020157682
+            data_qsar   785      XGBoost 0.71076351    0.69386548   0.016898031
+            data_qsar   782      XGBoost 0.70920213    0.69315728   0.016044852
+            data_qsar   786      XGBoost 0.72433854    0.70886424     0.0154743
+            data_qsar   777      XGBoost 0.70708443    0.69353221   0.013552217
+            data_qsar   784      XGBoost 0.73746433    0.73145517  0.0060091591
+  data_superconductor   783      XGBoost 0.92074412    0.92037687 0.00036725451
+  data_superconductor   780      XGBoost 0.90938307    0.90902584 0.00035723004
+  data_superconductor   784 RandomForest 0.92517407    0.92485009 0.00032398094
+data_naval_propulsion   781 RandomForest 0.99999415    0.99999393 2.2115112e-07
+data_naval_propulsion   785 RandomForest  0.9999953    0.99999521  8.528077e-08
+data_naval_propulsion   782 RandomForest 0.99999463    0.99999456  6.637972e-08
+data_naval_propulsion   777 RandomForest 0.99999534    0.99999528 5.6683267e-08
+
+ talent_main n 80 margin quantiles {0.0: 0.00016621718626830262, 0.25: 0.001782733977537615, 0.5: 0.00506881612814275, 0.75: 0.011715266216516057, 0.9: 0.031642846190048174, 1.0: 0.13258953578363675}
+runnerups {'RandomForest': 52, 'XGBoost': 10, 'MLP': 7, 'OLS': 3, 'AdaBoost': 3, 'Lasso': 2, 'Ridge': 2, 'ElasticNet': 1}
+                             dataset  seed    runner_up    winner_r2   runner_up_r2        margin
+                1000-Cameras-Dataset   784 RandomForest   0.10549942   -0.027090118    0.13258954
+                 MIP-2016-regression   777      XGBoost   0.34876636      0.2659066   0.082859762
+                  stock_fardamento02   783 RandomForest   0.39402233     0.31562286   0.078399479
+                 MIP-2016-regression   783      XGBoost   0.28145207     0.20964685   0.071805215
+                             sensory   783     AdaBoost   0.25371228     0.21128873    0.04242355
+                             sensory   778 RandomForest   0.29837027     0.25850531   0.039864964
+                             sensory   780 RandomForest   0.25148065     0.21449991   0.036980737
+                             sensory   781     AdaBoost   0.21761783     0.18300266   0.034615164
+                  stock_fardamento02   781 RandomForest   0.37595346     0.34464087   0.031312589
+  Parkinson_Multiple_Sound_Recording   781 RandomForest   0.11557814    0.084923104   0.030655036
+                             sensory   777          OLS   0.20642885     0.17625806   0.030170792
+                           yprop_4_1   784 RandomForest  0.093142297    0.068190108   0.024952189
+              archive_r56_Portuguese   786        Ridge   0.33074981      0.3060309   0.024718911
+                             sensory   785 RandomForest   0.22312199     0.20303023   0.020091766
+Kaggle_bike_sharing_demand_challange   779      XGBoost   0.80400719     0.78746938   0.016537813
+              archive_r56_Portuguese   781        Lasso   0.29828812     0.28536645   0.012921664
+              archive_r56_Portuguese   784          MLP   0.26080885     0.24806868   0.012740173
+                  stock_fardamento02   779 RandomForest   0.11055714    0.098015481   0.012541663
+  Parkinson_Multiple_Sound_Recording   786 RandomForest   0.15681812     0.14436503   0.012453085
+Kaggle_bike_sharing_demand_challange   780      XGBoost   0.81023908     0.79842319   0.011815892
+Kaggle_bike_sharing_demand_challange   777      XGBoost   0.78776993     0.77608821   0.011681724
+                           yprop_4_1   779 RandomForest  0.067537792    0.055873879   0.011663913
+Kaggle_bike_sharing_demand_challange   781      XGBoost   0.80143669      0.7903337    0.01110299
+                           yprop_4_1   783 RandomForest   0.11119119     0.10013611   0.011055074
+              archive_r56_Portuguese   783 RandomForest   0.25905053     0.24827904   0.010771496
+Kaggle_bike_sharing_demand_challange   784      XGBoost   0.81196328     0.80131301   0.010650277
+               communities_and_crime   782        Ridge   0.61779932      0.6076388   0.010160526
+                        chscase_foot   782     AdaBoost 0.0094601359 -0.00062382476   0.010083961
+               communities_and_crime   786 RandomForest   0.67044017     0.66122842  0.0092117507
+                           yprop_4_1   777 RandomForest  0.092083299    0.083119769  0.0089635305
+                           yprop_4_1   780 RandomForest  0.073928236    0.065274997  0.0086532391
+        Mobile_Phone_Market_in_Ghana   781 RandomForest    0.8910909     0.88253275  0.0085581521
+  Parkinson_Multiple_Sound_Recording   783 RandomForest   0.14597794     0.13760658  0.0083713626
+        Mobile_Phone_Market_in_Ghana   784 RandomForest   0.90793484     0.90036047  0.0075743714
+  Parkinson_Multiple_Sound_Recording   778 RandomForest   0.13767306     0.13089722  0.0067758445
+               communities_and_crime   783 RandomForest   0.68560231     0.67936296  0.0062393536
+                OnlineNewsPopularity   779   ElasticNet  0.017704481    0.011896375  0.0058081063
+                OnlineNewsPopularity   780 RandomForest  0.033813086    0.028067487   0.005745599
+                             CPS1988   783          MLP   0.24733176     0.24197942  0.0053523417
+                             CPS1988   780 RandomForest   0.23246242     0.22735947  0.0051029481
+                           yprop_4_1   778 RandomForest  0.053573062    0.048538378  0.0050346841
+        Mobile_Phone_Market_in_Ghana   778 RandomForest   0.83989721     0.83491779  0.0049794188
+                            us_crime   777 RandomForest   0.64357351     0.63868158  0.0048919295
+               communities_and_crime   784 RandomForest   0.65403291     0.64998649  0.0040464183
+               Data_Science_Salaries   778 RandomForest   0.29607293     0.29210537  0.0039675611
+               Data_Science_Salaries   781 RandomForest   0.21115582     0.20726756  0.0038882597
+Kaggle_bike_sharing_demand_challange   786      XGBoost   0.80074784     0.79686951  0.0038783251
+                              socmob   785          MLP   0.81549664     0.81172032  0.0037763264
+                             sensory   779 RandomForest   0.10888566     0.10526656   0.003619099
+                CPMP-2015-regression   781 RandomForest   0.93772152     0.93416948   0.003552044
+                            topo_2_1   786 RandomForest  0.075957618    0.072408346   0.003549272
+        Mobile_Phone_Market_in_Ghana   782 RandomForest   0.87535435     0.87182287  0.0035314819
+                           yprop_4_1   785 RandomForest   0.11404982     0.11063343  0.0034163862
+               Data_Science_Salaries   779 RandomForest   0.22392656     0.22100263  0.0029239245
+  Parkinson_Multiple_Sound_Recording   784 RandomForest    0.1908265     0.18812754  0.0026989573
+               communities_and_crime   779 RandomForest   0.66285083      0.6603751  0.0024757294
+                            us_crime   785      XGBoost    0.6447459     0.64230555  0.0024403447
+                         BNG(lowbwt)   785 RandomForest   0.60543835     0.60325897  0.0021793741
+                OnlineNewsPopularity   777        Lasso  0.021968213    0.019919794  0.0020484188
+                             CPS1988   784          MLP   0.23320861     0.23137453  0.0018340743
+                    Superconductivty   777 RandomForest   0.91568536     0.91405664  0.0016287129
+                             CPS1988   779          MLP   0.24204086     0.24043757  0.0016032921
+                           yprop_4_1   786 RandomForest   0.11539459     0.11389456  0.0015000281
+                    Superconductivty   781 RandomForest   0.91465472      0.9132209  0.0014338206
+                            us_crime   782 RandomForest   0.64029123     0.63889401  0.0013972231
+               Data_Science_Salaries   782          OLS   0.29031168      0.2890425  0.0012691892
+  Parkinson_Multiple_Sound_Recording   779 RandomForest  0.072203375    0.070940725  0.0012626505
+                CPMP-2015-regression   782 RandomForest   0.91640778     0.91515084  0.0012569368
+                         BNG(lowbwt)   781 RandomForest   0.61622666     0.61521334  0.0010133272
+                            us_crime   784 RandomForest   0.56844618     0.56755461 0.00089157308
+                           yprop_4_1   782 RandomForest   0.10825289     0.10744678 0.00080610489
+                         BNG(lowbwt)   786 RandomForest   0.62216304     0.62136692  0.0007961211
+                OnlineNewsPopularity   781          OLS  0.015736499     0.01500073 0.00073576843
+                        chscase_foot   779 RandomForest 0.0096175962   0.0089749302 0.00064266595
+               Data_Science_Salaries   784 RandomForest   0.21624869     0.21575693  0.0004917566
+Kaggle_bike_sharing_demand_challange   778      XGBoost   0.80529629     0.80492115 0.00037514427
+                         BNG(lowbwt)   783 RandomForest   0.59986737     0.59959576 0.00027161236
+                             CPS1988   781          MLP   0.28207414     0.28185121  0.0002229317
+                             CPS1988   785          MLP   0.31734254     0.31717621 0.00016632675
+                    Superconductivty   784 RandomForest   0.91919667     0.91903045 0.00016621719

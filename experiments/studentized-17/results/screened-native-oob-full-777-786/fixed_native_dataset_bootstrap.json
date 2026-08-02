@@ -1,0 +1,115 @@
+{
+  "dataset_order": [
+    "data_airfoil",
+    "data_ca_housing",
+    "data_computer",
+    "data_concrete",
+    "data_debutanizer",
+    "data_diamond",
+    "data_elevator",
+    "data_energy_efficiency",
+    "data_insurance",
+    "data_kin8nm",
+    "data_miami_housing",
+    "data_naval_propulsion",
+    "data_parkinsons",
+    "data_powerplant",
+    "data_protein_structure",
+    "data_qsar",
+    "data_superconductor"
+  ],
+  "metrics": {
+    "coverage_delta_to_fixed_native": {
+      "input_by_dataset": {
+        "data_airfoil": 0.00531561461794019,
+        "data_ca_housing": 0.00016957364341082525,
+        "data_computer": -0.0028065893837706303,
+        "data_concrete": 0.0019417475728154999,
+        "data_debutanizer": 0.001043841336116913,
+        "data_diamond": 0.001140155728587311,
+        "data_elevator": -0.0009638554216867768,
+        "data_energy_efficiency": 2.2204460492503132e-17,
+        "data_insurance": -0.0018656716417910445,
+        "data_kin8nm": 0.0016473459426479264,
+        "data_miami_housing": -0.0002870470039468387,
+        "data_naval_propulsion": -0.00041893590280687174,
+        "data_parkinsons": 0.00034042553191491185,
+        "data_powerplant": 0.0009926854754441106,
+        "data_protein_structure": 0.002744369123113921,
+        "data_qsar": -8.703220191472739e-05,
+        "data_superconductor": 0.00039971784622622186
+      },
+      "observed_mean": 0.0005474320742529979,
+      "quantiles": {
+        "0.025": -0.000263432804839251,
+        "0.5": 0.0005331558266967493,
+        "0.975": 0.0014216950593525647
+      }
+    },
+    "score_ratio_to_fixed_native": {
+      "input_by_dataset": {
+        "data_airfoil": 0.9829530063046304,
+        "data_ca_housing": 1.0046687092925939,
+        "data_computer": 1.002260884604648,
+        "data_concrete": 0.9944470189258411,
+        "data_debutanizer": 0.9892895230643635,
+        "data_diamond": 0.9872347144747966,
+        "data_elevator": 0.9792519562005497,
+        "data_energy_efficiency": 1.0015984634873012,
+        "data_insurance": 1.0043028780725376,
+        "data_kin8nm": 0.9951272202002661,
+        "data_miami_housing": 1.0036937749550188,
+        "data_naval_propulsion": 1.0045637131130092,
+        "data_parkinsons": 0.9720926546925444,
+        "data_powerplant": 0.9987299666903677,
+        "data_protein_structure": 0.9862396579644044,
+        "data_qsar": 1.0004780680394454,
+        "data_superconductor": 1.0005325683239634
+      },
+      "observed_mean": 0.9945567516709576,
+      "quantiles": {
+        "0.025": 0.9897528864127249,
+        "0.5": 0.9946377632611891,
+        "0.975": 0.998936420941915
+      }
+    },
+    "width_ratio_to_fixed_native": {
+      "input_by_dataset": {
+        "data_airfoil": 1.0256433693419593,
+        "data_ca_housing": 1.009012959735929,
+        "data_computer": 0.9957888041519414,
+        "data_concrete": 1.0067971788723113,
+        "data_debutanizer": 0.99567795452291,
+        "data_diamond": 1.0059761221981125,
+        "data_elevator": 0.9875739302718849,
+        "data_energy_efficiency": 1.031396161947567,
+        "data_insurance": 0.9516515463026947,
+        "data_kin8nm": 1.0001350614760223,
+        "data_miami_housing": 1.006743296787771,
+        "data_naval_propulsion": 0.9984421114184606,
+        "data_parkinsons": 1.0084207738710762,
+        "data_powerplant": 1.007192987603247,
+        "data_protein_structure": 1.00835882789453,
+        "data_qsar": 0.9984562400970889,
+        "data_superconductor": 1.0028631450967902
+      },
+      "observed_mean": 1.0023606159758998,
+      "quantiles": {
+        "0.025": 0.9940743201298794,
+        "0.5": 1.0025896730726869,
+        "0.975": 1.0094754575581926
+      }
+    }
+  },
+  "numpy_version": "2.4.6",
+  "python_executable": "/root/.venvs/pcsuq-oob/bin/python",
+  "python_version": "3.11.15",
+  "resample_index_dtype": "little_endian_int64",
+  "resample_index_sha256": "97ac1dea90cc61e5a2120b125429e53098df0b2db56eb5118b7356863ed37727",
+  "resamples": 100000,
+  "resampling_unit": "dataset_after_mean_over_seeds",
+  "rng": "numpy.random.default_rng/PCG64",
+  "schema": "screened_native_fixed_dataset_bootstrap_v1",
+  "seed": 20260715,
+  "statistic": "arithmetic_mean_across_resampled_datasets"
+}

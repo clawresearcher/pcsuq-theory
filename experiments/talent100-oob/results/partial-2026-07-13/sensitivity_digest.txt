@@ -1,0 +1,23 @@
+                                method  datasets  coverage_delta_mean  coverage_delta_median  width_ratio_mean  width_ratio_median  width_lower_count  score_ratio_median  pointwise_ratio_delta_median
+                          additive_oob        84          -0.00195433            -0.00154527           1.01333            0.998867                 43            0.996268                    0.00195998
+additive_split_empirical_shared_screen        84          -0.00176784            -0.00261115           1.00961             1.00649                 39               1.005                    0.00658783
+                   clear_aleatoric_oob        84          -0.00210675            -0.00237943           1.01274            0.995732                 45             1.00056                    0.00333263
+                             clear_oob        84          0.000806241                      0           1.01088             1.00788                 37            0.990228                   0.000911949
+                        clear_plus_oob        84          0.000491714                      0           1.01483             1.00141                 39            0.994193                  -0.000227528
+                            pcs_uq_oob        84           0.00117222            0.000173611           1.00954            0.998949                 42            0.994846                             0
+                       pcs_uq_plus_oob        84          -0.00051495            0.000173611           1.01293            0.996176                 47            0.994846                             0
+
+PCS sensitivity largest width ratio changes
+                                 dataset  coverage_main  coverage_sensitivity  mean_width_scaled_main  mean_width_scaled_sensitivity  mean_width_scaled_ratio_sensitivity_main
+                      stock_fardamento02       0.925159              0.905255                0.185469                      0.0622815                                  0.335805
+                       Job_Profitability       0.896064              0.905732              0.00539569                     0.00194946                                    0.3613
+                            chscase_foot        0.90566              0.962264                 2.43315                        1.30907                                  0.538014
+             Brazilian_houses_reproduced       0.995792              0.997662              0.00899859                      0.0154257                                   1.71424
+                   Laptop_Prices_Dataset       0.898763              0.897638                0.150331                       0.210643                                    1.4012
+                                 sensory       0.887931              0.913793                0.533588                       0.747567                                   1.40102
+                                space_ga       0.897106              0.895498                0.250967                       0.180391                                  0.718784
+                     house_sales_reduced       0.906546              0.905852               0.0422308                       0.058208                                   1.37833
+                                treasury       0.847619              0.866667               0.0353021                      0.0256184                                  0.725689
+3D_Estimation_using_RSSI_of_WLAN_dataset       0.896701              0.902778               0.0396639                      0.0537531                                   1.35522
+                                   stock       0.936842              0.942105                0.133202                       0.102301                                  0.768014
+            Mobile_Phone_Market_in_Ghana       0.879167              0.904167               0.0763441                      0.0962261                                   1.26043

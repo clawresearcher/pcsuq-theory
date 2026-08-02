@@ -56,11 +56,23 @@ Use `ruff check` for static code checking
 
 - **`dgp.py`** — Data-generating processes. `make_gaussian(n, p, tau0, tau1, snr, seed)` and `make_poisson(n, p, tau0, tau1, seed)`. Exposed via `DGP_REGISTRY = {'gaussian': ..., 'poisson': ...}`. Both return `(X, Y)` where `X[:, 0]` is intercept and `X[:, 1]` is group indicator.
 
-- **`methods.py`** — All prediction-interval methods as uniform callables `(X_train, y_train, X_calib, y_calib, X_test, alpha) -> intervals`. Exposed via `METHOD_REGISTRY`. Methods: `pcs`, `conformal`, `studentized` (poly-degree-2 SD estimator), `studentized-linear` (linear SD estimator), `simple` (per-group Gaussian), `linreg`.
+- **`methods.py`** — All prediction-interval methods as uniform callables `(X_train, y_train, X_calib, y_calib, X_test, alpha) -> intervals`. Exposed via `METHOD_REGISTRY`. In addition to the split methods, `clear-oob` and `clear-plus-oob` combine train and calibration rows into one non-test pool and run the standalone two-stage approximate-OOB flow; they must not be described as strict leave-one-response-out pipelines.
 
 - **`plot.py`** — `plot_grid(df, metric, group, alphas, p_values, tau1_range, methods, theory_df, yscale, out_path)`. Plots a grid of (alpha × p) subplots vs τ₁ on a log x-axis. `METHOD_STYLES` and `THEORY_STYLES` dicts control colors/labels.
 
 - **`simulate.py`** — Unified CLI entry point. Calls `run_simulation()` to build a tidy long-form DataFrame with columns `[alpha, p, tau1, seed, method, group, metric, value]`, then `compute_theory()` for closed-form overlays, then `plot_grid()` for each (metric, group) combo.
+
+### TALENT benchmark data contract
+
+- **`talent_dataset_adapter.py`** — Validates/coerces TALENT regression arrays, preserves source-partition row IDs, replaces categorical missingness with `___null___`, and globally discovers PCS drop-first one-hot levels from all feature rows without labels. Numeric NaNs remain raw until `transform_talent_regression_dataset()` fits means on the declared role: the seed-specific outer 80% for main, or official train for sensitivity; all-NaN fit columns use TALENT's zero fallback.
+
+- **`notes/unified-uq/talent100/inventory_talent.py`** — Deterministically inventories TALENT metadata directories. Inventory schema v3 simulates all ten main 80/20 roles plus the seed-777 official sensitivity, including role-fitted imputation and split hashes. Production requires exactly 100 valid regressions; runner/aggregation paths revalidate and bind the inventory.
+
+- **`notes/unified-uq/talent100/validate_overlap.py`** — Checks explicitly mapped TALENT/PCS overlaps using scalar-target summaries and exact feature/feature-target row-multiset hashes. Missing local candidates are reported as unavailable; equal feature rows with different targets and ambiguous/vector targets fail.
+
+- **`notes/unified-uq/talent100/talent_oob_benchmark_runner.py`** — Atomic seven-method runner with distinct `--protocol-family main|official_sensitivity` artifact roots and completeness gates. Main pools all official rows then uses literal sklearn seeded 80/20 splits; sensitivity keeps official train+val/test at seed 777. Production uses prediction-only model-discarding center/aleatoric paths and binds role preprocessing, row identities, compact reconstruction, and inventory v3. Low-B or forced-coverage jobs remain nonproduction.
+
+- **Historical PCS CSV feature scope** — `experiments/aligned-oob-17/oob_pilot_runner.py::load_dataset` defaults to `feature_policy="all_x_csv_columns"` for all datasets. The old five-feature computer run is available only as the explicit `legacy_computer_top5_ablation` policy and must not be used as the default benchmark feature scope.
 
 ### Theory
 
@@ -73,11 +85,22 @@ Use `ruff check` for static code checking
 
 ### Method implementations
 
-- **`regression.py`** — `PCS_Regression` class: bootstrap ensemble training with OOB indices, multiplicative or additive calibration, optional SD estimator for studentized intervals. Methods: `train()`, `calibrate()`, `predict()`.
+- **`component_bundle.py`** — In-memory `SharedEpistemicBundle` fitter for aligned comparisons. It supports legacy retained models and `predictions_only_model_discarding`, which fits each clone, stores the same float64 pool/test predictions, and discards the model while preserving indices, OOB masks/counts, seeds, reductions, and hashes.
+  `fit_shared_epistemic_oob_bundle()` is the full-pool variant: it has no calibration arrays or synthetic calibration row IDs and uses OOB pool reductions plus all-model test reductions.
+
+- **`benchmark_protocol.py`** — Typed protocol/method/result labels, frozen validated in-memory split `BenchmarkManifest` and full-pool `OobBenchmarkManifest`, manifest-to-bundle row/config identity checks, and strict paired regression metrics. The OOB schema declares score rows equal to fit-pool rows and screening rows separately. It implements no dataset loading, benchmark execution, serialization, or cache.
+
+- **`experiments/aligned-oob-17/oob_pilot_runner.py`** — The sole aligned practical two-stage-OOB runner. The historical filename is retained for the frozen TALENT symlink. It uses an uncapped 80/20 outer split, a temporary 75/25 learner-screening split, one shared center bundle, one shared 3×B_al aleatoric collection, and six paired policies. It writes compact reconstructable components and records `two_stage_oob=true`, `strict_response_exclusion=false`.
+
+- **`experiments/aligned-oob-17/collect.py`** — Concise collector for the 170 dataset-seed job CSVs. `split-conformal/run.py` handles both the 50/50 primary and 75/25 sensitivity through `--inner-train-fraction`.
+
+- **`regression.py`** — Backward-compatible `PCS_Regression` factory. Additive calls map to the exact additive `RegressionUQ` preset; explicit `legacy_additive_binary` and PCS `legacy_binary` modes retain historical behavior.
 
 - **`linregmulti.py`** — `LinRegMultiplicative` class: linear regression (no intercept), Gaussian prediction intervals via hat matrix, multiplicative calibration via binary search on gamma. Methods: `train()`, `calibrate()`, `predict()`.
 
-- **`clear.py`** — Self-contained `CLEAR_Regression` class. Epistemic component: `n_bootstraps` RF models fitted on bootstrap samples, aggregated to (median, lower, upper) quantiles over the ensemble. Aleatoric component: `n_bootstraps` QRF models (via `quantile_forest.RandomForestQuantileRegressor`) for each of the three quantile levels, aggregated by median. Calibration: grid search over lambda (epistemic/aleatoric mixing weight), for each lambda computes conformal gamma, picks the (lambda, gamma) pair minimising pinball loss. Usage: `from clear import CLEAR_Regression`. API: `train(X, y)` / `calibrate(X, y)` / `predict(X, return_mid=False)`.
+- **`unified_uq.py`** — `RegressionUQ`, the shared PCS/PCS+/CLEAR/CLEAR+ engine plus explicit `additive`, `studentized`, and `clear-aleatoric` presets. Methodological score calibration uses an exact Decimal-backed direct order statistic; `legacy_numpy_higher` preserves source CLEAR/local historical equivalence and PCS `legacy_binary` preserves paper parity. `calibrate_from_bundle()` handles split artifacts and `calibrate_oob_from_bundle()` handles full-pool OOB score rows. Bundle-native CLEAR can retain raw aleatoric OOB/test predictions; `clear-aleatoric` fixes lambda=1, beta=0 and zero epistemic-radius contribution. Standalone CLEAR split/approximate-OOB paths remain backward compatible.
+
+- **`clear.py`** — Backward-compatible `CLEAR_Regression` factory for `RegressionUQ`. The familiar OOB flow is `CLEAR_Regression(..., calibration_mode="oob").train(X_pool, y_pool).calibrate(X_pool, y_pool)`. Split/OOB mismatches and a different calibration pool fail loudly. External `calibrate_from_components` remains the split/external component API.
 
 - **`clear-code/`** — Original full CLEAR implementation (retained for reference). Not imported by any active script.
 

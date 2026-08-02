@@ -1,0 +1,38 @@
+{
+  "analyzer_sha256": "7ad2e5ce4e448d2f31dfdb1008c380595dd0796763a7da7a9209e24c768827f4",
+  "expected_datasets": [
+    "data_energy_efficiency",
+    "data_concrete",
+    "data_insurance",
+    "data_airfoil",
+    "data_debutanizer",
+    "data_qsar",
+    "data_parkinsons",
+    "data_kin8nm",
+    "data_computer",
+    "data_powerplant",
+    "data_naval_propulsion",
+    "data_miami_housing",
+    "data_elevator",
+    "data_ca_housing",
+    "data_superconductor",
+    "data_protein_structure",
+    "data_diamond"
+  ],
+  "expected_seeds": [
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786
+  ],
+  "jobs": 170,
+  "protocol": "native_rf_oob_absolute_residual_v2",
+  "source_digest": "e23c1b9824ecd901e0f116a52dbc19ffade5fa5c569980fcc5aa885b60ee11ff",
+  "status": "ok"
+}

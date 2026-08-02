@@ -1,0 +1,139 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-07-03T14:33:38.065043+00:00",
+  "config_hash": "8754ae6e9731a068",
+  "config": {
+    "script": "notes/pcsuq-plus/oob_paper_repro.py",
+    "script_version": 1,
+    "data_dir": "/root/repos/PCS_UQ/experiments/data/regression",
+    "datasets": [
+      "data_qsar"
+    ],
+    "seeds": [
+      0
+    ],
+    "methods": [
+      "pcs-oob",
+      "pcs-plus-oob"
+    ],
+    "alpha": 0.1,
+    "train_size": 0.8,
+    "val_size": 0.25,
+    "max_samples": 5000,
+    "paper_n_boot": 1000,
+    "n_boot": 20,
+    "top_k": 1,
+    "top_features": 5,
+    "min_group_n": 1,
+    "beta_grid": null,
+    "beta_grid_size": 21,
+    "gamma_min": 1.0,
+    "gamma_max": 1000.0,
+    "calibration_tol": 1e-06,
+    "tree_estimators": 100,
+    "include_mlp": true,
+    "mlp_max_iter": 200,
+    "model_names": null,
+    "thread_policy": {
+      "sklearn_n_jobs": 1,
+      "expected_env": [
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "NUMEXPR_NUM_THREADS=1"
+      ]
+    },
+    "paper_alignment": {
+      "external_split": "train_test_split(..., train_size=train_size, random_state=seed), then cap train pool by slicing",
+      "prediction_check": "internal train_test_split(..., test_size=val_size, random_state=seed) scored by validation R2",
+      "oob_calibration": "train bootstraps on full capped external train pool; calibrate on OOB predictions from that same pool",
+      "prediction": "test intervals use all bootstrap models",
+      "default_val_size_reason": "PCS_UQ/src/PCS/regression/pcs_oob.py default val_size=0.25; paper text says even split for split-calibrated methods"
+    }
+  },
+  "command": "notes/pcsuq-plus/oob_paper_repro.py --datasets data_qsar --seeds 0 --n-boot 20 --out-prefix notes/pcsuq-plus/oob_paper_repro_timing_qsar",
+  "outputs": {
+    "raw": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_raw.csv",
+    "diagnostics": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_diagnostics.csv",
+    "summary": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_summary.csv",
+    "feature_summary": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_feature_summary.csv",
+    "selection": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_selection.csv",
+    "meta": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_meta.json",
+    "smoke": "notes/pcsuq-plus/oob_paper_repro_timing_qsar_smoke.json"
+  },
+  "environment": {
+    "python": "3.11.15 (main, Jun 11 2026, 04:03:40) [Clang 22.1.3 ]",
+    "platform": "Linux-7.0.0-27-generic-x86_64-with-glibc2.43",
+    "numpy": "2.4.3",
+    "pandas": "3.0.3",
+    "sklearn": "1.9.0",
+    "optional_dependencies": {
+      "celer": false,
+      "xgboost": false,
+      "lightgbm": false
+    }
+  },
+  "updated_at_utc": "2026-07-03T14:36:27.902259+00:00",
+  "completed_jobs": 1,
+  "total_jobs": 1,
+  "last_invocation_seconds": 169.83208870887756,
+  "last_invocation_job_seconds": {
+    "count": 1,
+    "mean": 169.7344012260437,
+    "max": 169.7344012260437
+  },
+  "last_method_summaries": {
+    "data_qsar:0": {
+      "pcs-oob": {
+        "beta": 0.0,
+        "gamma": 7.2781592179089785,
+        "oob_all_nan_rows": 1,
+        "oob_min_predictions": 0,
+        "oob_median_predictions": 7.0,
+        "oob_max_predictions": 15,
+        "oob_calibration_coverage": 0.9000435540069687,
+        "oob_calibration_mean_width": 3.693419226983154,
+        "oob_calibration_n_valid": 4592,
+        "calibration_seconds": 1.8783562183380127
+      },
+      "pcs-plus-oob": {
+        "beta": 0.5454842518636721,
+        "gamma": 1.5367287574335933,
+        "oob_all_nan_rows": 1,
+        "oob_min_predictions": 0,
+        "oob_median_predictions": 7.0,
+        "oob_max_predictions": 15,
+        "oob_calibration_coverage": 0.9000435540069687,
+        "oob_calibration_mean_width": 2.4563604548334297,
+        "oob_calibration_n_valid": 4592,
+        "calibration_seconds": 1.922677755355835
+      }
+    }
+  },
+  "aggregate_counts": {
+    "n_datasets": 1,
+    "improved": {
+      "marginal_width": 1,
+      "marginal_coverage": 0,
+      "subgroup_avg_coverage": 0,
+      "worst_subgroup_coverage": 0
+    },
+    "mean_deltas": {
+      "marginal_width": -0.28369431845477,
+      "marginal_coverage": -0.053089643167972156,
+      "subgroup_avg_coverage": -0.06084350120968163,
+      "worst_subgroup_coverage": -0.10909090909090913
+    },
+    "warning_seed_flags": 1,
+    "warning_datasets": 1,
+    "worst_worst_subgroup_regressions": [
+      {
+        "dataset": "data_qsar",
+        "delta_worst_subgroup_coverage_mean": -0.10909090909090913,
+        "delta_subgroup_avg_coverage_mean": -0.06084350120968163,
+        "delta_marginal_mean_width_scaled_mean": -0.28369431845477,
+        "delta_marginal_coverage_mean": -0.053089643167972156
+      }
+    ]
+  }
+}

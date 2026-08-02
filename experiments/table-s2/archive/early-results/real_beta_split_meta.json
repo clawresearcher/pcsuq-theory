@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-07-03T13:36:09.497074+00:00",
+  "config_hash": "e29b9857dcafdaf0",
+  "config": {
+    "script": "notes/pcsuq-plus/real_data_round2.py",
+    "script_version": 1,
+    "data_dir": "/root/repos/PCS_UQ/experiments/data/regression",
+    "datasets": [
+      "data_energy_efficiency",
+      "data_concrete",
+      "data_insurance",
+      "data_airfoil",
+      "data_ca_housing"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split_mode": "beta_split",
+    "alpha": 0.1,
+    "external_train_fraction": 0.8,
+    "max_train_calib": 5000,
+    "shared_calib_train_fraction": 0.5,
+    "beta_split_fractions": {
+      "train": 0.5,
+      "beta": 0.25,
+      "gamma": 0.25
+    },
+    "top_features": 5,
+    "min_group_n": 20,
+    "methods": [
+      "pcs",
+      "pcs-plus"
+    ],
+    "rf": {
+      "n_estimators": 50,
+      "min_samples_leaf": 5,
+      "max_features": 0.33,
+      "n_jobs": 1
+    },
+    "pcs": {
+      "n_boot": 20,
+      "beta_grid_size": 21,
+      "gamma_min": 1.0,
+      "gamma_max": 1000.0,
+      "calibration_tol": 1e-06
+    }
+  },
+  "command": "notes/pcsuq-plus/real_data_round2.py --split-mode beta_split --datasets data_energy_efficiency data_concrete data_insurance data_airfoil data_ca_housing --raw-out notes/pcsuq-plus/real_beta_split_raw.csv --summary-out notes/pcsuq-plus/real_beta_split_summary.csv --subgroup-seed-out notes/pcsuq-plus/real_beta_split_subgroup_by_seed.csv --feature-summary-out notes/pcsuq-plus/real_beta_split_feature_summary.csv --meta-out notes/pcsuq-plus/real_beta_split_meta.json",
+  "outputs": {
+    "raw": "notes/pcsuq-plus/real_beta_split_raw.csv",
+    "summary": "notes/pcsuq-plus/real_beta_split_summary.csv",
+    "subgroup_by_seed": "notes/pcsuq-plus/real_beta_split_subgroup_by_seed.csv",
+    "feature_summary": "notes/pcsuq-plus/real_beta_split_feature_summary.csv",
+    "meta": "notes/pcsuq-plus/real_beta_split_meta.json"
+  },
+  "environment": {
+    "python": "3.11.15 (main, Jun 11 2026, 04:03:40) [Clang 22.1.3 ]",
+    "platform": "Linux-7.0.0-27-generic-x86_64-with-glibc2.43",
+    "numpy": "2.4.3",
+    "pandas": "3.0.3",
+    "sklearn": "1.9.0"
+  },
+  "updated_at_utc": "2026-07-03T13:37:46.307390+00:00",
+  "completed_jobs": 25,
+  "total_jobs": 25,
+  "last_invocation_seconds": 96.80557417869568,
+  "last_invocation_job_seconds": {
+    "count": 25,
+    "mean": 3.8478730583190917,
+    "max": 9.522282838821411
+  },
+  "aggregate_counts": {
+    "n_datasets": 5,
+    "improved": {
+      "marginal_width": 4,
+      "marginal_coverage": 5,
+      "subgroup_avg_coverage": 5,
+      "worst_subgroup_coverage": 2
+    },
+    "mean_deltas": {
+      "marginal_width": -0.019385563434303026,
+      "marginal_coverage": 0.009426524581818873,
+      "subgroup_avg_coverage": 0.00789080370796622,
+      "worst_subgroup_coverage": -0.008743823664128448
+    },
+    "warning_seed_flags": 14,
+    "warning_datasets": 5,
+    "worst_worst_subgroup_regressions": [
+      {
+        "dataset": "data_ca_housing",
+        "delta_worst_subgroup_coverage_mean": -0.028681949505906634,
+        "delta_subgroup_avg_coverage_mean": 0.003464973139454708,
+        "delta_marginal_mean_width_scaled_mean": -0.020660771235062436,
+        "delta_marginal_coverage_mean": 0.006492248062015316
+      },
+      {
+        "dataset": "data_airfoil",
+        "delta_worst_subgroup_coverage_mean": -0.020335617280791807,
+        "delta_subgroup_avg_coverage_mean": 0.015372310147699686,
+        "delta_marginal_mean_width_scaled_mean": -0.04356560136644588,
+        "delta_marginal_coverage_mean": 0.01661129568106301
+      },
+      {
+        "dataset": "data_insurance",
+        "delta_worst_subgroup_coverage_mean": -0.010956010270679939,
+        "delta_subgroup_avg_coverage_mean": 0.0006536872839597585,
+        "delta_marginal_mean_width_scaled_mean": 0.0026115859191473967,
+        "delta_marginal_coverage_mean": 0.0029850746268657025
+      },
+      {
+        "dataset": "data_energy_efficiency",
+        "delta_worst_subgroup_coverage_mean": 0.006773618538324477,
+        "delta_subgroup_avg_coverage_mean": 0.0028730019194235235,
+        "delta_marginal_mean_width_scaled_mean": -0.0023054515909075313,
+        "delta_marginal_coverage_mean": 0.0025974025974027093
+      },
+      {
+        "dataset": "data_concrete",
+        "delta_worst_subgroup_coverage_mean": 0.009480840198411666,
+        "delta_subgroup_avg_coverage_mean": 0.017090046049293428,
+        "delta_marginal_mean_width_scaled_mean": -0.03300757889824668,
+        "delta_marginal_coverage_mean": 0.01844660194174763
+      }
+    ]
+  }
+}

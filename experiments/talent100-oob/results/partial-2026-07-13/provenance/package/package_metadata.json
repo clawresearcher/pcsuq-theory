@@ -1,0 +1,13 @@
+{
+  "created_utc": "20260713T104142Z",
+  "full_sweep_selected": false,
+  "package_kind": "partial",
+  "require_complete": false,
+  "schema": "talent100_quick_package_v1",
+  "selected_counts": {
+    "main": 942,
+    "official_sensitivity": 84,
+    "total": 1026
+  },
+  "selection_semantics": "atomic done marker plus nonempty rows CSV, audit JSON, and arrays NPZ; artifact contents not opened or validated"
+}

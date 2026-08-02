@@ -1,0 +1,65 @@
+{
+  "aggregate_path": "notes/unified-uq/talent100/round2b_cpu_act_smoke/talent_round2b_smoke_incremental_aggregate.csv",
+  "completed_keys": [
+    {
+      "dataset": "cpu_act",
+      "seed": 777
+    }
+  ],
+  "completed_rows_path": "notes/unified-uq/talent100/round2b_cpu_act_smoke/talent_round2b_smoke_completed_rows.csv",
+  "duplicate_audit_keys": [],
+  "exact_expected_key_set": false,
+  "expected_key_count": 10,
+  "full_suite_blockers": [],
+  "full_suite_complete": false,
+  "in_progress_directories": [],
+  "invalid_artifacts": [],
+  "inventory_hash": "sha256:8750a57f615d52439e05dd6d0ca33bc1f2a8dded93535dc09351bb59a4583a6f",
+  "key_suite_complete": false,
+  "method_row_count": 7,
+  "missing_keys": [
+    {
+      "dataset": "cpu_act",
+      "seed": 778
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 779
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 780
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 781
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 782
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 783
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 784
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 785
+    },
+    {
+      "dataset": "cpu_act",
+      "seed": 786
+    }
+  ],
+  "mixed_identities": {},
+  "production_artifacts_ok": false,
+  "production_inventory": false,
+  "round3_streaming_gate_satisfied": false,
+  "status": "ok",
+  "unexpected_keys": [],
+  "valid_job_count": 1
+}

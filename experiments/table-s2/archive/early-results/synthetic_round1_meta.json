@@ -1,0 +1,32 @@
+{
+  "alpha": 0.1,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "scenarios": {
+    "zero_width_homoscedastic": {
+      "n_boot": null,
+      "description": "single linear model, so raw PCS epistemic width is exactly zero"
+    },
+    "bootstrap_homoscedastic": {
+      "n_boot": 30,
+      "description": "bootstrapped linear model with homoscedastic noise"
+    },
+    "two_group_heteroscedastic": {
+      "n_boot": 30,
+      "description": "two groups with 6x noise sd ratio and p(group 1)=0.3"
+    }
+  },
+  "outputs": {
+    "raw": "notes/pcsuq-plus/synthetic_round1_raw.csv",
+    "summary": "notes/pcsuq-plus/synthetic_round1_summary.csv",
+    "calibration_grid": "notes/pcsuq-plus/synthetic_round1_calibration_grid.csv"
+  }
+}

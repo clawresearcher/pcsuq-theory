@@ -1,0 +1,350 @@
+{
+  "artifact_label": "current-env official-source smoke artifact",
+  "created_at_epoch": 1783133605.138883,
+  "cwd": "/root/repos/pcsuq-theory-private",
+  "data_path": "/root/repos/clear-official/data",
+  "data_symlink": {
+    "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/data",
+    "target": "/root/repos/clear-official/data"
+  },
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pygam": "0.12.0",
+    "quantile_forest": "1.4.2",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "generation_runs": [
+    {
+      "alphas": [
+        0.05
+      ],
+      "command": "taskset -c 0-4 timeout 5m prlimit --as=4000000000 --cpu=300 --rss=4000000000 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1 PYTHONPATH=/root/repos/clear-official/PCS_UQ/src /root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python /root/repos/clear-official/src/pcs/train_pcs_quantile.py --datasets data_airfoil --seed_index 0 --n_boot 10 --n_jobs 1 --project_root /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation --alphas 0.05 --top_k 1 --n_runs 1 --qxgb_only --log_file /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/logs/qxgb_nboot10.log",
+      "confidence": 95,
+      "dataset": "data_airfoil",
+      "exit_code": 0,
+      "log": {
+        "gam_gridsearch_seconds": null,
+        "official_reported_dataset_seconds": 0.7457618713378906,
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/logs/qxgb_nboot10.log",
+        "size_bytes": 2541,
+        "tail": [
+          "2026-07-04 10:51:15,352 - INFO - * 1. QXGB: 0.917077",
+          "2026-07-04 10:51:15,352 - INFO - ",
+          "Selected: QXGB",
+          "2026-07-04 10:51:15,352 - INFO - Top 1 of 1 available models",
+          "2026-07-04 10:51:15,352 - INFO - [Seed 0] Standard intervals and medians calculated",
+          "2026-07-04 10:51:15,356 - INFO - Results saved for dataset data_airfoil at confidence level 95",
+          "2026-07-04 10:51:15,356 - INFO - Total time taken for data_airfoil: 0.7457618713378906 seconds",
+          "2026-07-04 10:51:15,356 - INFO - All processing complete!"
+        ]
+      },
+      "n_boot": 10,
+      "n_jobs": 1,
+      "n_runs": 1,
+      "name": "qxgb_nboot10",
+      "observed_shell_wall_seconds": 2.364,
+      "pickle": {
+        "all_run_data_keys": [
+          "alpha",
+          "calib_intervals",
+          "calib_intervals_raw",
+          "calibration_method",
+          "confidence_level",
+          "conformalized",
+          "gam_converged",
+          "gam_parameters",
+          "gamma",
+          "model_performances",
+          "test_intervals",
+          "test_intervals_raw",
+          "top_k",
+          "top_model_names",
+          "train_intervals",
+          "train_intervals_raw",
+          "use_oob",
+          "val_intervals",
+          "val_intervals_raw",
+          "x_calib",
+          "x_test",
+          "x_train",
+          "x_val",
+          "y_calib",
+          "y_test",
+          "y_train",
+          "y_val"
+        ],
+        "alpha": 0.05,
+        "calibrated_interval_shapes": {
+          "calib_intervals": [
+            301,
+            2
+          ],
+          "test_intervals": [
+            301,
+            2
+          ],
+          "train_intervals": [
+            901,
+            2
+          ],
+          "val_intervals": [
+            301,
+            2
+          ]
+        },
+        "calibration_method": "multiplicative",
+        "confidence_level": "95",
+        "conformalized": false,
+        "gam_converged": false,
+        "gam_parameters": {
+          "lam": null,
+          "n_splines": 10
+        },
+        "gamma": 2.922596768476069,
+        "missing_required_keys": [],
+        "model_performances": {
+          "QXGB": 0.9170772920289457
+        },
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/models/pcs_top1_qxgb_1_standard/data_airfoil_pcs_results_95.pkl",
+        "raw_interval_shapes": {
+          "calib_intervals_raw": [
+            301,
+            3
+          ],
+          "test_intervals_raw": [
+            301,
+            3
+          ],
+          "train_intervals_raw": [
+            901,
+            3
+          ],
+          "val_intervals_raw": [
+            301,
+            3
+          ]
+        },
+        "run_keys": [
+          "run_0"
+        ],
+        "size_bytes": 200849,
+        "split_sizes": {
+          "y_calib": 301,
+          "y_test": 301,
+          "y_train": 901,
+          "y_val": 301
+        },
+        "top_k": 1,
+        "top_model_names": [
+          "QXGB"
+        ],
+        "use_oob": false,
+        "x_shapes": {
+          "x_calib": [
+            301,
+            5
+          ],
+          "x_test": [
+            301,
+            5
+          ],
+          "x_train": [
+            901,
+            5
+          ],
+          "x_val": [
+            301,
+            5
+          ]
+        }
+      },
+      "qxgb_only": true,
+      "resource_limits": {
+        "prlimit_as_bytes": 4000000000,
+        "prlimit_cpu_seconds": 300,
+        "prlimit_rss_bytes": 4000000000,
+        "taskset_cpus": "0-4",
+        "timeout": "5m"
+      },
+      "seed_index": 0,
+      "top_k": 1,
+      "variant": "qxgb_only"
+    },
+    {
+      "alphas": [
+        0.05
+      ],
+      "command": "taskset -c 0-4 timeout 3m prlimit --as=4000000000 --cpu=180 --rss=4000000000 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1 PYTHONPATH=/root/repos/clear-official/PCS_UQ/src /root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python /root/repos/clear-official/src/pcs/train_pcs_quantile.py --datasets data_airfoil --seed_index 0 --n_boot 5 --n_jobs 1 --project_root /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation --alphas 0.05 --top_k 1 --n_runs 1 --log_file /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/logs/qpcs_nboot5.log",
+      "confidence": 95,
+      "dataset": "data_airfoil",
+      "exit_code": 0,
+      "log": {
+        "gam_gridsearch_seconds": null,
+        "official_reported_dataset_seconds": 1.171440601348877,
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/logs/qpcs_nboot5.log",
+        "size_bytes": 2692,
+        "tail": [
+          "2026-07-04 10:51:34,388 - INFO -   3. ExpectileGAM: 0.607830",
+          "2026-07-04 10:51:34,388 - INFO - ",
+          "Selected: QXGB",
+          "2026-07-04 10:51:34,388 - INFO - Top 1 of 3 available models",
+          "2026-07-04 10:51:34,388 - INFO - [Seed 0] Standard intervals and medians calculated",
+          "2026-07-04 10:51:34,393 - INFO - Results saved for dataset data_airfoil at confidence level 95",
+          "2026-07-04 10:51:34,393 - INFO - Total time taken for data_airfoil: 1.171440601348877 seconds",
+          "2026-07-04 10:51:34,393 - INFO - All processing complete!"
+        ]
+      },
+      "n_boot": 5,
+      "n_jobs": 1,
+      "n_runs": 1,
+      "name": "qpcs_nboot5",
+      "observed_shell_wall_seconds": 2.5616,
+      "pickle": {
+        "all_run_data_keys": [
+          "alpha",
+          "calib_intervals",
+          "calib_intervals_raw",
+          "calibration_method",
+          "confidence_level",
+          "conformalized",
+          "gam_converged",
+          "gam_parameters",
+          "gamma",
+          "model_performances",
+          "test_intervals",
+          "test_intervals_raw",
+          "top_k",
+          "top_model_names",
+          "train_intervals",
+          "train_intervals_raw",
+          "use_oob",
+          "val_intervals",
+          "val_intervals_raw",
+          "x_calib",
+          "x_test",
+          "x_train",
+          "x_val",
+          "y_calib",
+          "y_test",
+          "y_train",
+          "y_val"
+        ],
+        "alpha": 0.05,
+        "calibrated_interval_shapes": {
+          "calib_intervals": [
+            301,
+            2
+          ],
+          "test_intervals": [
+            301,
+            2
+          ],
+          "train_intervals": [
+            901,
+            2
+          ],
+          "val_intervals": [
+            301,
+            2
+          ]
+        },
+        "calibration_method": "multiplicative",
+        "confidence_level": "95",
+        "conformalized": false,
+        "gam_converged": true,
+        "gam_parameters": {
+          "lam": 1.0,
+          "n_splines": 10
+        },
+        "gamma": 4.7089823968708515,
+        "missing_required_keys": [],
+        "model_performances": {
+          "ExpectileGAM": 0.6078301791215395,
+          "QRF": 0.7777962894379793,
+          "QXGB": 0.9170772920289457
+        },
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation/models/pcs_top1_qpcs_1_standard/data_airfoil_pcs_results_95.pkl",
+        "raw_interval_shapes": {
+          "calib_intervals_raw": [
+            301,
+            3
+          ],
+          "test_intervals_raw": [
+            301,
+            3
+          ],
+          "train_intervals_raw": [
+            901,
+            3
+          ],
+          "val_intervals_raw": [
+            301,
+            3
+          ]
+        },
+        "run_keys": [
+          "run_0"
+        ],
+        "size_bytes": 200993,
+        "split_sizes": {
+          "y_calib": 301,
+          "y_test": 301,
+          "y_train": 901,
+          "y_val": 301
+        },
+        "top_k": 1,
+        "top_model_names": [
+          "QXGB"
+        ],
+        "use_oob": false,
+        "x_shapes": {
+          "x_calib": [
+            301,
+            5
+          ],
+          "x_test": [
+            301,
+            5
+          ],
+          "x_train": [
+            901,
+            5
+          ],
+          "x_val": [
+            301,
+            5
+          ]
+        }
+      },
+      "qxgb_only": false,
+      "resource_limits": {
+        "prlimit_as_bytes": 4000000000,
+        "prlimit_cpu_seconds": 180,
+        "prlimit_rss_bytes": 4000000000,
+        "taskset_cpus": "0-4",
+        "timeout": "3m"
+      },
+      "seed_index": 0,
+      "top_k": 1,
+      "variant": "full_qpcs"
+    }
+  ],
+  "official_source": {
+    "pcs_uq_src": "/root/repos/clear-official/PCS_UQ/src",
+    "pcs_utils": "/root/repos/clear-official/src/pcs/utils.py",
+    "repo": "/root/repos/clear-official",
+    "train_pcs_quantile": "/root/repos/clear-official/src/pcs/train_pcs_quantile.py"
+  },
+  "python_executable": "/root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python",
+  "python_version": "3.11.15",
+  "scratch_project_root": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation",
+  "thread_env": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_MAX_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

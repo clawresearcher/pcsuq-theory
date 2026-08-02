@@ -1,0 +1,2 @@
+seed_jobs,exact_tie_jobs,beta_positive_jobs,datasets,beta_active_datasets,width_better_datasets,score_better_datasets,mean_scaled_width_gain,mean_score_ratio,median_score_ratio,mean_coverage_delta,top1_width_gain_share,top5_width_gain_share,top10_width_gain_share
+922,636,286,97,44,44,32,0.008921812782007215,0.9922100952552686,1.0,-0.00020880174835249835,0.652345764995068,0.8467226861224616,0.9141029949377074

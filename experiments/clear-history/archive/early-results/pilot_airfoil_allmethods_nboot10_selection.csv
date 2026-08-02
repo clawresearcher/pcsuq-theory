@@ -1,0 +1,4 @@
+config_hash,dataset,seed_index,seed,candidate_model,candidate_status,candidate_score,candidate_seconds,candidate_warnings,candidate_error
+9c4f1849e6d49be0,data_airfoil,0,777,OLS,ok,0.4872046126825387,0.002447843551635742,,
+9c4f1849e6d49be0,data_airfoil,0,777,Ridge,ok,0.48408407534258435,0.0030298233032226562,,
+9c4f1849e6d49be0,data_airfoil,0,777,RandomForest,ok,0.5002771669299726,0.02534961700439453,,

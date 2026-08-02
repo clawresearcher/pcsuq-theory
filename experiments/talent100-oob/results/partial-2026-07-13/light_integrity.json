@@ -1,0 +1,29 @@
+{
+  "artifact_jobs": 1026,
+  "metric_rows": 7182,
+  "unique_result_keys": true,
+  "all_essential_metrics_finite": true,
+  "read_errors": [],
+  "main_datasets_represented": 99,
+  "main_datasets_zero_complete": [
+    "colleges"
+  ],
+  "audit_statuses": {
+    "ok": 1026
+  },
+  "B_ep_values": [
+    1000
+  ],
+  "B_al_values": [
+    100
+  ],
+  "smoke_values": [
+    false
+  ],
+  "protocols": [
+    "aligned_talent_official_split_sensitivity_two_stage_oob_v1",
+    "aligned_talent_pcs_repeated_split_two_stage_oob_v1"
+  ],
+  "code_bundle_hash_count": 1,
+  "scientific_protocol_hash_count": 2
+}

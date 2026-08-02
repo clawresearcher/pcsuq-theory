@@ -18,6 +18,8 @@ from plot import plot_grid
 
 METHOD_KWARGS = {
     'pcs': {'n_boot': 50},
+    'pcs-plus': {'n_boot': 50},
+    'pcsuq-plus': {'n_boot': 50},
 }
 
 def parse_tau1_grid(s):
@@ -109,12 +111,12 @@ def main():
     parser.add_argument('--tau1-grid',  default='logspace:-2:2:11',
                         help='"logspace:start:stop:num" or space-separated floats')
     parser.add_argument('--alphas',     nargs='+',  type=float, default=[0.05, 0.1])
-    parser.add_argument('--methods',    default='pcs,conformal,studentized,studentized-linear,clear',
+    parser.add_argument('--methods',    default='pcs,pcs-plus,conformal,studentized,studentized-linear',
                         help='Comma-separated method names')
     parser.add_argument('--no-theory',  action='store_true',
                         help='Suppress theory overlay lines')
     parser.add_argument('--n-jobs',     type=int,   default=-1,
-                        help='Parallel workers (-1 = all CPUs)')
+                        help='Parallel workers (-1 = up to 5 CPUs)')
     parser.add_argument('--name',    default=None,
                         help='Output directory (default: results/<timestamp>/)')
     parser.add_argument('--seed',       type=int,   default=0)
@@ -136,7 +138,8 @@ def main():
     n_test = args.n_test
     methods_list = args.methods.split(',')
 
-    n_jobs = multiprocessing.cpu_count() if args.n_jobs == -1 else args.n_jobs
+    requested_n_jobs = multiprocessing.cpu_count() if args.n_jobs == -1 else args.n_jobs
+    n_jobs = max(1, min(requested_n_jobs, 5))
     n_combos = len(args.alphas) * len(args.p_grid) * len(tau1_range)
     print('=== simulate.py ===')
     print(f'  DGP:      {args.dgp}')

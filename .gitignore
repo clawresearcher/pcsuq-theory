@@ -1,0 +1,25 @@
+# Local Python environments and caches
+.venv*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local orchestration and logs
+.hermes/
+notes/logs/
+**/_logs/
+**/logs/
+*.log
+
+# Bulky generated experiment intermediates
+experiments/**/raw/
+experiments/**/jobs/
+experiments/**/state/
+**/models/
+*.npz
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz

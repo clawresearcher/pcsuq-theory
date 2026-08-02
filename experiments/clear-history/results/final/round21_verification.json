@@ -1,0 +1,32 @@
+{
+  "report_status": "full",
+  "raw_rows": 7650,
+  "all_group_rows": 425,
+  "target_all_group_rows": 425,
+  "completed_dataset_seed_jobs": 85,
+  "target_dataset_seed_jobs": 85,
+  "datasets_completed": 17,
+  "seed_indices_completed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods_per_completed_job_min": 5,
+  "methods_per_completed_job_max": 5,
+  "clear_rows_checked": 170,
+  "clear_epistemic_alignment_all_aligned": true,
+  "clear_selected_pcs_model_nonempty": true,
+  "clear_aleatoric_model_all_xgb": true,
+  "meta_status": "complete",
+  "meta_completed_jobs": 85,
+  "meta_total_jobs": 85,
+  "py_compile_clear_py_exit_status": 0,
+  "py_compile_clear_plus_benchmark_exit_status": 0,
+  "csv_completion_check_exit_status": 0,
+  "metadata_alignment_check_exit_status": 0,
+  "pdflatex_available": true,
+  "pdflatex_exit_status": 0,
+  "pdf_written": true
+}

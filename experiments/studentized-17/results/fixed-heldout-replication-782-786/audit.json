@@ -1,0 +1,26 @@
+{
+  "analyzer_sha256": "c2ebc41cce65c6a719b069fd3948b99afd2a18a618c1e914dcc3835bd5ecb5d0",
+  "expected_candidates": [
+    "source_rf_rf_abs_75",
+    "xgb_rf_abs_oof5_75",
+    "xgb_qrf_q90_oof5_75"
+  ],
+  "expected_seeds": [
+    782,
+    783,
+    784,
+    785,
+    786
+  ],
+  "input_roots": [
+    "/tmp/studentized17-fixed-confirm-v1/fixed"
+  ],
+  "interval_score_identity": "interval_score=40*halved_two_sided_pinball",
+  "job_files": 85,
+  "rows": 510,
+  "selection_role": "heldout_replication_782_786",
+  "source_digest": "c5e8e8497c4af731cd0f991eb4b4e0f5279e631a621f86a16f671df5f4bbc87d",
+  "source_records": 255,
+  "status": "ok",
+  "studentized_rows": 255
+}

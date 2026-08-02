@@ -1,0 +1,10 @@
+config_hash,dataset,seed_index,seed,candidate_model,candidate_status,candidate_score,candidate_seconds,candidate_warnings,candidate_error
+3302b7a99387fb6f,data_energy_efficiency,0,777,OLS,ok,0.9237779969529534,0.0028798580169677734,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,Ridge,ok,0.9219872849446084,0.0031075477600097656,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,Lasso,ok,0.8385555776633324,0.051885128021240234,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,ElasticNet,ok,0.8166429619374389,0.050313472747802734,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,RandomForest,ok,0.9782476447488729,0.12018013000488281,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,ExtraTrees,ok,0.9803525914283034,0.08497262001037598,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,AdaBoost,ok,0.9560138823123475,0.0454714298248291,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,XGBoost,ok,0.9984208344247697,0.035658836364746094,,
+3302b7a99387fb6f,data_energy_efficiency,0,777,MLP,ok,0.7022849523936007,0.2671830654144287,Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.,

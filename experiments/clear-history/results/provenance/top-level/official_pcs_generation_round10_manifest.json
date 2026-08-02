@@ -1,0 +1,497 @@
+{
+  "artifact_label": "round10 current-env official-source multi-dataset smoke artifact",
+  "created_at_epoch": 1783134489.9501407,
+  "cwd": "/root/repos/pcsuq-theory-private",
+  "data_path": "/root/repos/clear-official/data",
+  "data_symlink": {
+    "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/data",
+    "target": "/root/repos/clear-official/data"
+  },
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pygam": "0.12.0",
+    "quantile_forest": "1.4.2",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "generation_runs": [
+    {
+      "alphas": [
+        0.05
+      ],
+      "command": "taskset -c 0-4 timeout 5m prlimit --as=4000000000 --cpu=300 --rss=4000000000 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1 PYTHONPATH=/root/repos/clear-official/PCS_UQ/src /root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python /root/repos/clear-official/src/pcs/train_pcs_quantile.py --datasets data_energy_efficiency --seed_index 0 --n_boot 5 --n_jobs 1 --project_root /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10 --alphas 0.05 --top_k 1 --n_runs 1 --log_file /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_energy_efficiency_qpcs_nboot5.log",
+      "confidence": 95,
+      "dataset": "data_energy_efficiency",
+      "exit_code": 0,
+      "fallback_used": false,
+      "log": {
+        "gam_gridsearch_seconds": null,
+        "official_reported_dataset_seconds": 1.1575260162353516,
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_energy_efficiency_qpcs_nboot5.log",
+        "size_bytes": 2775,
+        "tail": [
+          "2026-07-04 11:05:37,850 - INFO -   3. QRF: 0.972150",
+          "2026-07-04 11:05:37,850 - INFO - ",
+          "Selected: QXGB",
+          "2026-07-04 11:05:37,850 - INFO - Top 1 of 3 available models",
+          "2026-07-04 11:05:37,850 - INFO - [Seed 0] Standard intervals and medians calculated",
+          "2026-07-04 11:05:37,852 - INFO - Results saved for dataset data_energy_efficiency at confidence level 95",
+          "2026-07-04 11:05:37,852 - INFO - Total time taken for data_energy_efficiency: 1.1575260162353516 seconds",
+          "2026-07-04 11:05:37,852 - INFO - All processing complete!"
+        ]
+      },
+      "n_boot": 5,
+      "n_jobs": 1,
+      "n_runs": 1,
+      "name": "qpcs_nboot5",
+      "observed_shell_wall_seconds": 2.6608,
+      "pickle": {
+        "all_run_data_keys": [
+          "alpha",
+          "calib_intervals",
+          "calib_intervals_raw",
+          "calibration_method",
+          "confidence_level",
+          "conformalized",
+          "gam_converged",
+          "gam_parameters",
+          "gamma",
+          "model_performances",
+          "test_intervals",
+          "test_intervals_raw",
+          "top_k",
+          "top_model_names",
+          "train_intervals",
+          "train_intervals_raw",
+          "use_oob",
+          "val_intervals",
+          "val_intervals_raw",
+          "x_calib",
+          "x_test",
+          "x_train",
+          "x_val",
+          "y_calib",
+          "y_test",
+          "y_train",
+          "y_val"
+        ],
+        "alpha": 0.05,
+        "calibrated_interval_shapes": {
+          "calib_intervals": [
+            154,
+            2
+          ],
+          "test_intervals": [
+            154,
+            2
+          ],
+          "train_intervals": [
+            460,
+            2
+          ],
+          "val_intervals": [
+            154,
+            2
+          ]
+        },
+        "calibration_method": "multiplicative",
+        "confidence_level": "95",
+        "conformalized": false,
+        "gam_converged": true,
+        "gam_parameters": {
+          "lam": 0.003981071705534973,
+          "n_splines": 10
+        },
+        "gamma": 4.59620129968971,
+        "missing_required_keys": [],
+        "model_performances": {
+          "ExpectileGAM": 0.9888877977773125,
+          "QRF": 0.9721495705711168,
+          "QXGB": 0.9978810889274224
+        },
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/models/pcs_top1_qpcs_1_standard/data_energy_efficiency_pcs_results_95.pkl",
+        "raw_interval_shapes": {
+          "calib_intervals_raw": [
+            154,
+            3
+          ],
+          "test_intervals_raw": [
+            154,
+            3
+          ],
+          "train_intervals_raw": [
+            460,
+            3
+          ],
+          "val_intervals_raw": [
+            154,
+            3
+          ]
+        },
+        "run_keys": [
+          "run_0"
+        ],
+        "size_bytes": 144572,
+        "split_sizes": {
+          "y_calib": 154,
+          "y_test": 154,
+          "y_train": 460,
+          "y_val": 154
+        },
+        "top_k": 1,
+        "top_model_names": [
+          "QXGB"
+        ],
+        "use_oob": false,
+        "x_shapes": {
+          "x_calib": [
+            154,
+            10
+          ],
+          "x_test": [
+            154,
+            10
+          ],
+          "x_train": [
+            460,
+            10
+          ],
+          "x_val": [
+            154,
+            10
+          ]
+        }
+      },
+      "qxgb_only": false,
+      "resource_limits": {
+        "prlimit_as_bytes": 4000000000,
+        "prlimit_cpu_seconds": 300,
+        "prlimit_rss_bytes": 4000000000,
+        "taskset_cpus": "0-4",
+        "timeout": "5m"
+      },
+      "seed_index": 0,
+      "top_k": 1,
+      "variant": "full_qpcs"
+    },
+    {
+      "alphas": [
+        0.05
+      ],
+      "command": "taskset -c 0-4 timeout 5m prlimit --as=4000000000 --cpu=300 --rss=4000000000 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1 PYTHONPATH=/root/repos/clear-official/PCS_UQ/src /root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python /root/repos/clear-official/src/pcs/train_pcs_quantile.py --datasets data_concrete --seed_index 0 --n_boot 5 --n_jobs 1 --project_root /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10 --alphas 0.05 --top_k 1 --n_runs 1 --log_file /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_concrete_qpcs_nboot5.log",
+      "confidence": 95,
+      "dataset": "data_concrete",
+      "exit_code": 0,
+      "fallback_used": false,
+      "log": {
+        "gam_gridsearch_seconds": null,
+        "official_reported_dataset_seconds": 1.43577241897583,
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_concrete_qpcs_nboot5.log",
+        "size_bytes": 2720,
+        "tail": [
+          "2026-07-04 11:05:48,829 - INFO -   3. QRF: 0.835851",
+          "2026-07-04 11:05:48,829 - INFO - ",
+          "Selected: QXGB",
+          "2026-07-04 11:05:48,829 - INFO - Top 1 of 3 available models",
+          "2026-07-04 11:05:48,829 - INFO - [Seed 0] Standard intervals and medians calculated",
+          "2026-07-04 11:05:48,832 - INFO - Results saved for dataset data_concrete at confidence level 95",
+          "2026-07-04 11:05:48,832 - INFO - Total time taken for data_concrete: 1.43577241897583 seconds",
+          "2026-07-04 11:05:48,832 - INFO - All processing complete!"
+        ]
+      },
+      "n_boot": 5,
+      "n_jobs": 1,
+      "n_runs": 1,
+      "name": "qpcs_nboot5",
+      "observed_shell_wall_seconds": 2.9627,
+      "pickle": {
+        "all_run_data_keys": [
+          "alpha",
+          "calib_intervals",
+          "calib_intervals_raw",
+          "calibration_method",
+          "confidence_level",
+          "conformalized",
+          "gam_converged",
+          "gam_parameters",
+          "gamma",
+          "model_performances",
+          "test_intervals",
+          "test_intervals_raw",
+          "top_k",
+          "top_model_names",
+          "train_intervals",
+          "train_intervals_raw",
+          "use_oob",
+          "val_intervals",
+          "val_intervals_raw",
+          "x_calib",
+          "x_test",
+          "x_train",
+          "x_val",
+          "y_calib",
+          "y_test",
+          "y_train",
+          "y_val"
+        ],
+        "alpha": 0.05,
+        "calibrated_interval_shapes": {
+          "calib_intervals": [
+            206,
+            2
+          ],
+          "test_intervals": [
+            206,
+            2
+          ],
+          "train_intervals": [
+            618,
+            2
+          ],
+          "val_intervals": [
+            206,
+            2
+          ]
+        },
+        "calibration_method": "multiplicative",
+        "confidence_level": "95",
+        "conformalized": false,
+        "gam_converged": true,
+        "gam_parameters": {
+          "lam": 0.003981071705534973,
+          "n_splines": 10
+        },
+        "gamma": 5.762421613559127,
+        "missing_required_keys": [],
+        "model_performances": {
+          "ExpectileGAM": 0.8847520029459947,
+          "QRF": 0.8358510646726967,
+          "QXGB": 0.9021847968523071
+        },
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/models/pcs_top1_qpcs_1_standard/data_concrete_pcs_results_95.pkl",
+        "raw_interval_shapes": {
+          "calib_intervals_raw": [
+            206,
+            3
+          ],
+          "test_intervals_raw": [
+            206,
+            3
+          ],
+          "train_intervals_raw": [
+            618,
+            3
+          ],
+          "val_intervals_raw": [
+            206,
+            3
+          ]
+        },
+        "run_keys": [
+          "run_0"
+        ],
+        "size_bytes": 171308,
+        "split_sizes": {
+          "y_calib": 206,
+          "y_test": 206,
+          "y_train": 618,
+          "y_val": 206
+        },
+        "top_k": 1,
+        "top_model_names": [
+          "QXGB"
+        ],
+        "use_oob": false,
+        "x_shapes": {
+          "x_calib": [
+            206,
+            8
+          ],
+          "x_test": [
+            206,
+            8
+          ],
+          "x_train": [
+            618,
+            8
+          ],
+          "x_val": [
+            206,
+            8
+          ]
+        }
+      },
+      "qxgb_only": false,
+      "resource_limits": {
+        "prlimit_as_bytes": 4000000000,
+        "prlimit_cpu_seconds": 300,
+        "prlimit_rss_bytes": 4000000000,
+        "taskset_cpus": "0-4",
+        "timeout": "5m"
+      },
+      "seed_index": 0,
+      "top_k": 1,
+      "variant": "full_qpcs"
+    },
+    {
+      "alphas": [
+        0.05
+      ],
+      "command": "taskset -c 0-4 timeout 5m prlimit --as=4000000000 --cpu=300 --rss=4000000000 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMEXPR_MAX_THREADS=1 PYTHONPATH=/root/repos/clear-official/PCS_UQ/src /root/repos/pcsuq-theory-private/.venv-pcsuq-oob/bin/python /root/repos/clear-official/src/pcs/train_pcs_quantile.py --datasets data_insurance --seed_index 0 --n_boot 5 --n_jobs 1 --project_root /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10 --alphas 0.05 --top_k 1 --n_runs 1 --log_file /root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_insurance_qpcs_nboot5.log",
+      "confidence": 95,
+      "dataset": "data_insurance",
+      "exit_code": 0,
+      "fallback_used": false,
+      "log": {
+        "gam_gridsearch_seconds": null,
+        "official_reported_dataset_seconds": 3.0696492195129395,
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/logs/data_insurance_qpcs_nboot5.log",
+        "size_bytes": 2728,
+        "tail": [
+          "2026-07-04 11:06:01,611 - INFO -   3. ExpectileGAM: 0.706935",
+          "2026-07-04 11:06:01,611 - INFO - ",
+          "Selected: QRF",
+          "2026-07-04 11:06:01,611 - INFO - Top 1 of 3 available models",
+          "2026-07-04 11:06:01,611 - INFO - [Seed 0] Standard intervals and medians calculated",
+          "2026-07-04 11:06:01,687 - INFO - Results saved for dataset data_insurance at confidence level 95",
+          "2026-07-04 11:06:01,687 - INFO - Total time taken for data_insurance: 3.0696492195129395 seconds",
+          "2026-07-04 11:06:01,687 - INFO - All processing complete!"
+        ]
+      },
+      "n_boot": 5,
+      "n_jobs": 1,
+      "n_runs": 1,
+      "name": "qpcs_nboot5",
+      "observed_shell_wall_seconds": 4.666,
+      "pickle": {
+        "all_run_data_keys": [
+          "alpha",
+          "calib_intervals",
+          "calib_intervals_raw",
+          "calibration_method",
+          "confidence_level",
+          "conformalized",
+          "gam_converged",
+          "gam_parameters",
+          "gamma",
+          "model_performances",
+          "test_intervals",
+          "test_intervals_raw",
+          "top_k",
+          "top_model_names",
+          "train_intervals",
+          "train_intervals_raw",
+          "use_oob",
+          "val_intervals",
+          "val_intervals_raw",
+          "x_calib",
+          "x_test",
+          "x_train",
+          "x_val",
+          "y_calib",
+          "y_test",
+          "y_train",
+          "y_val"
+        ],
+        "alpha": 0.05,
+        "calibrated_interval_shapes": {
+          "calib_intervals": [
+            268,
+            2
+          ],
+          "test_intervals": [
+            268,
+            2
+          ],
+          "train_intervals": [
+            802,
+            2
+          ],
+          "val_intervals": [
+            268,
+            2
+          ]
+        },
+        "calibration_method": "multiplicative",
+        "confidence_level": "95",
+        "conformalized": false,
+        "gam_converged": true,
+        "gam_parameters": {
+          "lam": 63.0957344480193,
+          "n_splines": 10
+        },
+        "gamma": 42.06024630740285,
+        "missing_required_keys": [],
+        "model_performances": {
+          "ExpectileGAM": 0.7069351895112014,
+          "QRF": 0.8204555036653572,
+          "QXGB": 0.813882816940177
+        },
+        "path": "/root/repos/pcsuq-theory-private/notes/clear-plus/official_pcs_generation_round10/models/pcs_top1_qpcs_1_standard/data_insurance_pcs_results_95.pkl",
+        "raw_interval_shapes": {
+          "calib_intervals_raw": [
+            268,
+            3
+          ],
+          "test_intervals_raw": [
+            268,
+            3
+          ],
+          "train_intervals_raw": [
+            802,
+            3
+          ],
+          "val_intervals_raw": [
+            268,
+            3
+          ]
+        },
+        "run_keys": [
+          "run_0"
+        ],
+        "size_bytes": 222377,
+        "split_sizes": {
+          "y_calib": 268,
+          "y_test": 268,
+          "y_train": 802,
+          "y_val": 268
+        },
+        "top_k": 1,
+        "top_model_names": [
+          "QRF"
+        ],
+        "use_oob": false,
+        "x_shapes": {
+          "x_calib": [
+            268,
+            8
+          ],
+          "x_test": [
+            268,
+            8
+          ],
+          "x_train": [
+            802,
+            8
+          ],
+          "x_val": [
+            268,
+            8
+          ]
+        }
+      },
+      "qxgb_only": false,
+      "resource_limits": {
+        "prlimit_as_bytes": 4000000000,
+        "prlimit_cpu_seconds": 300,
+        "prlimit_rss_bytes": 4000000000,
+        "taskset_cpus": "0-4",
+        "timeout": "5m"
+      },
+      "seed_index": 0,
+      "top_k": 1,
+      "variant": "full_qpcs"
+    }
+  ]
+}

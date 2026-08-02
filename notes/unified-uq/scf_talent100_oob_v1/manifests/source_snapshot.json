@@ -1,0 +1,14 @@
+{
+  "files": {
+    "src/benchmark_protocol.py": "a652958829bc6a1f737def944e4e7ed7a896cacce95029521d0f32a0126520e2",
+    "src/component_bundle.py": "6d63b1c56e43b8c8169daf2060ce3d7168e771039d6fbc29d8db34a09eb406ff",
+    "src/notes/unified-uq/frozen_lambda_grid.py": "53ad66aa950d7e64f9647bfa978ed734b718f1a14d8a354612a96d29dfa193b4",
+    "src/notes/unified-uq/oob_pilot_runner.py": "9af6e39ada7f70879c42b6fe673116e7a8a602599361f254b05d2cf7a25e76fa",
+    "src/notes/unified-uq/talent100/talent_oob_benchmark_runner.py": "e3f83422c9f53a99038ed4bfcd597918e4fefc3b7e0818d59d36867abff76fe4",
+    "src/talent_dataset_adapter.py": "023baca8a2a2cc345eef5fa3dea45c1d2a78eecdc5aecd9b4cbe44919d95a419",
+    "src/talent_inventory_contract.py": "272c03cca36921ae1f218c8534e51a4c890d096254feb867bff09b51d373155a",
+    "src/unified_uq.py": "480ea8eee14797fe3d3beb01e211033e4dda98c7be8ed32883287d3f9905c7a8"
+  },
+  "schema": "talent100_source_snapshot_v1",
+  "source_count": 8
+}

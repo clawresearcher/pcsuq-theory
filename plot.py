@@ -8,9 +8,12 @@ C_CONF  = '#9467bd'  # purple
 C_CQR   = '#4682B4'  # steel blue
 C_STUD  = '#DAA520'  # goldenrod (yellow)
 C_CLEAR = '#6B8E23'  # sage green
+C_PLUS  = '#1B9E77'  # teal
 
 METHOD_STYLES = {
     'pcs':               {'color': C_PCS,   'label': 'PCS-UQ'},
+    'pcs-plus':          {'color': C_PLUS,  'label': 'PCS-UQ+'},
+    'pcsuq-plus':        {'color': C_PLUS,  'label': 'PCS-UQ+'},
     'conformal':         {'color': C_CONF,  'label': 'additive'},
     'studentized':       {'color': C_CLEAR, 'label': 'studentized (quad)'},
     'studentized-linear':{'color': C_STUD,  'label': 'studentized'},

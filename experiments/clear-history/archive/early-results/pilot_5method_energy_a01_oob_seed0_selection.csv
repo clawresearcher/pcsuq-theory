@@ -1,0 +1,6 @@
+config_hash,dataset,seed_index,seed,candidate_model,candidate_status,candidate_score,candidate_seconds,candidate_warnings,candidate_error
+af1eb911e38a595e,data_energy_efficiency,0,777,OLS,ok,0.9237779969529534,0.002726316452026367,,
+af1eb911e38a595e,data_energy_efficiency,0,777,Ridge,ok,0.9219872849446084,0.003326416015625,,
+af1eb911e38a595e,data_energy_efficiency,0,777,RandomForest,ok,0.9782476447488729,0.11940240859985352,,
+af1eb911e38a595e,data_energy_efficiency,0,777,ExtraTrees,ok,0.9803525914283034,0.08536839485168457,,
+af1eb911e38a595e,data_energy_efficiency,0,777,XGBoost,ok,0.9984208344247697,0.038613080978393555,,

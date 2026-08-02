@@ -5,8 +5,8 @@ from sklearn.pipeline import Pipeline
 from scipy.optimize import minimize
 from scipy.stats import norm
 from regression import PCS_Regression
+from unified_uq import RegressionUQ
 from linregmulti import LinRegMultiplicative
-from clear import CLEAR_Regression
 
 
 def _fit_quantile(X, y, q):
@@ -27,11 +27,26 @@ def run_pcs(X_train, y_train, X_calib, y_calib, X_test, alpha, n_boot=100):
     return pcs.predict(X_test)
 
 
+def run_pcs_plus(X_train, y_train, X_calib, y_calib, X_test, alpha, n_boot=100):
+    model = LinearRegression(fit_intercept=False)
+    pcs = PCS_Regression(
+        base_models={'lr': model},
+        seed=100,
+        n_boot=n_boot,
+        alpha=alpha,
+        calibration_method='multiplicative_plus',
+    )
+    pcs.train(X_train, y_train)
+    pcs.calibrate(X_calib, y_calib)
+    return pcs.predict(X_test)
+
+
 def run_conformal(X_train, y_train, X_calib, y_calib, X_test, alpha):
     model = LinearRegression(fit_intercept=False)
-    conformal = PCS_Regression(
+    conformal = RegressionUQ(
+        method='additive',
         base_models={'lr': model}, seed=100, n_boot=None,
-        calibration_method='additive', alpha=alpha,
+        alpha=alpha,
     )
     conformal.train(X_train, y_train, loo_idx=None)
     conformal.calibrate(X_calib, y_calib)
@@ -44,9 +59,10 @@ def run_studentized(X_train, y_train, X_calib, y_calib, X_test, alpha):
         ('poly', PolynomialFeatures(degree=2)),
         ('lr', LinearRegression(fit_intercept=True)),
     ])
-    conformal = PCS_Regression(
+    conformal = RegressionUQ(
+        method='studentized',
         base_models={'lr': model}, seed=100, n_boot=None,
-        calibration_method='multiplicative', alpha=alpha, sd_estimator=sd_estimator,
+        alpha=alpha, sd_estimator=sd_estimator,
     )
     conformal.train(X_train, y_train, loo_idx=None)
     conformal.calibrate(X_calib, y_calib)
@@ -56,9 +72,10 @@ def run_studentized(X_train, y_train, X_calib, y_calib, X_test, alpha):
 def run_studentized_linear(X_train, y_train, X_calib, y_calib, X_test, alpha):
     model = LinearRegression(fit_intercept=False)
     sd_estimator = LinearRegression(fit_intercept=True)
-    conformal = PCS_Regression(
+    conformal = RegressionUQ(
+        method='studentized',
         base_models={'lr': model}, seed=100, n_boot=None,
-        calibration_method='multiplicative', alpha=alpha, sd_estimator=sd_estimator,
+        alpha=alpha, sd_estimator=sd_estimator,
     )
     conformal.train(X_train, y_train, loo_idx=None)
     conformal.calibrate(X_calib, y_calib)
@@ -86,12 +103,115 @@ def run_linreg(X_train, y_train, X_calib, y_calib, X_test, alpha):
 
 
 def run_clear(X_train, y_train, X_calib, y_calib, X_test, alpha):
+    try:
+        from clear import CLEAR_Regression
+    except ImportError as exc:
+        raise ImportError(
+            "CLEAR requires optional dependency quantile_forest; install it before "
+            "requesting method 'clear'. PCS and PCS-UQ+ do not require it."
+        ) from exc
+
     clear = CLEAR_Regression(
         alpha=alpha, n_bootstraps=50, model='poly', degree=1, random_state=100,
     )
     clear.train(X_train, y_train)
     clear.calibrate(X_calib, y_calib)
     return clear.predict(X_test)
+
+
+def run_clear_plus(X_train, y_train, X_calib, y_calib, X_test, alpha):
+    try:
+        from clear import CLEAR_Regression
+    except ImportError as exc:
+        raise ImportError(
+            "CLEAR+ requires optional CLEAR dependencies; install them before "
+            "requesting method 'clear-plus'."
+        ) from exc
+
+    clear = CLEAR_Regression(
+        alpha=alpha,
+        n_bootstraps=50,
+        model='poly',
+        degree=1,
+        random_state=100,
+        beta_grid_size=21,
+    )
+    clear.train(X_train, y_train)
+    clear.calibrate(X_calib, y_calib)
+    return clear.predict(X_test)
+
+
+def _run_clear_oob(
+    X_train,
+    y_train,
+    X_calib,
+    y_calib,
+    X_test,
+    alpha,
+    *,
+    plus,
+    n_bootstraps=50,
+    lambda_grid=None,
+):
+    """Run fully OOB CLEAR on the combined non-test observation pool."""
+    try:
+        from clear import CLEAR_Regression
+    except ImportError as exc:
+        name = "CLEAR+" if plus else "CLEAR"
+        raise ImportError(
+            f"{name} OOB requires optional CLEAR dependencies; install them before "
+            f"requesting method '{'clear-plus-oob' if plus else 'clear-oob'}'."
+        ) from exc
+
+    X_pool = np.concatenate([X_train, X_calib], axis=0)
+    y_pool = np.concatenate([y_train, y_calib], axis=0)
+    clear = CLEAR_Regression(
+        alpha=alpha,
+        n_bootstraps=n_bootstraps,
+        model='poly',
+        degree=1,
+        random_state=100,
+        lambda_grid=lambda_grid,
+        beta_grid_size=21 if plus else 1,
+        calibration_mode='oob',
+    )
+    clear.train(X_pool, y_pool)
+    clear.calibrate(X_pool, y_pool)
+    return clear.predict(X_test)
+
+
+def run_clear_oob(
+    X_train, y_train, X_calib, y_calib, X_test, alpha,
+    n_bootstraps=50, lambda_grid=None,
+):
+    return _run_clear_oob(
+        X_train,
+        y_train,
+        X_calib,
+        y_calib,
+        X_test,
+        alpha,
+        plus=False,
+        n_bootstraps=n_bootstraps,
+        lambda_grid=lambda_grid,
+    )
+
+
+def run_clear_plus_oob(
+    X_train, y_train, X_calib, y_calib, X_test, alpha,
+    n_bootstraps=50, lambda_grid=None,
+):
+    return _run_clear_oob(
+        X_train,
+        y_train,
+        X_calib,
+        y_calib,
+        X_test,
+        alpha,
+        plus=True,
+        n_bootstraps=n_bootstraps,
+        lambda_grid=lambda_grid,
+    )
 
 
 def run_cqr(X_train, y_train, X_calib, y_calib, X_test, alpha):
@@ -111,6 +231,8 @@ def run_cqr(X_train, y_train, X_calib, y_calib, X_test, alpha):
 
 METHOD_REGISTRY = {
     'pcs': run_pcs,
+    'pcs-plus': run_pcs_plus,
+    'pcsuq-plus': run_pcs_plus,
     'conformal': run_conformal,
     'studentized': run_studentized,
     'studentized-linear': run_studentized_linear,
@@ -118,4 +240,7 @@ METHOD_REGISTRY = {
     'linreg': run_linreg,
     'cqr': run_cqr,
     'clear': run_clear,
+    'clear-plus': run_clear_plus,
+    'clear-oob': run_clear_oob,
+    'clear-plus-oob': run_clear_plus_oob,
 }

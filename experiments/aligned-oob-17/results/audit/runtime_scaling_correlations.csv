@@ -1,0 +1,6 @@
+selected_center,jobs,corr_rows_total_seconds,corr_rows_bundle_seconds
+AdaBoost,4,,
+ExtraTrees,13,0.8300948001564739,0.2596109497158286
+MLP,10,,
+RandomForest,30,0.062205791724165314,0.15831815431981455
+XGBoost,113,0.4242132171421974,0.27164095524882076

@@ -1,0 +1,13 @@
+suite,method,method_label,n_datasets,ratio_of_macro_means,mean_of_dataset_ratios
+aligned-17,additive_split,Additive split,17,1.402291351396601,1.4338658327560687
+aligned-17,additive_oob,Additive OOB,17,1.0768870044487533,1.04591552184483
+aligned-17,pcs_uq_oob,PCS-UQ,17,1.0,1.0
+aligned-17,pcs_plus_oob,PCS-UQ+,17,0.9652474868201267,0.9538569904836196
+aligned-17,clear_oob,CLEAR,17,1.0063578462197658,0.9896336820751732
+aligned-17,clear_plus_oob,CLEAR+,17,0.9998481643341663,0.9837710093369526
+talent,additive_split,Additive split,97,1.1007536597119356,1.2475962688522455
+talent,additive_oob,Additive OOB,97,1.059832979522347,1.1721425002554104
+talent,pcs_uq_oob,PCS-UQ,97,1.0,1.0
+talent,pcs_plus_oob,PCS-UQ+,97,0.9205682317561904,0.9457031829172636
+talent,clear_oob,CLEAR,97,0.9608517000329864,0.9849210528896639
+talent,clear_plus_oob,CLEAR+,97,0.9267744303855626,0.9675405577168401

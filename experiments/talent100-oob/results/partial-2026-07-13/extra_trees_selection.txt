@@ -1,0 +1,86 @@
+
+ aligned17 jobs 170 datasets 17
+selected_center
+XGBoost         113
+RandomForest     30
+ExtraTrees       13
+MLP              10
+AdaBoost          4
+ExtraTrees 13 (7.65%) datasets 3
+dataset
+data_qsar                6
+data_naval_propulsion    4
+data_superconductor      3
+
+ talent_main jobs 942 datasets 99
+selected_center
+XGBoost         463
+RandomForest    237
+ExtraTrees       80
+MLP              41
+OLS              36
+Ridge            36
+AdaBoost         27
+Lasso            14
+ElasticNet        8
+ExtraTrees 80 (8.49%) datasets 20
+dataset
+yprop_4_1                               9
+Kaggle_bike_sharing_demand_challange    7
+sensory                                 7
+CPS1988                                 6
+Parkinson_Multiple_Sound_Recording      6
+Data_Science_Salaries                   5
+communities_and_crime                   5
+BNG(lowbwt)                             4
+OnlineNewsPopularity                    4
+us_crime                                4
+archive_r56_Portuguese                  4
+Mobile_Phone_Market_in_Ghana            4
+stock_fardamento02                      3
+Superconductivty                        3
+MIP-2016-regression                     2
+CPMP-2015-regression                    2
+chscase_foot                            2
+1000-Cameras-Dataset                    1
+socmob                                  1
+topo_2_1                                1
+
+ talent_sensitivity jobs 84 datasets 84
+selected_center
+XGBoost         44
+RandomForest    23
+ExtraTrees       7
+OLS              3
+Lasso            2
+AdaBoost         2
+MLP              2
+Ridge            1
+ExtraTrees 7 (8.33%) datasets 7
+dataset
+BNG(lowbwt)                             1
+CPMP-2015-regression                    1
+Data_Science_Salaries                   1
+Kaggle_bike_sharing_demand_challange    1
+Mobile_Phone_Market_in_Ghana            1
+us_crime                                1
+yprop_4_1                               1
+
+ORIGINAL REPOSITORY AGGREGATES
+data_airfoil type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_ca_housing type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_computer type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_concrete type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_debutanizer type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_diamond type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_elevator type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_energy_efficiency type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_insurance type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_kin8nm type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_miami_housing type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_naval_propulsion type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_parkinsons type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_powerplant type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_protein_structure type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_qsar type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
+data_superconductor type dict keys ['coverage', 'mean_width', 'median_width', 'mean_width_scaled', 'median_width_scaled', 'train_time', 'pred_time', 'scaled_pred_time'] modelish {}
