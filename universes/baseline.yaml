@@ -1,0 +1,17 @@
+id: baseline
+description: |
+  Promoted interpretation: mixed-protocol overview is descriptive, current
+  subgroup panels use the exactly paired four-method OOB roster, subgroup-specific
+  width normalization, fixed stored/displayed groups, and ten-seed mean/SD.
+
+decisions:
+  comparison_protocol: descriptive_mixed
+  method_roster: current_four
+  width_normalization: subgroup_response_range
+  subgroup_definitions: stored_displayed
+  seed_aggregation: mean_sd_777_786
+  ca_panel_policy: merge_upper_bins
+  figure_axis_policy: paper_ranges_with_expansion
+  paper_asset_policy: byte_identical_assets
+  talent_snapshot_scope: frozen_partial
+  paper_reference_mode: forensic_audit

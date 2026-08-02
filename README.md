@@ -30,6 +30,20 @@ uv run python -m compileall -q src scripts tests
 The core package needs NumPy and scikit-learn. Benchmark runners additionally
 need pandas, XGBoost, quantile-forest, and pygam.
 
+## ASTRA scientific interface
+
+`astra.yaml` registers the promoted benchmark summaries, current paired subgroup
+analysis, preserved arXiv assets, TALENT partial snapshot, and paper-reference
+audit as inspectable scientific objects. `universes/baseline.yaml` records the
+promoted interpretation choices. ASTRA is descriptive here: validation establishes
+that the dependencies and choices are well formed, not that every result is true
+or every mixed-protocol comparison is causally identified.
+
+```bash
+uvx --from astra-tools astra validate astra.yaml
+uvx --from astra-tools astra validate universes/baseline.yaml --analysis astra.yaml
+```
+
 ## Figures
 
 ```bash
