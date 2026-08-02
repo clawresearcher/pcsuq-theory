@@ -37,10 +37,12 @@ python -m scripts.plot_average_lengths
 python -m scripts.plot_width_ratios
 ```
 
-The paper-style 17-dataset subgroup analysis is documented in
-`studies/subgroups.md`; it applies one interpretable feature per dataset using
-the stored/displayed paper groups and combines retained historical summaries
-with exactly paired current OOB row-level artifacts.
+The paper-style subgroup material has two explicitly separate surfaces:
+
+- `studies/paper-s1-s7.md` preserves the exact arXiv v3 Figures S1-S7 as
+  canonical vector PDFs and 300-DPI PNGs.
+- `studies/subgroups.md` extends the checked-in legacy repository-era benchmark
+  to exactly paired current OOB row-level artifacts; it is not a v3 reproduction.
 
 Both commands read only tracked files under `results/figures/`. They fail closed
 when a source hash, row count, dataset registry, method registry, or numerical

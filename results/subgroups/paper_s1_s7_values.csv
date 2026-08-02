@@ -1,0 +1,57 @@
+figure,dataset,feature,panel,panel_title,subgroup,method,mean_width_scaled_mean,coverage_mean
+S1,data_miami_housing,TOT_LVG_AREA,1,(A) House Area <= 2850 sq.ft.,"(0, 2850]",PCS,0.0599521514386658,0.9016059433581101
+S1,data_miami_housing,TOT_LVG_AREA,2,(B) House Area > 2850 sq.ft.,"(2850, 10000]",PCS,0.18386532163310476,0.9158752271642001
+S1,data_miami_housing,TOT_LVG_AREA,1,(A) House Area <= 2850 sq.ft.,"(0, 2850]",Split Conformal (XGBoost),0.09972129754720596,0.9431881305193874
+S1,data_miami_housing,TOT_LVG_AREA,2,(B) House Area > 2850 sq.ft.,"(2850, 10000]",Split Conformal (XGBoost),0.0997212933024812,0.6808787727493826
+S1,data_miami_housing,TOT_LVG_AREA,1,(A) House Area <= 2850 sq.ft.,"(0, 2850]",Studentized Conformal (Bagged Ensemble),0.0704801268771152,0.9034973139785991
+S1,data_miami_housing,TOT_LVG_AREA,2,(B) House Area > 2850 sq.ft.,"(2850, 10000]",Studentized Conformal (Bagged Ensemble),0.20751741047544567,0.8915895563713194
+S1,data_miami_housing,TOT_LVG_AREA,1,(A) House Area <= 2850 sq.ft.,"(0, 2850]",J+aB (XGBoost),0.07928102424824417,0.9392328728798851
+S1,data_miami_housing,TOT_LVG_AREA,2,(B) House Area > 2850 sq.ft.,"(2850, 10000]",J+aB (XGBoost),0.0793819729202648,0.6809433951178046
+S2,data_insurance,smoker_yes,1,(A) Non-Smoker,0,PCS,0.16687934589726777,0.9059402502294027
+S2,data_insurance,smoker_yes,2,(B) Smoker,1,PCS,0.18779895546739422,0.914941701468045
+S2,data_insurance,smoker_yes,1,(A) Non-Smoker,0,Split Conformal (XGBoost),0.31138743489521586,0.8947302231406068
+S2,data_insurance,smoker_yes,2,(B) Smoker,1,Split Conformal (XGBoost),0.3113874421473122,0.9268009589926794
+S2,data_insurance,smoker_yes,1,(A) Non-Smoker,0,Studentized Conformal (Bagged Ensemble),0.20391921570422059,0.9264134517183418
+S2,data_insurance,smoker_yes,2,(B) Smoker,1,Studentized Conformal (Bagged Ensemble),0.30674867001674616,0.8051439600503804
+S2,data_insurance,smoker_yes,1,(A) Non-Smoker,0,J+aB (XGBoost),0.23585059516218423,0.9002543099436803
+S2,data_insurance,smoker_yes,2,(B) Smoker,1,J+aB (XGBoost),0.23586608096535353,0.9401833555974235
+S3,data_energy_efficiency,Roof_Area,1,(A) Roof Area <= 200 sq.m.,"(0, 200]",PCS,0.04101099886891084,0.9134726989971182
+S3,data_energy_efficiency,Roof_Area,2,(B) Roof Area > 200 sq.m.,"(200, 400]",PCS,0.020043518936288203,0.9240404373668509
+S3,data_energy_efficiency,Roof_Area,1,(A) Roof Area <= 200 sq.m.,"(0, 200]",Split Conformal (XGBoost),0.04406919906999487,0.8348235722321489
+S3,data_energy_efficiency,Roof_Area,2,(B) Roof Area > 200 sq.m.,"(200, 400]",Split Conformal (XGBoost),0.04406920238017316,0.965458836753133
+S3,data_energy_efficiency,Roof_Area,1,(A) Roof Area <= 200 sq.m.,"(0, 200]",Studentized Conformal (Bagged Ensemble),0.13829907187284546,0.9051399762966172
+S3,data_energy_efficiency,Roof_Area,2,(B) Roof Area > 200 sq.m.,"(200, 400]",Studentized Conformal (Bagged Ensemble),0.07387360166488016,0.9354018576761962
+S3,data_energy_efficiency,Roof_Area,1,(A) Roof Area <= 200 sq.m.,"(0, 200]",J+aB (XGBoost),0.03326577689842898,0.8673336251135536
+S3,data_energy_efficiency,Roof_Area,2,(B) Roof Area > 200 sq.m.,"(200, 400]",J+aB (XGBoost),0.03322263838096497,0.9686962685989966
+S4,data_airfoil,frequency,1,(A) Frequency <= 4500 Hz.,"(0, 4500]",PCS,0.1336660049559339,0.9285130536540805
+S4,data_airfoil,frequency,2,(B) Frequency > 4500 Hz.,"(4500, 20000]",PCS,0.13735155970252771,0.8977352430611198
+S4,data_airfoil,frequency,1,(A) Frequency <= 4500 Hz.,"(0, 4500]",Split Conformal (XGBoost),0.20072866204060805,0.9158039885189371
+S4,data_airfoil,frequency,2,(B) Frequency > 4500 Hz.,"(4500, 20000]",Split Conformal (XGBoost),0.20072867371814462,0.9077380509475594
+S4,data_airfoil,frequency,1,(A) Frequency <= 4500 Hz.,"(0, 4500]",Studentized Conformal (Bagged Ensemble),0.34289900006234386,0.920915075033878
+S4,data_airfoil,frequency,2,(B) Frequency > 4500 Hz.,"(4500, 20000]",Studentized Conformal (Bagged Ensemble),0.3589809486155451,0.88998997876547
+S4,data_airfoil,frequency,1,(A) Frequency <= 4500 Hz.,"(0, 4500]",J+aB (XGBoost),0.13741979189262923,0.9051324712767552
+S4,data_airfoil,frequency,2,(B) Frequency > 4500 Hz.,"(4500, 20000]",J+aB (XGBoost),0.13745764358830528,0.907281353648757
+S5,data_concrete,Age,1,(A) Age <= 50 days,"(0, 50]",PCS,0.17649127451297658,0.9097719155431111
+S5,data_concrete,Age,2,(B) Age > 50 days,"(50, 400]",PCS,0.16063109254963723,0.9297300125122565
+S5,data_concrete,Age,1,(A) Age <= 50 days,"(0, 50]",Split Conformal (XGBoost),0.24745249269383435,0.8927354542505043
+S5,data_concrete,Age,2,(B) Age > 50 days,"(50, 400]",Split Conformal (XGBoost),0.24745249025271607,0.9408565107598758
+S5,data_concrete,Age,1,(A) Age <= 50 days,"(0, 50]",Studentized Conformal (Bagged Ensemble),0.31088219116347304,0.9144479098952851
+S5,data_concrete,Age,2,(B) Age > 50 days,"(50, 400]",Studentized Conformal (Bagged Ensemble),0.31089789005043855,0.8684992006694128
+S5,data_concrete,Age,1,(A) Age <= 50 days,"(0, 50]",J+aB (XGBoost),0.1795440229460955,0.8822694401304476
+S5,data_concrete,Age,2,(B) Age > 50 days,"(50, 400]",J+aB (XGBoost),0.17952920294592536,0.9542909196067091
+S6,data_ca_housing,med_income,1,(A) Income <= $70K,"(0.0, 7.0]",PCS,0.2663951609348282,0.9014312777615288
+S6,data_ca_housing,med_income,2,(B) Income > $70K,"(7.0, 9.5]",PCS,0.3657842834024193,0.9154973239906511
+S6,data_ca_housing,med_income,1,(A) Income <= $70K,"(0.0, 7.0]",Split Conformal (XGBoost),0.36655842636552105,0.9069699868286787
+S6,data_ca_housing,med_income,2,(B) Income > $70K,"(7.0, 9.5]",Split Conformal (XGBoost),0.36655843291000995,0.8443228232548032
+S6,data_ca_housing,med_income,1,(A) Income <= $70K,"(0.0, 7.0]",Studentized Conformal (Bagged Ensemble),0.33885944436749355,0.8974781653197089
+S6,data_ca_housing,med_income,2,(B) Income > $70K,"(7.0, 9.5]",Studentized Conformal (Bagged Ensemble),0.48105520477763647,0.8979610252792541
+S6,data_ca_housing,med_income,1,(A) Income <= $70K,"(0.0, 7.0]",J+aB (XGBoost),0.30799013262767494,0.9031180332840986
+S6,data_ca_housing,med_income,2,(B) Income > $70K,"(7.0, 9.5]",J+aB (XGBoost),0.3080821911653743,0.849470356539223
+S7,data_powerplant,AT,1,(A) Temperature <= 17 C,"(0, 17]",PCS,0.1479092421009873,0.9210168892430064
+S7,data_powerplant,AT,2,(B) Temperature > 17 C,"(17, 40]",PCS,0.13330782830172633,0.8932582541977443
+S7,data_powerplant,AT,1,(A) Temperature <= 17 C,"(0, 17]",Split Conformal (XGBoost),0.1598829891849357,0.893926515708214
+S7,data_powerplant,AT,2,(B) Temperature > 17 C,"(17, 40]",Split Conformal (XGBoost),0.1598829971535845,0.905470707901233
+S7,data_powerplant,AT,1,(A) Temperature <= 17 C,"(0, 17]",Studentized Conformal (Bagged Ensemble),0.18187703898978583,0.9178894458519032
+S7,data_powerplant,AT,2,(B) Temperature > 17 C,"(17, 40]",Studentized Conformal (Bagged Ensemble),0.15953947309473387,0.8938441516626255
+S7,data_powerplant,AT,1,(A) Temperature <= 17 C,"(0, 17]",J+aB (XGBoost),0.138757144088471,0.905281192481629
+S7,data_powerplant,AT,2,(B) Temperature > 17 C,"(17, 40]",J+aB (XGBoost),0.13875000761652456,0.9002821468934513

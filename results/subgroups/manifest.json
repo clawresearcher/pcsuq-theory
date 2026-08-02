@@ -1,5 +1,6 @@
 {
-  "contract": "PCS-UQ Section 4.3 / Table S2 / Figures S1-S2: one fixed feature per dataset",
+  "contract": "legacy PCS_UQ repository subgroup artifacts: one interpretable feature per dataset",
+  "artifact_era": "pre-arXiv-v3 repository artifact era; current v3 section/figure numbering and baseline roster differ",
   "datasets": 17,
   "seeds": [
     777,
@@ -253,6 +254,10 @@
     "paper_results": "2cf92c3279604a77ebf40f0063644b3b714ce094ea25df3ebdbdb8d9de52d213"
   },
   "source_sets": {
+    "grouping_inputs": {
+      "file_count": 51,
+      "sha256": "c629bd6f28ec97c4395fe508c69acd56e70f598fa1c951ddd2a403416fad50a7"
+    },
     "aligned_oob_arrays": {
       "file_count": 170,
       "sha256": "a1e7aa4b5721c84ce4216996d9287d3930593cb30cb75b27869b7320c6868469"
@@ -262,9 +267,15 @@
       "sha256": "3ceb8e72b015156fbfdc40280b31f87871a7bac3463112d8cb3b7518e63b01d1"
     }
   },
+  "omissions": {
+    "rule": "fixed left-open/right-closed bins omit rows whose group label is missing",
+    "test_row_appearances": 107,
+    "affected_dataset_seed_jobs": 11
+  },
   "output_sha256": {
     "fixed_subgroups.csv": "9c619133458b01613aebd97233553320d9512f15151ef606f6b507f9bf53e36c",
-    "current_oob_job_subgroups.csv": "3533547d4907b8f8132c871a81c276bf63a278490cd7b66925ca23357040a040",
-    "method_summary.csv": "dc0441cedc927dd75917d0c5152da8e8dc9e7e40fca25b5686b66a2d2da54da5"
+    "current_oob_job_subgroups.csv": "59aba634e8c96dd158cd520222d162f3143c0ef416fa23fbd0841be6122fc752",
+    "method_summary.csv": "dc0441cedc927dd75917d0c5152da8e8dc9e7e40fca25b5686b66a2d2da54da5",
+    "figures/subgroups_17.png": "e79f3ab53ebee9f391e9eb00d5c59d19f411bfe32deb44f0472689a2de1021b1"
   }
 }

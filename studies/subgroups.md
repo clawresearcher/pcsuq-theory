@@ -1,10 +1,12 @@
-# Fixed regression subgroup benchmark
+# Legacy PCS-UQ repository subgroup benchmark
 
-This analysis follows the PCS-UQ paper's subgroup contract in Section 4.3,
-Table S2, and Figures S1-S2: choose **one interpretable feature per dataset**,
-partition it into 2-4 fixed groups, compute held-out subgroup coverage and mean
-width divided by that split's response range, then average each metric across
-seeds 777-786. Intervals from `pandas.cut` are left-open and right-closed.
+This analysis follows the checked-in legacy PCS_UQ repository's subgroup
+artifacts: choose **one interpretable feature per dataset**, partition it into
+stored/displayed groups, compute held-out subgroup coverage and mean width
+divided by that split's response range, then average each metric across seeds
+777-786. These are pre-arXiv-v3 artifacts: v3 uses different section/figure
+numbering and a different baseline roster, so this analysis must not be read as
+a reproduction of the current v3 paper.
 
 The current extension applies the same stored/displayed 17 group definitions to the
 row-aligned OOB PCS-UQ, screened OOB studentized, and OOB CLEAR artifacts.
@@ -15,11 +17,13 @@ Those three arms share exact test row IDs and responses for every dataset/seed.
 - `results/subgroups/fixed_subgroups.csv`: dataset-subgroup means and population
   standard deviations across seeds.
 - `results/subgroups/current_oob_job_subgroups.csv`: seed-level audit rows for
-  the three exactly paired current OOB methods.
+  the three exactly paired current OOB methods, including per-job omitted-row
+  counts.
 - `results/subgroups/method_summary.csv`: unweighted macro summaries over the
   fixed subgroup cells available for each method.
-- `results/subgroups/manifest.json`: contract, group definitions, source-set
-  hashes, output hashes, and historical gaps.
+- `results/subgroups/manifest.json`: contract, artifact era, group definitions,
+  grouping/interval source-set hashes, explicit omitted-row counts, output
+  hashes (including the figure), and historical gaps.
 - `figures/subgroups_17.png`: coverage-width panels for all 17 datasets.
 
 Run:
@@ -31,12 +35,21 @@ tar -xzf \
   /root/pcsuq-artifacts/studentized-17/raw/screened-native-oob-full-777-786-v1.tar.gz \
   -C /tmp/pcsuq-screened-subgroups
 python -m scripts.subgroup_analysis
+# Regeneration must leave the pinned promoted snapshot unchanged.
+git diff --exit-code -- results/subgroups figures/subgroups_17.png
 ```
 
 ## Historical artifact defects
 
-The current OOB calculation is complete: 47 stored/displayed subgroup cells across all 17
-datasets, ten seeds, and three methods. Two inconsistencies in the original repository
+The current OOB calculation contains 47 stored/displayed subgroup cells across
+all 17 datasets, ten seeds, and three methods. The fixed left-open/right-closed
+cuts intentionally leave some observations unassigned, matching the legacy
+artifact behavior: 107 held-out row appearances across 11 dataset/seed jobs
+(106 California Housing appearances at `med_income=15.0001` and one Debutanizer
+appearance at `u4=0`) are omitted from subgroup metrics. These omissions are
+counted per job in the audit CSV and manifest.
+
+Two inconsistencies in the original repository
 prevent a fully paper-faithful seven-method table without rerunning historical
 methods:
 

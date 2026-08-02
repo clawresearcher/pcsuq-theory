@@ -38,6 +38,15 @@ def test_promoted_subgroup_outputs_use_one_fixed_feature_per_dataset() -> None:
     assert row_counts.nunique(axis=1).eq(1).all()
     assert manifest["source_sets"]["aligned_oob_arrays"]["file_count"] == 170
     assert manifest["source_sets"]["studentized_components"]["file_count"] == 170
+    assert manifest["source_sets"]["grouping_inputs"]["file_count"] == 51
+    assert manifest["omissions"] == {
+        "rule": "fixed left-open/right-closed bins omit rows whose group label is missing",
+        "test_row_appearances": 107,
+        "affected_dataset_seed_jobs": 11,
+    }
+    unique_jobs = jobs.drop_duplicates(["dataset", "seed"])
+    assert int(unique_jobs["n_omitted"].sum()) == 107
+    assert int((unique_jobs["n_omitted"] > 0).sum()) == 11
     assert manifest["historical_gaps"]["naval"]
     assert manifest["historical_gaps"]["superconductor"]
 

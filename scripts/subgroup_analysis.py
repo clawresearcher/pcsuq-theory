@@ -116,6 +116,10 @@ def source_set_digest(files: list[Path], root: Path) -> dict[str, Any]:
     return {"file_count": len(records), "sha256": hashlib.sha256(payload).hexdigest()}
 
 
+def source_record(path: Path, root: Path) -> dict[str, str]:
+    return {"path": str(path.relative_to(root)), "sha256": sha256_file(path)}
+
+
 def label(value: Any) -> str:
     return str(value)
 
@@ -243,6 +247,7 @@ def current_job_rows(paths: Paths) -> pd.DataFrame:
                 raise ValueError(f"{dataset} seed {seed}: artifact/data row mismatch")
             response_range = float(np.ptp(y_test))
             split_groups = groups.iloc[test_ids]
+            omitted = int(split_groups.isna().sum())
             for subgroup in pd.unique(split_groups.dropna()):
                 mask = np.asarray(split_groups == subgroup)
                 for method, interval in intervals.items():
@@ -256,6 +261,7 @@ def current_job_rows(paths: Paths) -> pd.DataFrame:
                         "method": method,
                         "protocol_family": "current_aligned_oob",
                         "n_test": len(test_ids),
+                        "n_omitted": omitted,
                         "n_subgroup": int(mask.sum()),
                         "coverage": float(inside[mask].mean()),
                         "mean_width_scaled": float(width[mask].mean() / response_range),
@@ -347,7 +353,8 @@ def main() -> None:
         frame.to_csv(paths.output_dir / name, index=False)
     plot_results(combined, paths.figure)
     manifest = {
-        "contract": "PCS-UQ Section 4.3 / Table S2 / Figures S1-S2: one fixed feature per dataset",
+        "contract": "legacy PCS_UQ repository subgroup artifacts: one interpretable feature per dataset",
+        "artifact_era": "pre-arXiv-v3 repository artifact era; current v3 section/figure numbering and baseline roster differ",
         "datasets": len(GROUP_SPECS),
         "seeds": list(SEEDS),
         "target_coverage": TARGET,
@@ -360,6 +367,14 @@ def main() -> None:
         "historical_substitutions": substitutions,
         "source_sha256": {"paper_results": sha256_file(paths.paper_results)},
         "source_sets": {
+            "grouping_inputs": source_set_digest(
+                [
+                    paths.data_root / dataset / name
+                    for dataset in GROUP_SPECS
+                    for name in ("X.csv", "y.csv", "bin_df.pkl")
+                ],
+                paths.data_root,
+            ),
             "aligned_oob_arrays": source_set_digest(
                 [
                     aligned_job_root(paths.aligned_root, dataset, seed) / "aligned_oob_arrays.npz"
@@ -370,7 +385,15 @@ def main() -> None:
             ),
             "studentized_components": source_set_digest(list(paths.screened_root.rglob("components.npz")), paths.screened_root),
         },
-        "output_sha256": {name: sha256_file(paths.output_dir / name) for name in files},
+        "omissions": {
+            "rule": "fixed left-open/right-closed bins omit rows whose group label is missing",
+            "test_row_appearances": int(current_jobs.drop_duplicates(["dataset", "seed"])["n_omitted"].sum()),
+            "affected_dataset_seed_jobs": int((current_jobs.drop_duplicates(["dataset", "seed"])["n_omitted"] > 0).sum()),
+        },
+        "output_sha256": {
+            **{name: sha256_file(paths.output_dir / name) for name in files},
+            str(paths.figure.relative_to(ROOT)): sha256_file(paths.figure),
+        },
     }
     (paths.output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(summary.to_string(index=False))

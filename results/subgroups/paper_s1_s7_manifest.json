@@ -1,0 +1,64 @@
+{
+  "paper": "PCS-UQ: Uncertainty Quantification via the Predictability-Computability-Stability Framework",
+  "arxiv_id": "2505.08784v3",
+  "arxiv_updated": "2026-07-24T02:23:43Z",
+  "source_url": "https://arxiv.org/e-print/2505.08784v3",
+  "source_tar_sha256": "35e6af0511027124515be93dd8041a676765fc65fe9bb100350d2fc9bfb6cc1e",
+  "pdf_url": "https://arxiv.org/pdf/2505.08784v3",
+  "paper_pdf_sha256": "6711393df8f272f1f436a060b8641d78c9ff282454434d0553df71cebdd1332c",
+  "provenance_note": "Canonical PDFs are byte-identical vector assets extracted from the arXiv v3 source tar. PNGs are deterministic 300-DPI renders of those assets.",
+  "png_dpi": 300,
+  "values_path": "results/subgroups/paper_s1_s7_values.csv",
+  "values_sha256": "e1ed0bfe2d7618cb5a406c8b42383e55e0eda784c6ac7258ea8431041d44b960",
+  "figures": {
+    "S1": {
+      "dataset": "Miami Housing",
+      "pdf": "figures/paper-s1-s7/figure_s1_miami.pdf",
+      "pdf_sha256": "54f9247adf6dbbce77fd38c46f7027c282d044ec7de9a93235744248e052b256",
+      "png": "figures/paper-s1-s7/figure_s1_miami.png",
+      "png_sha256": "6c1a97246ebee35237ad06aebb2abdac1c3446d18cc4a35388f23fc8e8930658"
+    },
+    "S2": {
+      "dataset": "Insurance",
+      "pdf": "figures/paper-s1-s7/figure_s2_insurance.pdf",
+      "pdf_sha256": "db88fd2b3cb0d752caf08675302d49068cb51e0fdafa2250930d979180a60289",
+      "png": "figures/paper-s1-s7/figure_s2_insurance.png",
+      "png_sha256": "21ae3575f2d04456702fe9de134564251a0b7dae33c510ac36cbb1ef7203316e"
+    },
+    "S3": {
+      "dataset": "Energy Efficiency",
+      "pdf": "figures/paper-s1-s7/figure_s3_energy_efficiency.pdf",
+      "pdf_sha256": "c6b3d15fc562f853b91519d8b9ec52ceb7fe0ee29315b8b6fd53e5359d125bae",
+      "png": "figures/paper-s1-s7/figure_s3_energy_efficiency.png",
+      "png_sha256": "6ac8c1148763d3b27b4faa79d928e6f73b0dd15fcfc2070761404d74752e943a"
+    },
+    "S4": {
+      "dataset": "Airfoil",
+      "pdf": "figures/paper-s1-s7/figure_s4_airfoil.pdf",
+      "pdf_sha256": "a58e5046b80d550ca2a9ccf114c1e807cff068b873ecacf171ca570b3848bf19",
+      "png": "figures/paper-s1-s7/figure_s4_airfoil.png",
+      "png_sha256": "4681d99c072a8382c9ff2b27496d36cd79e717f3d31a3033313a36f8a9f35e6f"
+    },
+    "S5": {
+      "dataset": "Concrete",
+      "pdf": "figures/paper-s1-s7/figure_s5_concrete.pdf",
+      "pdf_sha256": "4f3e682d935d00757a2dbb7242f86268c7f7f026836de6e5b23a4e7a47b8b58b",
+      "png": "figures/paper-s1-s7/figure_s5_concrete.png",
+      "png_sha256": "df0fb264ae472c39d6d0295607fbf01ad5ac4b411552072c7c45f51caa3eab0f"
+    },
+    "S6": {
+      "dataset": "California Housing",
+      "pdf": "figures/paper-s1-s7/figure_s6_ca_housing.pdf",
+      "pdf_sha256": "93d42c0410266a089b99872b66e46701723ce082d3095b28bb587a0ae2623ae9",
+      "png": "figures/paper-s1-s7/figure_s6_ca_housing.png",
+      "png_sha256": "586a602799db3d5968aafd7bba63a2fbc397c889b47a7559f572123903b17524"
+    },
+    "S7": {
+      "dataset": "Powerplant",
+      "pdf": "figures/paper-s1-s7/figure_s7_powerplant.pdf",
+      "pdf_sha256": "0f6c553337ad23a776c9301f643faeb3ad1a65dafa35e2789b72197f81eeaefb",
+      "png": "figures/paper-s1-s7/figure_s7_powerplant.png",
+      "png_sha256": "32d7c09b2fd5d13db8f3288ebd1bd1d4c30eddfcb1003a4ba75f709094edaa69"
+    }
+  }
+}
