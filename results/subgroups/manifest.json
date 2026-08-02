@@ -164,20 +164,7 @@
     "data_naval_propulsion": {
       "label": "Naval",
       "feature": "Gas_Turbine_rate_of_revolutions",
-      "groups": [
-        [
-          0,
-          1500
-        ],
-        [
-          1500,
-          2500
-        ],
-        [
-          2500,
-          4000
-        ]
-      ]
+      "source": "stored"
     },
     "data_parkinsons": {
       "label": "Parkinsons",
@@ -257,17 +244,11 @@
     }
   },
   "historical_gaps": {
-    "naval": "historical aggregate uses stale quantile bins rather than the paper's fixed cuts; historical Naval rows excluded",
+    "naval": "the checked-in bin_df and historical aggregate share the four displayed Figure S2 groups, despite the preprocessing source specifying three manual cuts",
     "superconductor": "historical aggregate uses four stale quantile-like bins rather than the paper's two fixed bins; historical rows excluded",
     "computer": "historical labels differ only in numeric formatting and are normalized to the same fixed intervals"
   },
-  "historical_substitutions": [
-    {
-      "dataset": "data_naval_propulsion",
-      "requested_feature": "Gas_Turbine_rate_of_revolutions",
-      "historical_feature": "Gas_Turbine_rate_of_revolutions"
-    }
-  ],
+  "historical_substitutions": [],
   "source_sha256": {
     "paper_results": "2cf92c3279604a77ebf40f0063644b3b714ce094ea25df3ebdbdb8d9de52d213"
   },
@@ -282,8 +263,8 @@
     }
   },
   "output_sha256": {
-    "fixed_subgroups.csv": "3ecf90c286090998219fa65de660ec2441ef07f405e662aa89f65b52a4012481",
-    "current_oob_job_subgroups.csv": "1cdd6417b3e3722c20a0e7214644a5bf33e273b60f6d5caeb26066e500461a37",
-    "method_summary.csv": "ec6935fb47621bf22a3fdcfb665a56e5c938de54c5010e88209d0c7638e4d52b"
+    "fixed_subgroups.csv": "9c619133458b01613aebd97233553320d9512f15151ef606f6b507f9bf53e36c",
+    "current_oob_job_subgroups.csv": "3533547d4907b8f8132c871a81c276bf63a278490cd7b66925ca23357040a040",
+    "method_summary.csv": "dc0441cedc927dd75917d0c5152da8e8dc9e7e40fca25b5686b66a2d2da54da5"
   }
 }

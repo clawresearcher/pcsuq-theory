@@ -67,7 +67,7 @@ MARKERS = {
 }
 
 # One feature and fixed groups per dataset, matching Table S2 / the preprocessing
-# notebook. The two overrides repair stale saved bin_df.pkl columns.
+# notebook. The Superconductor override repairs a stale saved bin_df.pkl column.
 GROUP_SPECS: dict[str, dict[str, Any]] = {
     "data_airfoil": {"label": "Airfoil", "feature": "frequency", "groups": [(0, 4500), (4500, 20000)]},
     "data_ca_housing": {"label": "CA Housing", "feature": "med_income", "groups": [(0, 7), (7, 9.5), (9.5, 15)]},
@@ -80,7 +80,7 @@ GROUP_SPECS: dict[str, dict[str, Any]] = {
     "data_insurance": {"label": "Insurance", "feature": "smoker_yes", "groups": [0, 1]},
     "data_kin8nm": {"label": "Kin8nm", "feature": "theta3", "source": "stored"},
     "data_miami_housing": {"label": "Miami", "feature": "TOT_LVG_AREA", "groups": [(0, 2850), (2850, 10000)]},
-    "data_naval_propulsion": {"label": "Naval", "feature": "Gas_Turbine_rate_of_revolutions", "groups": [(0, 1500), (1500, 2500), (2500, 4000)]},
+    "data_naval_propulsion": {"label": "Naval", "feature": "Gas_Turbine_rate_of_revolutions", "source": "stored"},
     "data_parkinsons": {"label": "Parkinsons", "feature": "age", "groups": [(0, 50), (50, 64), (64, 70), (70, 100)]},
     "data_powerplant": {"label": "Powerplant", "feature": "AT", "groups": [(0, 17), (17, 40)]},
     "data_protein_structure": {"label": "Protein", "feature": "F4_Fractional_area_of_exposed_non_polar_part_of_residue", "groups": [(0, 125), (125, 220), (220, 400)]},
@@ -192,11 +192,6 @@ def historical_rows(paths: Paths) -> tuple[pd.DataFrame, list[dict[str, str]]]:
         feature = spec["feature"]
         wanted = expected_labels(paths.data_root, dataset)
         available = results[dataset][("pcs_oob", "")]
-        if dataset == "data_naval_propulsion":
-            # The historical aggregate has the intended feature but stale
-            # quantile bins rather than the paper's fixed cuts.
-            substitutions.append({"dataset": dataset, "requested_feature": feature, "historical_feature": feature})
-            continue
         paper_feature = feature
         if feature not in available:
             substitutions.append({"dataset": dataset, "requested_feature": feature, "historical_feature": "missing"})
@@ -358,7 +353,7 @@ def main() -> None:
         "target_coverage": TARGET,
         "group_specs": GROUP_SPECS,
         "historical_gaps": {
-            "naval": "historical aggregate uses stale quantile bins rather than the paper's fixed cuts; historical Naval rows excluded",
+            "naval": "the checked-in bin_df and historical aggregate share the four displayed Figure S2 groups, despite the preprocessing source specifying three manual cuts",
             "superconductor": "historical aggregate uses four stale quantile-like bins rather than the paper's two fixed bins; historical rows excluded",
             "computer": "historical labels differ only in numeric formatting and are normalized to the same fixed intervals",
         },

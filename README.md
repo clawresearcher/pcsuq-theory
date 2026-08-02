@@ -38,9 +38,9 @@ python -m scripts.plot_width_ratios
 ```
 
 The paper-style 17-dataset subgroup analysis is documented in
-`studies/subgroups.md`; it applies one fixed interpretable feature per dataset
-and combines retained historical summaries with exactly paired current OOB
-row-level artifacts.
+`studies/subgroups.md`; it applies one interpretable feature per dataset using
+the stored/displayed paper groups and combines retained historical summaries
+with exactly paired current OOB row-level artifacts.
 
 Both commands read only tracked files under `results/figures/`. They fail closed
 when a source hash, row count, dataset registry, method registry, or numerical

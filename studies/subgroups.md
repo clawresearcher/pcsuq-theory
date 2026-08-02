@@ -6,7 +6,7 @@ partition it into 2-4 fixed groups, compute held-out subgroup coverage and mean
 width divided by that split's response range, then average each metric across
 seeds 777-786. Intervals from `pandas.cut` are left-open and right-closed.
 
-The current extension applies the same 17 fixed group definitions to the
+The current extension applies the same stored/displayed 17 group definitions to the
 row-aligned OOB PCS-UQ, screened OOB studentized, and OOB CLEAR artifacts.
 Those three arms share exact test row IDs and responses for every dataset/seed.
 
@@ -35,22 +35,23 @@ python -m scripts.subgroup_analysis
 
 ## Historical artifact defects
 
-The current OOB calculation is complete: 46 fixed subgroups across all 17
-datasets, ten seeds, and three methods. Two defects in the original repository
+The current OOB calculation is complete: 47 stored/displayed subgroup cells across all 17
+datasets, ten seeds, and three methods. Two inconsistencies in the original repository
 prevent a fully paper-faithful seven-method table without rerunning historical
 methods:
 
-- **Naval:** the paper/preprocessing notebook specifies
+- **Naval:** the preprocessing source specifies
   `Gas_Turbine_rate_of_revolutions` with `(0,1500]`, `(1500,2500]`, and
-  `(2500,4000]`. The checked-in historical aggregate instead stores stale
-  quantile bins for that feature, so historical Naval rows are excluded.
+  `(2500,4000]`, but its saved `bin_df.pkl`, historical aggregate, and displayed
+  Figure S2 groups use four quantile-like bins. This analysis uses the stored
+  displayed groups so current and historical Naval results remain comparable.
 - **Superconductor:** the paper/preprocessing notebook specifies two bins,
   `(-0.001,350]` and `(350,450]`. The historical aggregate uses four stale
   quantile-like bins. Those historical rows are excluded rather than silently
   relabeled.
 
-Consequently, historical methods have 41 valid fixed subgroup cells across 15
-datasets, while current OOB methods have all 46 cells across 17 datasets.
+Consequently, historical methods have 45 valid displayed subgroup cells across 16
+datasets, while current OOB methods have all 47 stored/displayed cells across 17 datasets.
 Their macro summaries therefore do **not** share an identical estimand.
 
 ## Interpretation

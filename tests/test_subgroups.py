@@ -24,12 +24,13 @@ def test_promoted_subgroup_outputs_use_one_fixed_feature_per_dataset() -> None:
     assert set(fixed.groupby("dataset")["feature"].first().items()) == {
         (dataset, spec["feature"]) for dataset, spec in subgroup.GROUP_SPECS.items()
     }
+    assert subgroup.GROUP_SPECS["data_naval_propulsion"]["source"] == "stored"
 
     current = fixed[fixed["protocol_family"] == "current_aligned_oob"]
     assert current["dataset"].nunique() == 17
     assert set(current["n_seeds"]) == {10}
-    assert len(current) == 3 * 46
-    assert len(jobs) == 10 * 3 * 46
+    assert len(current) == 3 * 47
+    assert len(jobs) == 10 * 3 * 47
 
     keys = ["dataset", "seed", "feature", "subgroup"]
     assert set(jobs.groupby(keys)["method"].nunique()) == {3}
@@ -41,13 +42,18 @@ def test_promoted_subgroup_outputs_use_one_fixed_feature_per_dataset() -> None:
     assert manifest["historical_gaps"]["superconductor"]
 
 
-def test_paper_contract_repairs_stale_naval_and_superconductor_bins() -> None:
+def test_paper_contract_uses_displayed_naval_and_repaired_superconductor_bins() -> None:
     fixed = pd.read_csv(ROOT / "results/subgroups/fixed_subgroups.csv")
     current = fixed[fixed["protocol_family"] == "current_aligned_oob"]
 
     naval = current[current["dataset"] == "data_naval_propulsion"]
     assert set(naval["feature"]) == {"Gas_Turbine_rate_of_revolutions"}
-    assert set(naval["subgroup"]) == {"(0, 1500]", "(1500, 2500]", "(2500, 4000]"}
+    assert set(naval["subgroup"]) == {
+        "(1307.674, 1386.758]",
+        "(1386.758, 1924.326]",
+        "(1924.326, 2678.079]",
+        "(2678.079, 3560.741]",
+    }
 
     superconductor = current[current["dataset"] == "data_superconductor"]
     assert set(superconductor["feature"]) == {"range_ThermalConductivity"}
