@@ -20,7 +20,7 @@
       "sha256": "ddcdd7d79ba8a3ca4035d04c2637fa48e4ef99b8de904801e85b9e2e7d23af36"
     },
     {
-      "role": "current_uncapped_full_feature_aligned_oob",
+      "role": "current_uncapped_aligned_oob_with_historical_five_feature_computer_ablation",
       "sha256": "f617dbd02407f8f5c59c2a49cdf7b74c4b04e88183f835ffa1fce26593b48382"
     },
     {

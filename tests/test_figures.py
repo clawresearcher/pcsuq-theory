@@ -39,7 +39,10 @@ def test_width_ratio_projection_reconstructs_promoted_headlines():
         bars["suite"].eq("talent") & bars["method"].eq("clear_oob")
     ].iloc[0]
     assert talent_clear["ratio_of_macro_means"] == pytest.approx(0.960852, abs=1e-6)
-    assert ratios.loc[ratios["suite"].eq("talent"), "dataset"].nunique() == 97
+    talent = ratios.loc[ratios["suite"].eq("talent")]
+    assert talent["dataset"].nunique() == 97
+    assert talent.groupby("dataset")["method"].nunique().eq(6).all()
+    assert talent.groupby("dataset")["n_seeds"].nunique().eq(1).all()
 
 
 def test_source_hashes_fail_closed_after_mutation(tmp_path):
