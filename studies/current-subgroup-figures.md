@@ -24,9 +24,14 @@ the 17-dataset average-width overview, which uses the full held-out test range.
 Coverage uses inclusive interval endpoints.
 
 California Housing stores three bins. The figure's displayed `Income > $70K`
-panel combines `(7, 9.5]` and `(9.5, 15]` by subgroup observation count within
-each seed. As in the historical cuts, observations outside the stored range are
-omitted and the omission is documented in the source job table.
+panel combines `(7, 9.5]` and `(9.5, 15]` from raw width sums and the union
+response range within each seed; coverage is observation-weighted. As in the
+historical cuts, observations outside the stored range are omitted and the
+omission is documented in the source job table.
+
+The axes use the paper's original ranges, expanded only where a current point
+would otherwise be clipped. Marker area is reduced and points use distinct
+shapes plus partial transparency to keep clustered methods visible.
 
 ## Reproduce
 

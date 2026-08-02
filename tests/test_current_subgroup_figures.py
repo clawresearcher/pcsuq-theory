@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from scripts import plot_current_subgroups
@@ -26,6 +27,37 @@ def test_current_paper_style_values_are_complete_and_paired() -> None:
     assert "subgroup response range" in manifest["width_denominator"]
     assert digest(ROOT / manifest["values"]["path"]) == manifest["values"]["sha256"]
     assert set(values[values.method.eq("OOB studentized")].method_label) == {"PCS-studentized"}
+
+    jobs = plot_current_subgroups.load_current_jobs(ROOT / manifest["jobs"]["path"])
+    ca_rows = jobs[
+        jobs.dataset.eq("data_ca_housing")
+        & jobs.seed.eq(777)
+        & jobs.method.eq("OOB studentized")
+    ]
+    low_group = ca_rows.subgroup.iloc[0]
+    source = ca_rows[ca_rows.subgroup.ne(low_group)]
+    expected = source.width_sum.sum() / source.n_subgroup.sum() / (
+        source.y_subgroup_max.max() - source.y_subgroup_min.min()
+    )
+    actual = values[
+        values.figure.eq("S6")
+        & values.panel.eq(2)
+        & values.method.eq("OOB studentized")
+    ]
+    seed_rows = plot_current_subgroups.panelize(jobs)
+    seed_actual = seed_rows[
+        seed_rows.dataset.eq("data_ca_housing")
+        & seed_rows.seed.eq(777)
+        & seed_rows.panel.eq(2)
+        & seed_rows.method.eq("OOB studentized")
+    ].mean_width_subgroup_range_scaled.item()
+    assert np.isclose(seed_actual, expected)
+    assert len(actual) == 1
+
+    for figure, spec in plot_current_subgroups.FIGURES.items():
+        points = values[values.figure.eq(figure)]
+        assert points.mean_width_scaled_mean.between(*spec["xlim"]).all()
+        assert points.coverage_mean.between(*spec["ylim"]).all()
 
     for figure, entry in manifest["figures"].items():
         assert figure in plot_current_subgroups.FIGURES

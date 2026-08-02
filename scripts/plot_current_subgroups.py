@@ -35,37 +35,44 @@ FIGURES = {
         "dataset": "data_miami_housing",
         "stem": "current_s1_miami",
         "titles": [r"(A) House Area $\leq$ 2850 sq.ft.", r"(B) House Area $>$ 2850 sq.ft."],
+        "xlim": (0.04, 0.20), "ylim": (0.60, 1.05),
     },
     "S2": {
         "dataset": "data_insurance",
         "stem": "current_s2_insurance",
         "titles": ["(A) Non-Smoker", "(B) Smoker"],
+        "xlim": (0.15, 0.50), "ylim": (0.75, 1.03),
     },
     "S3": {
         "dataset": "data_energy_efficiency",
         "stem": "current_s3_energy_efficiency",
         "titles": [r"(A) Roof Area $\leq$ 200 sq.m.", r"(B) Roof Area $>$ 200 sq.m."],
+        "xlim": (0.0, 0.11), "ylim": (0.80, 1.00),
     },
     "S4": {
         "dataset": "data_airfoil",
         "stem": "current_s4_airfoil",
         "titles": [r"(A) Frequency: $\leq$ 4500 Hz.", r"(B) Frequency: $>$ 4500 Hz."],
+        "xlim": (0.10, 0.28), "ylim": (0.80, 1.00),
     },
     "S5": {
         "dataset": "data_concrete",
         "stem": "current_s5_concrete",
         "titles": [r"(A) Age: $\leq$ 50 days", r"(B) Age: $>$ 50 days"],
+        "xlim": (0.15, 0.30), "ylim": (0.80, 1.00),
     },
     "S6": {
         "dataset": "data_ca_housing",
         "stem": "current_s6_ca_housing",
         "titles": [r"(A) Income: $\leq$ \$70K", r"(B) Income: $>$ \$70K"],
         "merge_after_first": True,
+        "xlim": (0.20, 0.50), "ylim": (0.75, 1.00),
     },
     "S7": {
         "dataset": "data_powerplant",
         "stem": "current_s7_powerplant",
         "titles": [r"(A) Temperature: $\leq$ 17$^\circ$C", r"(B) Temperature: $>$ 17$^\circ$C"],
+        "xlim": (0.12, 0.20), "ylim": (0.80, 1.00),
     },
 }
 
@@ -78,8 +85,9 @@ def load_current_jobs(path: Path) -> pd.DataFrame:
     jobs = pd.read_csv(path)
     required = {
         "dataset", "seed", "feature", "subgroup", "method", "protocol_family",
-        "n_test", "n_omitted", "n_subgroup", "coverage",
-        "mean_width_subgroup_range_scaled", "mean_width_test_range_scaled",
+        "n_test", "n_omitted", "n_subgroup", "width_sum", "y_subgroup_min",
+        "y_subgroup_max", "coverage", "mean_width_subgroup_range_scaled",
+        "mean_width_test_range_scaled",
     }
     if set(jobs.columns) != required:
         raise ValueError("current subgroup job schema differs")
@@ -124,15 +132,19 @@ def panelize(jobs: pd.DataFrame) -> pd.DataFrame:
             merged = []
             for key, group in subset.groupby(group_keys, sort=False):
                 n = group.n_subgroup.sum()
+                merged_range = group.y_subgroup_max.max() - group.y_subgroup_min.min()
+                if merged_range <= 0:
+                    raise ValueError("CA Housing merged panel has a non-positive response range")
                 merged.append({
                     **dict(zip(group_keys, key, strict=True)),
                     "n_test": group.n_test.iloc[0],
                     "n_omitted": group.n_omitted.iloc[0],
                     "n_subgroup": n,
+                    "width_sum": group.width_sum.sum(),
+                    "y_subgroup_min": group.y_subgroup_min.min(),
+                    "y_subgroup_max": group.y_subgroup_max.max(),
                     "coverage": np.average(group.coverage, weights=group.n_subgroup),
-                    "mean_width_subgroup_range_scaled": np.average(
-                        group.mean_width_subgroup_range_scaled, weights=group.n_subgroup
-                    ),
+                    "mean_width_subgroup_range_scaled": group.width_sum.sum() / n / merged_range,
                     "mean_width_test_range_scaled": np.average(
                         group.mean_width_test_range_scaled, weights=group.n_subgroup
                     ),
@@ -170,8 +182,10 @@ def draw_figure(values: pd.DataFrame, figure: str, output: Path) -> None:
                 row.coverage_mean.iloc[0],
                 color=color,
                 marker=marker,
-                s=500,
-                edgecolors="none",
+                s=180,
+                edgecolors="white",
+                linewidths=0.8,
+                alpha=0.82,
                 zorder=3,
             )
         ax.set_title(points.panel_title.iloc[0], fontsize=18, fontweight="bold")
@@ -181,18 +195,15 @@ def draw_figure(values: pd.DataFrame, figure: str, output: Path) -> None:
         ax.grid(True, linestyle="--", alpha=0.6)
         ax.tick_params(labelsize=12)
 
-    all_x = panel.mean_width_scaled_mean.to_numpy()
-    all_y = panel.coverage_mean.to_numpy()
-    x_pad = max(0.015, 0.22 * np.ptp(all_x))
-    y_pad = max(0.025, 0.25 * np.ptp(all_y))
-    xlim = (max(0.0, all_x.min() - x_pad), all_x.max() + x_pad)
-    ylim = (max(0.0, min(0.9, all_y.min()) - y_pad), min(1.03, max(0.9, all_y.max()) + y_pad))
+    spec = FIGURES[figure]
+    xlim = spec["xlim"]
+    ylim = spec["ylim"]
     for ax in axes:
         ax.set_xlim(*xlim)
         ax.set_ylim(*ylim)
 
     handles = [
-        Line2D([0], [0], marker=marker, color=color, label=label, markersize=14, linestyle="None")
+        Line2D([0], [0], marker=marker, color=color, label=label, markersize=9, linestyle="None")
         for label, color, marker in METHODS.values()
     ]
     fig.legend(
@@ -228,13 +239,17 @@ def main() -> None:
         draw_figure(values, figure, args.figure_dir / f"{spec['stem']}.png")
 
     manifest = {
-        "schema": "pcsuq_current_paper_style_subgroups_v1",
+        "schema": "pcsuq_current_paper_style_subgroups_v2",
         "description": "Paper-style S1-S7 panels remade from exactly paired current OOB artifacts.",
         "methods": {source: label for source, (label, _, _) in METHODS.items()},
         "seeds": list(SEEDS),
         "width_denominator": "seed-and-panel-specific subgroup response range, matching the paper implementation",
         "error_bars": "none, matching the paper figures; CSV retains population SD over seeds",
-        "ca_housing": "stored bins (7,9.5] and (9.5,15] are observation-weighted within seed to form the displayed >7 panel; out-of-range rows remain omitted",
+        "axes": {
+            figure: {"xlim": list(spec["xlim"]), "ylim": list(spec["ylim"])}
+            for figure, spec in FIGURES.items()
+        },
+        "ca_housing": "stored bins (7,9.5] and (9.5,15] are merged from raw width sums and the union response range within seed to form the displayed >7 panel; out-of-range rows remain omitted",
         "jobs": {"path": str(args.jobs.relative_to(ROOT)), "sha256": sha256(args.jobs)},
         "values": {"path": str(args.values.relative_to(ROOT)), "sha256": sha256(args.values), "rows": len(values)},
         "figures": {

@@ -1,5 +1,5 @@
 {
-  "schema": "pcsuq_current_paper_style_subgroups_v1",
+  "schema": "pcsuq_current_paper_style_subgroups_v2",
   "description": "Paper-style S1-S7 panels remade from exactly paired current OOB artifacts.",
   "methods": {
     "OOB PCS-UQ": "PCS-UQ",
@@ -21,44 +21,116 @@
   ],
   "width_denominator": "seed-and-panel-specific subgroup response range, matching the paper implementation",
   "error_bars": "none, matching the paper figures; CSV retains population SD over seeds",
-  "ca_housing": "stored bins (7,9.5] and (9.5,15] are observation-weighted within seed to form the displayed >7 panel; out-of-range rows remain omitted",
+  "axes": {
+    "S1": {
+      "xlim": [
+        0.04,
+        0.2
+      ],
+      "ylim": [
+        0.6,
+        1.05
+      ]
+    },
+    "S2": {
+      "xlim": [
+        0.15,
+        0.5
+      ],
+      "ylim": [
+        0.75,
+        1.03
+      ]
+    },
+    "S3": {
+      "xlim": [
+        0.0,
+        0.11
+      ],
+      "ylim": [
+        0.8,
+        1.0
+      ]
+    },
+    "S4": {
+      "xlim": [
+        0.1,
+        0.28
+      ],
+      "ylim": [
+        0.8,
+        1.0
+      ]
+    },
+    "S5": {
+      "xlim": [
+        0.15,
+        0.3
+      ],
+      "ylim": [
+        0.8,
+        1.0
+      ]
+    },
+    "S6": {
+      "xlim": [
+        0.2,
+        0.5
+      ],
+      "ylim": [
+        0.75,
+        1.0
+      ]
+    },
+    "S7": {
+      "xlim": [
+        0.12,
+        0.2
+      ],
+      "ylim": [
+        0.8,
+        1.0
+      ]
+    }
+  },
+  "ca_housing": "stored bins (7,9.5] and (9.5,15] are merged from raw width sums and the union response range within seed to form the displayed >7 panel; out-of-range rows remain omitted",
   "jobs": {
     "path": "results/subgroups/current_oob_job_subgroups.csv",
-    "sha256": "bb2ce713a38d542a8fca4a4e0412c202a714a0b499165380a90a4c1c4c559167"
+    "sha256": "b43f7fad229c9e2efd95beca87a6b2352f50c9d000c2d52b0257cff20c41b7bd"
   },
   "values": {
     "path": "results/subgroups/current_paper_style_values.csv",
-    "sha256": "0f1f5f42c2db207217e66342e814c1708b9ecd1479ecbfff5e641093512e76d1",
+    "sha256": "f3767685894d6a49327da672bec9d660c4d4e2f0b73471460559ab97fd4e93c9",
     "rows": 56
   },
   "figures": {
     "S1": {
       "path": "figures/current-subgroups/current_s1_miami.png",
-      "sha256": "d2a738b7064523fbdfe05e85f7d8fff607b36353c2b6985e6b017d55739e069d"
+      "sha256": "c50d74bc42402e09ce0ac46d2320806a4fe1917141d556c2617a20b741dd3252"
     },
     "S2": {
       "path": "figures/current-subgroups/current_s2_insurance.png",
-      "sha256": "9ecaab911148a7e80d2cba434bb1a5965d64eaa8a760e19d1de216f2c4ef6b00"
+      "sha256": "d6395ff0c9e36684f460ed78a750cae2333514a7193a476e23a6bfb16f126198"
     },
     "S3": {
       "path": "figures/current-subgroups/current_s3_energy_efficiency.png",
-      "sha256": "23e404574b276601985a71fc4255fd36e39a45eca824582f523b78f7be65d2b1"
+      "sha256": "03d0be89ed0199bf637218f9c46108c472a51bd8b315c52b7503d5da3770485d"
     },
     "S4": {
       "path": "figures/current-subgroups/current_s4_airfoil.png",
-      "sha256": "3a0b1effde58561a939e63396440d16812518d6beba381ee06905acb6c33d13e"
+      "sha256": "06d77e12068f1b9881504bf6d87ade992ae20c71f1f4af0558492ba0aed2791e"
     },
     "S5": {
       "path": "figures/current-subgroups/current_s5_concrete.png",
-      "sha256": "7b3902f855e6e0c7833282bf0692e624cdf6062a25fb0fff468c2fddda7e28b7"
+      "sha256": "6d31e1630e89bdee9922675c46865358662174f1af412270061bfeb3d11f997d"
     },
     "S6": {
       "path": "figures/current-subgroups/current_s6_ca_housing.png",
-      "sha256": "d2953843066fa9e223258fe9074dbed3c87b321e4ed88ac6c5f037a5a92afe41"
+      "sha256": "79d7aa906d0e3229879eba46eccfd9d7c6b8aef0ce8e8e9c3e611bec541777f6"
     },
     "S7": {
       "path": "figures/current-subgroups/current_s7_powerplant.png",
-      "sha256": "4c05c436622814b6952d263cbb91a2712b50bc2c76654e8b527cc0cef4cd27fb"
+      "sha256": "94b6d42460cdebc5bc4dadbd1ff476cb54666b54141db949bd45a7bec406bccd"
     }
   }
 }
