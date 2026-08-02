@@ -12,7 +12,8 @@ repository.
 ## Layout
 
 - `src/pcsuq/` — interval engine, shared bootstrap components, and benchmark contracts.
-- `scripts/` — current 17-dataset runners, collectors, analyses, and figure builders.
+- `scripts/` — current 17-dataset runners, strict complete TALENT analysis, collectors, and figure builders.
+- `notes/unified-uq/scf_talent100_oob_v1/` — frozen, self-contained TALENT-100 SCF execution bundle; expensive outputs remain external.
 - `results/` — compact promoted tables and provenance manifests; no fitted models.
 - `figures/` — figures regenerated from tracked compact tables.
 - `studies/` — scientific claims, protocol definitions, and limitations.
@@ -81,5 +82,8 @@ five-feature Computer ablation. It is useful descriptively but is not a
 fully protocol-aligned causal comparison. Exact caveats and current studentized
 selection are recorded in `studies/benchmark17/`.
 
-The TALENT tables are a frozen **partial** snapshot from 2026-07-13, not a
-complete 100-dataset benchmark. See `studies/talent.md`.
+The retained TALENT tables are a frozen **partial** snapshot from 2026-07-13,
+not a complete benchmark; see `studies/talent.md`. A separate full 100-dataset,
+1,100-job run is registered in ASTRA and packaged for SCF, with strict complete-
+case promotion and analysis documented in `studies/talent100.md`. No complete
+results are claimed until that sweep finishes and passes its gates.

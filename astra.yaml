@@ -10,9 +10,13 @@ description: |
   End-to-end graph from the 17 processed regression datasets in the pinned
   PCS_UQ repository through deterministic row splits, model fitting, OOB
   calibration, screened PCS-studentization, row-level arrays, subgroup metrics,
-  aggregation, figures, and reports. External artifacts are named rather than
-  hidden behind promoted CSVs. ASTRA is descriptive; draft syntax is used even
-  though released tooling cannot yet validate it.
+  aggregation, figures, and reports. The graph also registers the prospective
+  complete TALENT-100 sweep from its frozen data inventory through the SCF
+  execution bundle, 1,100 external jobs, strict collection, and complete-only
+  analysis. Prospective targets are not presented as existing results. External
+  artifacts are named rather than hidden behind promoted CSVs. ASTRA is
+  descriptive; draft syntax is used even though released tooling cannot yet
+  validate it.
 
 sources:
   - id: pcs_uq
@@ -51,6 +55,17 @@ sources:
     uri: https://arxiv.org/e-print/2505.08784v3
     ref: sha256:35e6af0511027124515be93dd8041a676765fc65fe9bb100350d2fc9bfb6cc1e
 
+  - id: talent_dataset
+    label: "Frozen TALENT benchmark dataset"
+    description: |
+      TALENT dataset-latest archive with 300 task metadata records and exactly
+      100 valid regression datasets. Archive SHA-256 is
+      4c8481107153593eb98ef5bb677b00dedfa04cd4c31441babf696a8d100f207c;
+      the frozen regression inventory scientific hash is
+      sha256:b70dca9050a3870065da858e4b36b46c08cafac5ef7a938c348d2ef752e4760c.
+    uri: /scratch/users/ozerov/TALENT/full_benchmark_download/dataset-latest/data
+    ref: sha256:4c8481107153593eb98ef5bb677b00dedfa04cd4c31441babf696a8d100f207c
+
 inputs:
   - id: regression_data
     label: "Processed 17-dataset regression corpus"
@@ -74,8 +89,12 @@ inputs:
     type: data
     source: aligned_store:aligned_oob_jobs
     description: |
-      170 aligned_oob_arrays.npz files. Six interval families share exact
-      test_row_ids and y_test within each dataset/seed job.
+      170 aligned_oob_arrays.npz files under
+      `/root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2/extracted-*/jobs/`.
+      Six interval families share exact test_row_ids and y_test within each
+      dataset/seed job. The tracked benchmark projection retains the historical
+      five-feature Computer run; the external full-feature store is a distinct
+      current source.
 
   - id: studentized_store_bytes
     label: "Screened PCS-studentized row-level components"
@@ -98,6 +117,30 @@ inputs:
     label: "Frozen partial TALENT projection"
     type: data
     source: results/talent/
+
+  - id: talent100_inventory
+    label: "Frozen 100-regression TALENT inventory and task manifests"
+    type: data
+    source: notes/unified-uq/scf_talent100_oob_v1/manifests/
+    description: |
+      Exact 100-dataset inventory, 1,000 repeated-split tasks, 100 official-split
+      sensitivity tasks, pilot key, resource tiers, and source snapshot. The
+      inventory binds current source hashes, preprocessing identities, and dataset
+      content hashes; no dataset may be dropped or substituted.
+
+  - id: talent100_dataset_bytes
+    label: "Frozen TALENT-100 regression dataset tree"
+    type: data
+    source: talent_dataset:regression100
+
+  - id: talent100_cluster_bundle
+    label: "Self-contained SCF execution bundle"
+    type: data
+    source: notes/unified-uq/scf_talent100_oob_v1/
+    description: |
+      Frozen seven-method science, exact dependencies, Slurm arrays, fail-closed
+      setup/preflight/pilot approval, atomic state, retry, collection, and archive
+      logic. Expensive outputs are external to Git.
 
   - id: paper_reference_projection
     label: "Forensic paper-reference projection"
@@ -167,9 +210,9 @@ outputs:
       command: >-
         python -m scripts.studentized_screened_oob --datasets DATASETS
         --seeds 777 778 779 780 781 782 783 784 785 786 --n-estimators 100
-        --artifact-root /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2
+        --artifact-root /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2/extracted-primary/jobs
         --data-root /root/repos/PCS_UQ/experiments/data/regression
-        --reference-rows results/benchmark17/aligned_oob_jobs.csv
+        --reference-rows /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2/aggregate/combined_rows.csv
         --output-dir /root/pcsuq-artifacts/studentized-17/screened-native-oob-full-777-786-v1
 
   - id: promoted_benchmark_tables
@@ -177,8 +220,10 @@ outputs:
     type: table
     description: |
       Hash-pinned compact tables under results/benchmark17 combining historical
-      split baselines, current OOB rows, screened PCS-studentized rows, candidate
-      selection evidence, and protocol manifests.
+      split baselines, the tracked aligned-OOB projection (including its historical
+      five-feature Computer job), screened PCS-studentized rows, candidate selection
+      evidence, and protocol manifests. These tables are not the all-feature current
+      external aligned store.
     inputs: [legacy_aggregates, aligned_oob_jobs, screened_studentized_jobs]
     decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
     target: results/benchmark17/
@@ -186,9 +231,9 @@ outputs:
   - id: overview_values
     label: "Overview plotting values"
     type: table
-    description: "102 method/dataset bars and width-ratio projections."
+    description: "102 method/dataset bars plus aligned-17 width-ratio projections."
     inputs: [promoted_benchmark_tables]
-    decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
+    decisions: [comparison_protocol, method_roster, overview_width_normalization, seed_aggregation]
     target: results/figures/
 
   - id: average_length_figure
@@ -196,19 +241,152 @@ outputs:
     type: figure
     description: "Mixed-protocol descriptive overview; not an aligned causal comparison."
     inputs: [overview_values]
-    decisions: [comparison_protocol, width_normalization, seed_aggregation]
+    decisions: [comparison_protocol, overview_width_normalization, seed_aggregation]
     target: figures/average_lengths.png
     recipe:
       command: python -m scripts.plot_average_lengths
 
-  - id: width_ratio_figures
-    label: "17-dataset and TALENT width ratios"
+  - id: aligned_width_ratio_figure
+    label: "Aligned-17 width ratios"
     type: figure
-    inputs: [overview_values, talent_snapshot]
-    decisions: [comparison_protocol, width_normalization, talent_snapshot_scope]
-    target: figures/
+    inputs: [overview_values]
+    decisions: [comparison_protocol, overview_width_normalization]
+    target: figures/width_ratios_17.png
     recipe:
       command: python -m scripts.plot_width_ratios
+
+  - id: talent_width_ratio_figure
+    label: "Partial TALENT width ratios"
+    type: figure
+    description: "97-dataset partial projection; exact seed-key pairing is not retained."
+    inputs: [talent_snapshot]
+    decisions: [talent_snapshot_scope, talent_method_roster, overview_width_normalization]
+    target: figures/width_ratios_talent.png
+    recipe:
+      command: python -m scripts.plot_width_ratios
+
+  - id: talent100_bundle_archive
+    label: "Deterministic TALENT-100 upload archive"
+    type: data
+    description: |
+      Locally verified v1.1 archive SHA-256:
+      713776fab1131617e361e9da74b5c4e181e1e08ebc5718078ca9d58026080815.
+      This is an operational revision of the frozen v1 science; production still
+      requires rebinding the reviewed full-budget pilot to its payload identity.
+    inputs: [talent100_cluster_bundle, talent100_inventory]
+    decisions: [talent_dataset_scope, talent_seed_policy, talent_method_roster, talent_split_protocol, talent_bootstrap_budget]
+    target: notes/unified-uq/talent100/bundles/scf_talent100_oob_v1_1.tar.gz
+    recipe:
+      command: notes/unified-uq/scf_talent100_oob_v1/build_upload_bundle.sh
+
+  - id: talent100_main_jobs
+    label: "Complete TALENT-100 repeated-split jobs"
+    type: data
+    description: |
+      100 datasets x seeds 777-786, seven exactly paired methods per job,
+      B_ep=1000/B_al=100, uncapped rows/features, prediction-only fitted-model
+      discarding, compact rows/audits/arrays, and atomic state. Production requires
+      an independently reviewed full-budget pilot and measured scheduler accounting.
+    inputs: [talent100_dataset_bytes, talent100_inventory, talent100_cluster_bundle]
+    decisions: [talent_dataset_scope, talent_seed_policy, talent_method_roster, talent_split_protocol, talent_bootstrap_budget, talent_feature_policy]
+    target: /scratch/users/ozerov/scf_talent100_oob_v1_results/production_main/main/jobs/
+
+  - id: talent100_official_sensitivity_jobs
+    label: "Complete TALENT official-split sensitivity"
+    type: data
+    description: |
+      Separate descriptive family: 100 datasets x seed 777 x seven methods using
+      TALENT's official train/validation/test roles. Never pooled with the main
+      repeated-split estimand.
+    inputs: [talent100_dataset_bytes, talent100_inventory, talent100_cluster_bundle]
+    decisions: [talent_dataset_scope, talent_seed_policy, talent_method_roster, talent_split_protocol, talent_bootstrap_budget, talent_feature_policy]
+    target: /scratch/users/ozerov/scf_talent100_oob_v1_results/production_official_sensitivity/official_sensitivity/jobs/
+
+  - id: talent100_validated_aggregate
+    label: "Strictly validated complete TALENT-100 aggregates"
+    type: table
+    description: |
+      Deep collector requires 1,000/1,000 main jobs (7,000 rows) and 100/100
+      sensitivity jobs (700 rows), exact frozen identities, exact method/test-row
+      pairing, production bootstrap budgets, and zero malformed artifacts.
+    inputs: [talent100_main_jobs, talent100_official_sensitivity_jobs, talent100_inventory]
+    decisions: [talent_completion_policy]
+    target:
+      - /scratch/users/ozerov/scf_talent100_oob_v1_results/production_main/main/talent_aligned_oob_v1_completed_rows.csv
+      - /scratch/users/ozerov/scf_talent100_oob_v1_results/production_main/main/talent_aligned_oob_v1_incremental_aggregate.json
+      - /scratch/users/ozerov/scf_talent100_oob_v1_results/production_official_sensitivity/official_sensitivity/talent_aligned_oob_v1_completed_rows.csv
+      - /scratch/users/ozerov/scf_talent100_oob_v1_results/production_official_sensitivity/official_sensitivity/talent_aligned_oob_v1_incremental_aggregate.json
+
+  - id: talent100_compact_archive
+    label: "Complete compact TALENT-100 result archive"
+    type: data
+    inputs: [talent100_validated_aggregate]
+    decisions: [talent_completion_policy]
+    target: /scratch/users/ozerov/scf_talent100_oob_v1_results/archive/talent100_oob_compact_results_v1.tar.gz
+
+  - id: talent100_dataset_method_summary
+    label: "Complete TALENT-100 dataset x method summary"
+    type: table
+    description: |
+      For every dataset/method, arithmetic mean and population SD over seeds
+      777-786 plus paired width/loss ratios to PCS-UQ. Materialization is blocked
+      until the strict complete aggregates exist.
+    inputs: [talent100_validated_aggregate, talent100_inventory]
+    decisions: [talent_completion_policy, talent_analysis_aggregation]
+    target: results/talent100/dataset_method_summary.csv
+    recipe:
+      command: >-
+        python -m scripts.analyze_talent100
+        --main-rows /scratch/users/ozerov/scf_talent100_oob_v1_results/production_main/main/talent_aligned_oob_v1_completed_rows.csv
+        --main-collector-report /scratch/users/ozerov/scf_talent100_oob_v1_results/production_main/main/talent_aligned_oob_v1_incremental_aggregate.json
+        --sensitivity-rows /scratch/users/ozerov/scf_talent100_oob_v1_results/production_official_sensitivity/official_sensitivity/talent_aligned_oob_v1_completed_rows.csv
+        --sensitivity-collector-report /scratch/users/ozerov/scf_talent100_oob_v1_results/production_official_sensitivity/official_sensitivity/talent_aligned_oob_v1_incremental_aggregate.json
+        --inventory notes/unified-uq/scf_talent100_oob_v1/manifests/talent_regression_inventory.json
+        --output-dir results/talent100 --figure figures/talent100_width_ratios.png
+        --coverage-width-figure figures/talent100_coverage_width.png
+
+  - id: talent100_method_summary
+    label: "Complete TALENT-100 macro method summary"
+    type: table
+    inputs: [talent100_dataset_method_summary]
+    decisions: [talent_analysis_aggregation]
+    target: results/talent100/method_summary.csv
+
+  - id: talent100_paired_job_differences
+    label: "Paired TALENT-100 job-level differences"
+    type: table
+    description: "Per dataset/seed/method deltas and ratios to the exactly paired PCS-UQ row."
+    inputs: [talent100_validated_aggregate]
+    decisions: [talent_completion_policy]
+    target: results/talent100/paired_job_differences.csv
+
+  - id: talent100_official_split_sensitivity
+    label: "Official versus repeated-split seed-777 sensitivity"
+    type: table
+    inputs: [talent100_validated_aggregate]
+    decisions: [talent_analysis_aggregation]
+    target: results/talent100/official_sensitivity_vs_main_seed777.csv
+
+  - id: talent100_complete_figure
+    label: "Complete paired TALENT-100 width-ratio figure"
+    type: figure
+    inputs: [talent100_dataset_method_summary]
+    decisions: [talent_analysis_aggregation]
+    target: figures/talent100_width_ratios.png
+
+  - id: talent100_coverage_width_figure
+    label: "Complete TALENT-100 coverage-width tradeoff"
+    type: figure
+    inputs: [talent100_dataset_method_summary]
+    decisions: [talent_analysis_aggregation]
+    target: figures/talent100_coverage_width.png
+
+  - id: talent100_complete_manifest
+    label: "Complete TALENT-100 analysis manifest"
+    type: data
+    inputs: [talent100_dataset_method_summary, talent100_method_summary, talent100_paired_job_differences, talent100_official_split_sensitivity, talent100_complete_figure, talent100_coverage_width_figure]
+    decisions: [talent_completion_policy, talent_analysis_aggregation]
+    target: results/talent100/manifest.json
 
   - id: subgroup_job_metrics
     label: "Current and historical subgroup metrics"
@@ -227,6 +405,35 @@ outputs:
     target: results/subgroups/current_oob_job_subgroups.csv
     recipe:
       command: python -m scripts.subgroup_analysis
+
+  - id: subgroup_contract_manifest
+    label: "Generated subgroup provenance manifest"
+    type: data
+    description: "Source-set hashes, fixed groups, omissions, and output hashes."
+    inputs: [subgroup_job_metrics]
+    target: results/subgroups/manifest.json
+
+  - id: fixed_subgroup_table
+    label: "Combined fixed-subgroup table"
+    type: table
+    description: "Historical-compatible and current means over all fixed displayed cells."
+    inputs: [subgroup_job_metrics]
+    decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
+    target: results/subgroups/fixed_subgroups.csv
+
+  - id: subgroup_method_summary
+    label: "Subgroup macro method summary"
+    type: table
+    inputs: [fixed_subgroup_table]
+    decisions: [comparison_protocol, method_roster, width_normalization]
+    target: results/subgroups/method_summary.csv
+
+  - id: subgroup17_figure
+    label: "Combined 17-dataset subgroup figure"
+    type: figure
+    inputs: [fixed_subgroup_table]
+    decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
+    target: figures/subgroups_17.png
 
   - id: subgroup_coordinates
     label: "Current S1-S7-style mean coordinates"
@@ -272,10 +479,17 @@ outputs:
     decisions: []
     target: figures/astra/method_sensitivity.png
 
+  - id: paper_asset_manifest
+    label: "Pinned paper-asset manifest"
+    type: data
+    description: "arXiv source/PDF hashes, seven canonical PDF hashes, and rendered PNG hashes."
+    inputs: [arxiv_assets]
+    target: results/subgroups/paper_s1_s7_manifest.json
+
   - id: exact_paper_figures
     label: "Exact arXiv v3 S1-S7 assets"
     type: figure
-    inputs: [arxiv_assets]
+    inputs: [arxiv_assets, paper_asset_manifest]
     decisions: [paper_asset_policy]
     target: figures/paper-s1-s7/
     recipe:
@@ -284,23 +498,44 @@ outputs:
   - id: subgroup_report
     label: "Subgroup scientific record"
     type: report
-    inputs: [subgroup_job_metrics, subgroup_coordinates, subgroup_figures]
+    inputs:
+      - subgroup_contract_manifest
+      - fixed_subgroup_table
+      - subgroup_method_summary
+      - subgroup17_figure
+      - subgroup_coordinates
+      - subgroup_figures
     decisions: [comparison_protocol, subgroup_definitions, width_normalization]
     target: studies/subgroups.md
 
   - id: benchmark_report
     label: "17-dataset benchmark record"
     type: report
-    inputs: [promoted_benchmark_tables, average_length_figure, width_ratio_figures]
-    decisions: [comparison_protocol, method_roster, width_normalization]
+    inputs:
+      - promoted_benchmark_tables
+      - average_length_figure
+      - aligned_width_ratio_figure
+      - talent_width_ratio_figure
+    decisions: [comparison_protocol, method_roster, overview_width_normalization]
     target: studies/benchmark17/README.md
 
   - id: talent_partial_report
     label: "TALENT partial-snapshot record"
     type: report
-    inputs: [talent_snapshot]
-    decisions: [talent_snapshot_scope]
+    inputs: [talent_snapshot, talent_width_ratio_figure]
+    decisions: [talent_snapshot_scope, talent_method_roster, overview_width_normalization]
     target: studies/talent.md
+
+  - id: talent100_complete_report
+    label: "Complete TALENT-100 scientific record"
+    type: report
+    description: |
+      Planned promoted record at `studies/talent100.md`. It remains explicitly
+      blocked until talent100_complete_manifest establishes all 1,100 jobs and
+      7,700 method rows; no complete-result claim is made before then.
+    inputs: [talent100_complete_manifest]
+    decisions: [talent_completion_policy, talent_analysis_aggregation]
+    target: studies/talent100.md
 
   - id: paper_reference_report
     label: "Forensic paper-reference audit"
@@ -330,12 +565,21 @@ universes:
       comparison_protocol: descriptive_mixed
       method_roster: current_four
       width_normalization: subgroup_response_range
+      overview_width_normalization: full_test_response_range
+      talent_method_roster: seven_frozen_methods
       seed_aggregation: mean_sd_ddof0
       subgroup_definitions: fixed_interpretable
       ca_panel_policy: merge_upper_bins
       figure_axis_policy: paper_ranges_expand
       paper_asset_policy: byte_identical
       talent_snapshot_scope: frozen_partial
+      talent_dataset_scope: frozen_regression100
+      talent_seed_policy: seeds_777_786
+      talent_split_protocol: repeated_seeded_80_20
+      talent_bootstrap_budget: production_1000_100
+      talent_feature_policy: uncapped_inventory_bound
+      talent_completion_policy: strict_1100_jobs
+      talent_analysis_aggregation: seed_mean_then_dataset_macro
       paper_reference_mode: forensic
 
   - id: current_paired
@@ -351,12 +595,21 @@ universes:
       comparison_protocol: current_exact_pairing
       method_roster: current_four
       width_normalization: subgroup_response_range
+      overview_width_normalization: full_test_response_range
+      talent_method_roster: seven_frozen_methods
       seed_aggregation: mean_sd_ddof0
       subgroup_definitions: fixed_interpretable
       ca_panel_policy: merge_upper_bins
       figure_axis_policy: paper_ranges_expand
       paper_asset_policy: byte_identical
       talent_snapshot_scope: frozen_partial
+      talent_dataset_scope: frozen_regression100
+      talent_seed_policy: seeds_777_786
+      talent_split_protocol: repeated_seeded_80_20
+      talent_bootstrap_budget: production_1000_100
+      talent_feature_policy: uncapped_inventory_bound
+      talent_completion_policy: strict_1100_jobs
+      talent_analysis_aggregation: seed_mean_then_dataset_macro
       paper_reference_mode: forensic
 
   - id: historical_reference
@@ -372,12 +625,21 @@ universes:
       comparison_protocol: historical_only
       method_roster: legacy_paper_four
       width_normalization: subgroup_response_range
+      overview_width_normalization: full_test_response_range
+      talent_method_roster: seven_frozen_methods
       seed_aggregation: mean_sd_ddof0
       subgroup_definitions: fixed_interpretable
       ca_panel_policy: legacy_select_first_two
       figure_axis_policy: paper_ranges_expand
       paper_asset_policy: byte_identical
       talent_snapshot_scope: frozen_partial
+      talent_dataset_scope: frozen_regression100
+      talent_seed_policy: seeds_777_786
+      talent_split_protocol: repeated_seeded_80_20
+      talent_bootstrap_budget: production_1000_100
+      talent_feature_policy: uncapped_inventory_bound
+      talent_completion_policy: strict_1100_jobs
+      talent_analysis_aggregation: seed_mean_then_dataset_macro
       paper_reference_mode: forensic
 
 multiverses:
@@ -396,9 +658,19 @@ multiverses:
     decisions:
       method_roster: "*"
 
+  - id: talent_method_sensitivity
+    description: "Prospective TALENT method-roster sensitivity; complete seven-method sweep is primary."
+    decisions:
+      talent_method_roster: "*"
+
+  - id: talent_split_sensitivity
+    description: "Prospective TALENT main repeated split versus separate official-role sensitivity."
+    decisions:
+      talent_split_protocol: [repeated_seeded_80_20, official_seed777]
+
   - id: registered_robustness
     description: "Union of named protocol paths and generated metric/method sensitivities."
-    universes: [protocol_robustness, normalization_sensitivity, method_sensitivity]
+    universes: [protocol_robustness, normalization_sensitivity, method_sensitivity, talent_method_sensitivity, talent_split_sensitivity]
 
 decisions:
   dataset_scope:
@@ -469,8 +741,15 @@ decisions:
       overview_six: {label: "Historical standard plus current four"}
       legacy_paper_four: {label: "PCS, split, legacy studentized, majority vote"}
 
+  overview_width_normalization:
+    label: "Overview width denominator"
+    default: full_test_response_range
+    options:
+      full_test_response_range: {label: "Seed/full-test response range"}
+      raw_width: {label: "Native response units", excluded: true, excluded_reason: "Not comparable across heterogeneous datasets."}
+
   width_normalization:
-    label: "Width denominator"
+    label: "Subgroup width denominator"
     default: subgroup_response_range
     options:
       subgroup_response_range: {label: "Seed/displayed-subgroup response range"}
@@ -513,11 +792,67 @@ decisions:
       reconstruct_legacy_values: {label: "Infer from unbound legacy aggregate", excluded: true, excluded_reason: "No producer-bound v3 bundle."}
 
   talent_snapshot_scope:
-    label: "TALENT scope"
+    label: "Retained historical TALENT snapshot scope"
     default: frozen_partial
     options:
-      frozen_partial: {label: "Retained partial snapshot"}
-      completed_100_dataset: {label: "Pretend completion", excluded: true, excluded_reason: "58 main jobs are missing."}
+      frozen_partial: {label: "Retained July 13 partial snapshot"}
+      historical_complete_claim: {label: "Relabel partial snapshot as complete", excluded: true, excluded_reason: "The retained snapshot is 942/1000 main and 84/100 sensitivity jobs."}
+
+  talent_dataset_scope:
+    label: "Prospective TALENT dataset scope"
+    default: frozen_regression100
+    options:
+      frozen_regression100: {label: "All 100 inventory-valid regressions"}
+      partial_available_only: {label: "Only currently available jobs", excluded: true, excluded_reason: "Changes the requested estimand and reintroduces completion bias."}
+
+  talent_seed_policy:
+    label: "Prospective TALENT split seeds"
+    default: seeds_777_786
+    options:
+      seeds_777_786: {label: "Ten repeated-split seeds 777-786"}
+      single_777: {label: "Seed 777 only", excluded: true, excluded_reason: "Retained only for the separate official-split sensitivity."}
+
+  talent_method_roster:
+    label: "TALENT method roster"
+    default: seven_frozen_methods
+    options:
+      seven_frozen_methods: {label: "All seven frozen aligned methods"}
+      headline_subset: {label: "Headline subset", excluded: true, excluded_reason: "May be derived after collection but cannot define production completeness."}
+
+  talent_split_protocol:
+    label: "TALENT main split protocol"
+    default: repeated_seeded_80_20
+    options:
+      repeated_seeded_80_20: {label: "Pooled shuffled 80/20 split independently for each seed"}
+      official_seed777: {label: "Official train/validation/test roles at seed 777", excluded: true, excluded_reason: "Registered as a separate descriptive sensitivity, never pooled with the main estimand."}
+
+  talent_bootstrap_budget:
+    label: "TALENT bootstrap budget"
+    default: production_1000_100
+    options:
+      production_1000_100: {label: "B_ep=1000 and B_al=100"}
+      low_budget_smoke: {label: "Low-budget smoke", excluded: true, excluded_reason: "Operational test only; forbidden from production summaries."}
+
+  talent_feature_policy:
+    label: "TALENT row and feature scope"
+    default: uncapped_inventory_bound
+    options:
+      uncapped_inventory_bound: {label: "All inventory-bound rows/features with frozen preprocessing"}
+      capped_or_truncated: {label: "Cap rows/features", excluded: true, excluded_reason: "No silent cap or feature truncation is allowed."}
+
+  talent_completion_policy:
+    label: "TALENT promotion gate"
+    default: strict_1100_jobs
+    options:
+      strict_1100_jobs: {label: "Require 1000 main plus 100 official-sensitivity jobs and 7700 method rows"}
+      available_case: {label: "Analyze available jobs", excluded: true, excluded_reason: "Partial analysis remains separately labeled and cannot be promoted as the full run."}
+
+  talent_analysis_aggregation:
+    label: "TALENT aggregation estimand"
+    default: seed_mean_then_dataset_macro
+    options:
+      seed_mean_then_dataset_macro: {label: "Mean and population SD over seeds within dataset; macro mean over 100 datasets"}
+      pooled_test_occurrences: {label: "Pool held-out row occurrences", excluded: true, excluded_reason: "Changes dataset weighting and the estimand."}
 
   paper_reference_mode:
     label: "Paper-reference interpretation"

@@ -7,7 +7,9 @@
 - `studies/` records current scientific claims and caveats. Git history is the archive for superseded reports.
 - Use exact Decimal-backed conformal ranks and strict paired metrics. Do not silently filter invalid rows.
 - Label practical OOB methods as two-stage approximately OOB unless strict response exclusion is actually established.
-- Treat the 2026-07-13 TALENT snapshot as partial.
+- Treat the 2026-07-13 TALENT snapshot as partial. Full TALENT promotion requires
+  the strict 1,100-job/7,700-row gates in `studies/talent100.md`; never substitute
+  available-case summaries.
 - The root `astra.yaml` is the descriptive scientific interface; keep its full
   processed-data-to-report graph synchronized with promoted analyses. It uses
   approved draft RFCs, so released validator failure is expected and documented

@@ -45,6 +45,24 @@ The historical path separately registers PCS_UQ's legacy runner, 5,000-row cap,
 job pickles, and aggregate pickles. It is not silently merged into the current
 protocol.
 
+The prospective TALENT-100 path is separately registered from the retained
+partial snapshot:
+
+1. archive-hashed TALENT dataset-latest tree and content-bound 100-regression
+   inventory;
+2. deterministic SCF upload bundle, exact dependency pins, and task/resource
+   manifests;
+3. required full-budget pilot plus manually reviewed scheduler accounting;
+4. 1,000 repeated-split and 100 official-split sensitivity jobs, with seven
+   methods paired within each job;
+5. strict deep collection and compact external result archive;
+6. complete-only dataset/method summaries, split sensitivity, figure, manifest,
+   and report.
+
+`talent100_complete_*` targets are prospective. They remain unmaterialized until
+all 1,100 jobs and 7,700 method rows pass the declared gates. The older partial
+projection remains a distinct input and cannot satisfy those outputs.
+
 ## Known unresolved source edges
 
 RFC #55 intends cross-source references to address ASTRA-declared artifacts. The

@@ -1,0 +1,21 @@
+{
+  "approval_rebind_required": true,
+  "base_approved_bundle_manifest_identity": "sha256:d40cdec678edada7c78701a81c3c369de76093a8b9689325128f68c2049b2ec6",
+  "frozen_source_snapshot": {
+    "file_sha256": "99eabf1361de335096d7f92fa2100fa0a83e045f49d409a37906d444eb1efeab",
+    "source_count": 8
+  },
+  "inventory": {
+    "file_sha256": "9d5acecf4473ddf9b74a55c382c937bf144a83724defda7fed1900539fcfae1d",
+    "scientific_hash": "sha256:b70dca9050a3870065da858e4b36b46c08cafac5ef7a938c348d2ef752e4760c"
+  },
+  "schema": "talent100_scf_operational_revision_v1_1",
+  "scientific_change_statement": "Scientific source, task manifests, inventory, and scientific/resource budgets are unchanged from the approved v1 bundle.",
+  "scientific_unchanged": {
+    "budgets": true,
+    "inventory": true,
+    "source": true,
+    "task_manifests": true
+  },
+  "version": "v1.1"
+}

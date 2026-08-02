@@ -39,6 +39,8 @@ exclude = [".git", ".hermes", ".venv", ".venv*", "build", "dist", "figures", "re
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/studentized_fixed.py" = ["E402"]
+# Frozen bundle retains an overwritten compatibility collector for source parity.
+"notes/unified-uq/scf_talent100_oob_v1/src/notes/unified-uq/talent100/talent_oob_benchmark_runner.py" = ["F811"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
