@@ -80,6 +80,13 @@ retained CSV is a compact projection: it can regenerate and integrity-check the
 figure, but not rederive historical standard bars from the deleted source
 pickles without using Git history and the original PCS_UQ repository.
 
+The current `oob_studentized` arm is not the legacy purple “Studentized
+Conformal (Bagged Ensemble)” point in arXiv v3 Figures S1-S7. The latter is the
+old `studentized_conformal/RandomForest` split arm and is substantially wider
+than legacy PCS in those subgroup panels. The current screened OOB studentized
+arm is a different protocol and averages 0.1570 normalized width here versus
+0.1648 for current OOB PCS-UQ.
+
 ## Reproduction boundaries
 
 Raw job arrays and fitted models are deliberately not tracked. New expensive

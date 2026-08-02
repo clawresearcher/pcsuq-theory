@@ -69,8 +69,9 @@ def main() -> None:
 
     manifest = json.loads(MANIFEST.read_text())
     verify_values()
-    if sha256(VALUES) != manifest["values_sha256"]:
-        raise ValueError("paper S1-S7 values hash mismatch")
+    reference = manifest["reference_values"]
+    if sha256(VALUES) != reference["sha256"]:
+        raise ValueError("paper S1-S7 reference-values hash mismatch")
 
     for figure, stem in FIGURES.items():
         pdf = FIGURE_DIR / f"{stem}.pdf"
