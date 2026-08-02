@@ -41,7 +41,9 @@ The paper-style subgroup material has two explicitly separate surfaces:
 
 - `studies/paper-s1-s7.md` preserves the exact arXiv v3 Figures S1-S7 as
   canonical vector PDFs and 300-DPI PNGs.
-- `studies/subgroups.md` extends the checked-in legacy repository-era benchmark
+- `studies/current-subgroup-figures.md` remakes those seven panels with current
+  exactly paired OOB PCS-UQ, **PCS-studentized**, additive OOB, and CLEAR.
+- `studies/subgroups.md` documents the broader 17-dataset subgroup extension,
   to exactly paired current OOB row-level artifacts; it is not a v3 reproduction.
 
 Both commands read only tracked files under `results/figures/`. They fail closed

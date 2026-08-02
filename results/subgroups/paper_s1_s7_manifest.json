@@ -8,11 +8,6 @@
   "paper_pdf_sha256": "6711393df8f272f1f436a060b8641d78c9ff282454434d0553df71cebdd1332c",
   "provenance_note": "Canonical PDFs are byte-identical vector assets extracted from the arXiv v3 source tar. PNGs are deterministic 300-DPI renders. Exact code/data regeneration is unavailable because the producer-bound v3 result bundle is not committed.",
   "png_dpi": 300,
-  "reference_values": {
-    "path": "results/subgroups/paper_s1_s7_values.csv",
-    "sha256": "e1ed0bfe2d7618cb5a406c8b42383e55e0eda784c6ac7258ea8431041d44b960",
-    "status": "legacy b004ebc3 aggregate values used as an approximate scientific cross-check; not proven producer inputs for the April 2026 arXiv v3 assets"
-  },
   "figures": {
     "S1": {
       "dataset": "Miami Housing",

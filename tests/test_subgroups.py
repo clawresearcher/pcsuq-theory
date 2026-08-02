@@ -29,11 +29,11 @@ def test_promoted_subgroup_outputs_use_one_fixed_feature_per_dataset() -> None:
     current = fixed[fixed["protocol_family"] == "current_aligned_oob"]
     assert current["dataset"].nunique() == 17
     assert set(current["n_seeds"]) == {10}
-    assert len(current) == 3 * 47
-    assert len(jobs) == 10 * 3 * 47
+    assert len(current) == 4 * 47
+    assert len(jobs) == 10 * 4 * 47
 
     keys = ["dataset", "seed", "feature", "subgroup"]
-    assert set(jobs.groupby(keys)["method"].nunique()) == {3}
+    assert set(jobs.groupby(keys)["method"].nunique()) == {4}
     row_counts = jobs.pivot(index=keys, columns="method", values="n_subgroup")
     assert row_counts.nunique(axis=1).eq(1).all()
     assert manifest["source_sets"]["aligned_oob_arrays"]["file_count"] == 170
@@ -81,11 +81,13 @@ def test_aggregate_rows_uses_population_sd_and_seed_means() -> None:
             "n_test": [100] * 10,
             "n_subgroup": [50] * 10,
             "coverage": np.arange(10) / 10,
-            "mean_width_scaled": np.arange(10) / 100,
+            "mean_width_subgroup_range_scaled": np.arange(10) / 100,
+            "mean_width_test_range_scaled": np.arange(10) / 200,
         }
     )
     row = subgroup.aggregate_rows(jobs).iloc[0]
     assert row["n_seeds"] == 10
     assert row["coverage_mean"] == np.mean(np.arange(10) / 10)
     assert row["coverage_std"] == np.std(np.arange(10) / 10, ddof=0)
-    assert row["mean_width_scaled_mean"] == np.mean(np.arange(10) / 100)
+    assert row["mean_width_subgroup_range_scaled_mean"] == np.mean(np.arange(10) / 100)
+    assert row["mean_width_test_range_scaled_mean"] == np.mean(np.arange(10) / 200)

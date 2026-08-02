@@ -1,0 +1,64 @@
+{
+  "schema": "pcsuq_current_paper_style_subgroups_v1",
+  "description": "Paper-style S1-S7 panels remade from exactly paired current OOB artifacts.",
+  "methods": {
+    "OOB PCS-UQ": "PCS-UQ",
+    "OOB studentized": "PCS-studentized",
+    "OOB additive": "Additive OOB",
+    "OOB CLEAR": "CLEAR"
+  },
+  "seeds": [
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786
+  ],
+  "width_denominator": "seed-and-panel-specific subgroup response range, matching the paper implementation",
+  "error_bars": "none, matching the paper figures; CSV retains population SD over seeds",
+  "ca_housing": "stored bins (7,9.5] and (9.5,15] are observation-weighted within seed to form the displayed >7 panel; out-of-range rows remain omitted",
+  "jobs": {
+    "path": "results/subgroups/current_oob_job_subgroups.csv",
+    "sha256": "bb2ce713a38d542a8fca4a4e0412c202a714a0b499165380a90a4c1c4c559167"
+  },
+  "values": {
+    "path": "results/subgroups/current_paper_style_values.csv",
+    "sha256": "0f1f5f42c2db207217e66342e814c1708b9ecd1479ecbfff5e641093512e76d1",
+    "rows": 56
+  },
+  "figures": {
+    "S1": {
+      "path": "figures/current-subgroups/current_s1_miami.png",
+      "sha256": "d2a738b7064523fbdfe05e85f7d8fff607b36353c2b6985e6b017d55739e069d"
+    },
+    "S2": {
+      "path": "figures/current-subgroups/current_s2_insurance.png",
+      "sha256": "9ecaab911148a7e80d2cba434bb1a5965d64eaa8a760e19d1de216f2c4ef6b00"
+    },
+    "S3": {
+      "path": "figures/current-subgroups/current_s3_energy_efficiency.png",
+      "sha256": "23e404574b276601985a71fc4255fd36e39a45eca824582f523b78f7be65d2b1"
+    },
+    "S4": {
+      "path": "figures/current-subgroups/current_s4_airfoil.png",
+      "sha256": "3a0b1effde58561a939e63396440d16812518d6beba381ee06905acb6c33d13e"
+    },
+    "S5": {
+      "path": "figures/current-subgroups/current_s5_concrete.png",
+      "sha256": "7b3902f855e6e0c7833282bf0692e624cdf6062a25fb0fff468c2fddda7e28b7"
+    },
+    "S6": {
+      "path": "figures/current-subgroups/current_s6_ca_housing.png",
+      "sha256": "d2953843066fa9e223258fe9074dbed3c87b321e4ed88ac6c5f037a5a92afe41"
+    },
+    "S7": {
+      "path": "figures/current-subgroups/current_s7_powerplant.png",
+      "sha256": "4c05c436622814b6952d263cbb91a2712b50bc2c76654e8b527cc0cef4cd27fb"
+    }
+  }
+}

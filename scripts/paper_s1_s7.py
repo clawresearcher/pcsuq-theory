@@ -13,11 +13,9 @@ import json
 from pathlib import Path
 
 import fitz
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURE_DIR = ROOT / "figures/paper-s1-s7"
-VALUES = ROOT / "results/subgroups/paper_s1_s7_values.csv"
 MANIFEST = ROOT / "results/subgroups/paper_s1_s7_manifest.json"
 
 FIGURES = {
@@ -43,36 +41,12 @@ def render(pdf: Path, png: Path, *, dpi: int = 300) -> None:
     pix.save(png)
 
 
-def verify_values() -> None:
-    values = pd.read_csv(VALUES)
-    expected = {
-        "S1": "data_miami_housing",
-        "S2": "data_insurance",
-        "S3": "data_energy_efficiency",
-        "S4": "data_airfoil",
-        "S5": "data_concrete",
-        "S6": "data_ca_housing",
-        "S7": "data_powerplant",
-    }
-    if len(values) != 56:
-        raise ValueError("expected 7 figures x 2 panels x 4 methods")
-    if values.groupby(["figure", "panel"])["method"].nunique().ne(4).any():
-        raise ValueError("each panel must contain four methods")
-    if values.groupby("figure")["dataset"].first().to_dict() != expected:
-        raise ValueError("figure/dataset registry mismatch")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dpi", type=int, default=300)
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST.read_text())
-    verify_values()
-    reference = manifest["reference_values"]
-    if sha256(VALUES) != reference["sha256"]:
-        raise ValueError("paper S1-S7 reference-values hash mismatch")
-
     for figure, stem in FIGURES.items():
         pdf = FIGURE_DIR / f"{stem}.pdf"
         png = FIGURE_DIR / f"{stem}.png"

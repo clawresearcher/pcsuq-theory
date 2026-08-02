@@ -2,8 +2,10 @@
 """Run the PCS-UQ paper's fixed 17-dataset subgroup benchmark.
 
 The paper chooses one interpretable feature per dataset, forms 2--4 fixed
-subgroups, computes coverage and test-range-scaled mean width on each held-out
-split, and averages each subgroup metric over seeds 777--786.
+subgroups, computes coverage and subgroup-response-range-scaled mean width on
+each held-out split, and averages each subgroup metric over seeds 777--786.
+Current rows also retain full-test-range scaling for comparison with the
+17-dataset average-length overview.
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ PAPER_METHODS = {
     ("pcs_oob", ""): "PCS-UQ (paper)",
 }
 OOB_METHODS = {
+    "additive_oob": "OOB additive",
     "pcs_uq_oob": "OOB PCS-UQ",
     "clear_oob": "OOB CLEAR",
 }
@@ -43,6 +46,7 @@ METHOD_ORDER = (
     "Standard studentized",
     "Bagged additive",
     "PCS-UQ (paper)",
+    "OOB additive",
     "OOB PCS-UQ",
     "OOB studentized",
     "OOB CLEAR",
@@ -52,6 +56,7 @@ COLORS = {
     "Standard studentized": "#4E7193",
     "Bagged additive": "#7A9552",
     "PCS-UQ (paper)": "#D28B24",
+    "OOB additive": "#B2746B",
     "OOB PCS-UQ": "#D28B24",
     "OOB studentized": "#276678",
     "OOB CLEAR": "#8A4F36",
@@ -61,6 +66,7 @@ MARKERS = {
     "Standard studentized": "^",
     "Bagged additive": "s",
     "PCS-UQ (paper)": "X",
+    "OOB additive": "o",
     "OOB PCS-UQ": "P",
     "OOB studentized": "D",
     "OOB CLEAR": "v",
@@ -181,8 +187,10 @@ def aggregate_rows(rows: pd.DataFrame) -> pd.DataFrame:
             "coverage_mean": group.coverage.mean(),
             "coverage_std": group.coverage.std(ddof=0),
             "coverage_abs_error": abs(group.coverage.mean() - TARGET),
-            "mean_width_scaled_mean": group.mean_width_scaled.mean(),
-            "mean_width_scaled_std": group.mean_width_scaled.std(ddof=0),
+            "mean_width_subgroup_range_scaled_mean": group.mean_width_subgroup_range_scaled.mean(),
+            "mean_width_subgroup_range_scaled_std": group.mean_width_subgroup_range_scaled.std(ddof=0),
+            "mean_width_test_range_scaled_mean": group.mean_width_test_range_scaled.mean(),
+            "mean_width_test_range_scaled_std": group.mean_width_test_range_scaled.std(ddof=0),
         })
     return pd.DataFrame(records)
 
@@ -218,8 +226,10 @@ def historical_rows(paths: Paths) -> tuple[pd.DataFrame, list[dict[str, str]]]:
                     "coverage_mean": metrics["coverage_mean"],
                     "coverage_std": metrics["coverage_std"],
                     "coverage_abs_error": abs(metrics["coverage_mean"] - TARGET),
-                    "mean_width_scaled_mean": metrics["mean_width_scaled_mean"],
-                    "mean_width_scaled_std": metrics["mean_width_scaled_std"],
+                    "mean_width_subgroup_range_scaled_mean": metrics["mean_width_scaled_mean"],
+                    "mean_width_subgroup_range_scaled_std": metrics["mean_width_scaled_std"],
+                    "mean_width_test_range_scaled_mean": np.nan,
+                    "mean_width_test_range_scaled_std": np.nan,
                 })
     return pd.DataFrame(rows), substitutions
 
@@ -245,11 +255,14 @@ def current_job_rows(paths: Paths) -> pd.DataFrame:
                 raise ValueError(f"{dataset} seed {seed}: OOB methods use different rows")
             if not np.array_equal(y_test, y[test_ids]):
                 raise ValueError(f"{dataset} seed {seed}: artifact/data row mismatch")
-            response_range = float(np.ptp(y_test))
+            test_response_range = float(np.ptp(y_test))
             split_groups = groups.iloc[test_ids]
             omitted = int(split_groups.isna().sum())
             for subgroup in pd.unique(split_groups.dropna()):
                 mask = np.asarray(split_groups == subgroup)
+                subgroup_response_range = float(np.ptp(y_test[mask]))
+                if subgroup_response_range <= 0:
+                    subgroup_response_range = np.nan
                 for method, interval in intervals.items():
                     inside = (y_test >= interval[:, 0]) & (y_test <= interval[:, 1])
                     width = interval[:, 1] - interval[:, 0]
@@ -264,7 +277,8 @@ def current_job_rows(paths: Paths) -> pd.DataFrame:
                         "n_omitted": omitted,
                         "n_subgroup": int(mask.sum()),
                         "coverage": float(inside[mask].mean()),
-                        "mean_width_scaled": float(width[mask].mean() / response_range),
+                        "mean_width_subgroup_range_scaled": float(width[mask].mean() / subgroup_response_range),
+                        "mean_width_test_range_scaled": float(width[mask].mean() / test_response_range),
                     })
     return pd.DataFrame(rows)
 
@@ -281,7 +295,7 @@ def method_summary(aggregated: pd.DataFrame) -> pd.DataFrame:
             "coverage_macro_mean_abs_error": group.coverage_abs_error.mean(),
             "worst_subgroup_coverage": group.coverage_mean.min(),
             "subgroups_below_0_85": int((group.coverage_mean < 0.85).sum()),
-            "mean_width_scaled_macro_mean": group.mean_width_scaled_mean.mean(),
+            "mean_width_subgroup_range_scaled_macro_mean": group.mean_width_subgroup_range_scaled_mean.mean(),
         })
     return pd.DataFrame(rows).set_index("method").reindex(METHOD_ORDER).reset_index()
 
@@ -296,9 +310,9 @@ def plot_results(aggregated: pd.DataFrame, output: Path) -> None:
             if points.empty:
                 continue
             ax.errorbar(
-                points.mean_width_scaled_mean,
+                points.mean_width_subgroup_range_scaled_mean,
                 points.coverage_mean,
-                xerr=points.mean_width_scaled_std,
+                xerr=points.mean_width_subgroup_range_scaled_std,
                 yerr=points.coverage_std,
                 color=COLORS[method],
                 marker=MARKERS[method],
@@ -310,7 +324,7 @@ def plot_results(aggregated: pd.DataFrame, output: Path) -> None:
             )
         ax.axhline(TARGET, color="#222222", linestyle="--", linewidth=1)
         ax.set_title(f"{spec['label']}: {spec['feature']}", loc="left", fontweight="bold")
-        ax.set_xlabel("Mean width / test-response range")
+        ax.set_xlabel("Mean width / subgroup-response range")
         ax.set_ylabel("Subgroup coverage")
         ax.grid(alpha=0.2, linestyle=":")
         ax.set_ylim(max(0.55, panel.coverage_mean.min() - 0.04), 1.02)
@@ -358,6 +372,10 @@ def main() -> None:
         "datasets": len(GROUP_SPECS),
         "seeds": list(SEEDS),
         "target_coverage": TARGET,
+        "current_width_metrics": {
+            "primary": "mean subgroup interval width divided by that seed/subgroup's held-out response range",
+            "secondary": "mean subgroup interval width divided by that seed's full held-out test-response range",
+        },
         "group_specs": GROUP_SPECS,
         "historical_gaps": {
             "naval": "the checked-in bin_df and historical aggregate share the four displayed Figure S2 groups, despite the preprocessing source specifying three manual cuts",

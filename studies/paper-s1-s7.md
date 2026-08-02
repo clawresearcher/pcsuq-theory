@@ -28,20 +28,18 @@ Each figure has two panels and four points per panel:
 - Studentized Conformal (Bagged Ensemble)
 - J+aB (XGBoost)
 
-The source notebook labels a legacy aggregate key
-`studentized_conformal/RandomForest` as "Studentized Conformal (Bagged
-Ensemble)" in the published figures. `results/subgroups/paper_s1_s7_values.csv`
-retains 56 reference coordinates from the older `b004ebc3` aggregate. They are
-useful for scientific cross-checks but are **not** claimed as the exact producer
-inputs for the v3 assets; the public repository lacks that bound result bundle.
+The exact producer bundle is absent, so no machine-readable coordinate table is
+claimed for S1-S7. In particular, an older local `b004ebc3` aggregate is not
+source-bound to the April 2026 v3 assets and is deliberately excluded from this
+surface.
 
 ## Why these studentized widths differ from the current overview
 
 These figures do **not** plot the current OOB studentized method. Their purple
-point is the legacy `studentized_conformal/RandomForest` split-conformal arm,
-while their blue PCS point is legacy `pcs_oob`. In the retained legacy
-reference aggregate, the purple width is 1.12-3.69 times the blue PCS width
-across these 14 panels.
+point is the legacy studentized-conformal arm described by the v3 figure label,
+while their blue point is PCS. The visual separation is real in the published
+assets, but exact full-precision coordinates cannot be recovered from a
+producer-bound public result bundle.
 
 `figures/average_lengths.png` instead distinguishes that legacy standard
 studentized arm from the newer `oob_studentized` arm. The newer arm uses the

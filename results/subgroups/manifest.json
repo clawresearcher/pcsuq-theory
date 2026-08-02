@@ -15,6 +15,10 @@
     786
   ],
   "target_coverage": 0.9,
+  "current_width_metrics": {
+    "primary": "mean subgroup interval width divided by that seed/subgroup's held-out response range",
+    "secondary": "mean subgroup interval width divided by that seed's full held-out test-response range"
+  },
   "group_specs": {
     "data_airfoil": {
       "label": "Airfoil",
@@ -273,9 +277,9 @@
     "affected_dataset_seed_jobs": 11
   },
   "output_sha256": {
-    "fixed_subgroups.csv": "9c619133458b01613aebd97233553320d9512f15151ef606f6b507f9bf53e36c",
-    "current_oob_job_subgroups.csv": "59aba634e8c96dd158cd520222d162f3143c0ef416fa23fbd0841be6122fc752",
-    "method_summary.csv": "dc0441cedc927dd75917d0c5152da8e8dc9e7e40fca25b5686b66a2d2da54da5",
-    "figures/subgroups_17.png": "e79f3ab53ebee9f391e9eb00d5c59d19f411bfe32deb44f0472689a2de1021b1"
+    "fixed_subgroups.csv": "b9c3fb6f6fef54b7c27e9a385ab2929d269264d78727e27cbaaa362f8fe7fc16",
+    "current_oob_job_subgroups.csv": "bb2ce713a38d542a8fca4a4e0412c202a714a0b499165380a90a4c1c4c559167",
+    "method_summary.csv": "c641f28cd8ca15ea54fd3ae186b30ded778a6e64b0d358c9704efc2af55b16b1",
+    "figures/subgroups_17.png": "6c3b582b5e63909589a50abb099814717596249a2ff74b81b9d93af3cbf3d8ca"
   }
 }

@@ -8,16 +8,16 @@ divided by that split's response range, then average each metric across seeds
 numbering and a different baseline roster, so this analysis must not be read as
 a reproduction of the current v3 paper.
 
-The current extension applies the same stored/displayed 17 group definitions to the
-row-aligned OOB PCS-UQ, screened OOB studentized, and OOB CLEAR artifacts.
-Those three arms share exact test row IDs and responses for every dataset/seed.
+The current extension applies the same stored/displayed 17 group definitions to
+row-aligned additive OOB, PCS-UQ, screened OOB studentized, and CLEAR artifacts.
+Those four arms share exact test row IDs and responses for every dataset/seed.
 
 ## Outputs
 
 - `results/subgroups/fixed_subgroups.csv`: dataset-subgroup means and population
   standard deviations across seeds.
 - `results/subgroups/current_oob_job_subgroups.csv`: seed-level audit rows for
-  the three exactly paired current OOB methods, including per-job omitted-row
+  the four exactly paired current OOB methods, including per-job omitted-row
   counts.
 - `results/subgroups/method_summary.csv`: unweighted macro summaries over the
   fixed subgroup cells available for each method.
@@ -42,7 +42,8 @@ git diff --exit-code -- results/subgroups figures/subgroups_17.png
 ## Historical artifact defects
 
 The current OOB calculation contains 47 stored/displayed subgroup cells across
-all 17 datasets, ten seeds, and three methods. The fixed left-open/right-closed
+all 17 datasets, ten seeds, and four methods (additive OOB, PCS-UQ,
+PCS-studentized in output prose, and CLEAR). The fixed left-open/right-closed
 cuts intentionally leave some observations unassigned, matching the legacy
 artifact behavior: 107 held-out row appearances across 11 dataset/seed jobs
 (106 California Housing appearances at `med_income=15.0001` and one Debutanizer
@@ -68,6 +69,10 @@ datasets, while current OOB methods have all 47 stored/displayed cells across 17
 Their macro summaries therefore do **not** share an identical estimand.
 
 ## Interpretation
+
+Current subgroup width is divided by each seed/subgroup's held-out response
+range, matching the legacy implementation. The seed-level audit also retains
+full-test-range scaling for comparison with the average-width overview.
 
 The current OOB methods are exactly paired and directly comparable. Historical
 and current families are descriptive comparisons only: fitting protocol,
