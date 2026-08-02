@@ -1,0 +1,47 @@
+{
+  "schema": "pcsuq_width_ratio_figures_v2",
+  "values": {
+    "bars": {
+      "path": "results/figures/width_ratio_bars.csv",
+      "rows": 12,
+      "sha256": "c0d4edb7a613c9844ca435f071189e8afc82ca0df217ee6e471f5b70bfe4ab9e"
+    },
+    "dataset_ratios": {
+      "path": "results/figures/width_ratio_dataset_ratios.csv",
+      "rows": 684,
+      "sha256": "c1b5b733ed64bbbba0b4a3ffca13aa34aeef1bfc46374328bc10fb8a67e59e4c"
+    }
+  },
+  "datasets": {"aligned-17": 17, "talent-partial": 97},
+  "formulas": {
+    "dataset_ratio": "mean_seed(width_method) / mean_seed(width_pcs)",
+    "mean_of_dataset_ratios": "mean_dataset(width_method / width_pcs)",
+    "ratio_of_macro_means": "mean_dataset(width_method) / mean_dataset(width_pcs)"
+  },
+  "talent": {
+    "status": "partial_frozen_snapshot_2026-07-13",
+    "main_jobs": "942/1000",
+    "represented_datasets": 99,
+    "plotted_datasets": 97,
+    "exclusions": ["mv", "Brazilian_houses_reproduced"],
+    "retained_name": "BNG(mv)"
+  },
+  "original_source_provenance": [
+    {
+      "role": "aligned_oob",
+      "rows": 1020,
+      "sha256": "f617dbd02407f8f5c59c2a49cdf7b74c4b04e88183f835ffa1fce26593b48382"
+    },
+    {
+      "role": "paper_primary_split_50_50",
+      "rows": 170,
+      "sha256": "09d037ddfd0a054870f629c5432276ef81a06943aa6e9f6b63154a2f61dcc97b"
+    },
+    {
+      "role": "talent_partial_main",
+      "rows": 6594,
+      "sha256": "43b2bb645af4b3696facdc7df2e63dc31c11e089226ef8cadd46343267386aa2"
+    }
+  ],
+  "outputs": ["figures/width_ratios_17.png", "figures/width_ratios_talent.png"]
+}

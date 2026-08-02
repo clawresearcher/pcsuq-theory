@@ -1,5 +1,0 @@
-method,family,calibration_method,alpha,degree,n_boot,n_bootstraps,lambda_grid,beta_grid_size,n_calibration_candidates,beta,gamma,lambda,chosen_pinball_loss
-PCS-UQ,PCS,multiplicative,0.1,4,40,,,11,,0.0,16.816266102716327,,
-PCS-UQ+,PCS,multiplicative_plus,0.1,4,40,,,11,11,3.974531897621078,1.1400908716022968,,0.327305241563699
-CLEAR,CLEAR,clear,0.1,4,,12,0 0.01 0.03 0.1 0.3 1 3 10,1,8,0.0,1.041944598069498,1.0,0.32146453645382056
-CLEAR+,CLEAR,clear,0.1,4,,12,0 0.01 0.03 0.1 0.3 1 3 10,8,64,2.842699432279603,0.6297187040890092,0.0,0.31345237057923203

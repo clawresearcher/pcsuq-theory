@@ -1,6 +1,0 @@
-selected_model,seed_jobs
-XGBoost,63
-RandomForest,10
-ExtraTrees,5
-MLP,5
-AdaBoost,2

@@ -1,7 +1,0 @@
-{
-  "script": "/root/repos/pcsuq-theory-private/notes/pcsuq-plus/table_s2_reproduction/export_table_s2_targets.py",
-  "table_tex": "/tmp/papers/pcsuq_tex/tables/pcs_vs_pcs13.tex",
-  "aggregate_root": "/root/repos/PCS_UQ/experiments/results/regression",
-  "output": "notes/pcsuq-plus/table_s2_reproduction/table_s2_targets_vs_original_aggregates.csv",
-  "interpretation": "The PCS-UQ notebook/table path uses mean_width_scaled_mean for the column labeled Mean Width, not raw mean_width_mean. Checked-out aggregate PKLs are joined here for audit, but are not assumed to be the exact final TeX source for every dataset."
-}

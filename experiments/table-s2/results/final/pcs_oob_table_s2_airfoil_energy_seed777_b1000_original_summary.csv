@@ -1,3 +1,0 @@
-dataset,implementation,n_boot,seeds,selected_models,coverage_mean,coverage_std,mean_width_scaled_mean,mean_width_scaled_std,mean_width_mean,gamma_mean,fit_seconds_mean,prediction_seconds_mean
-data_airfoil,original_PCS_UQ.PCS_OOB,1000,1,XGBoost,0.9003322259136213,,0.1239229768316653,,4.425785194566096,1.2425837023183703,49.27473783493042,1.0286767482757568
-data_energy_efficiency,original_PCS_UQ.PCS_OOB,1000,1,XGBoost,0.9285714285714286,,0.030489787630591292,,1.1125723506402763,1.3649887666106224,42.14425563812256,0.8376970291137695

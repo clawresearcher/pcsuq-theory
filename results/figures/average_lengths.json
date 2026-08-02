@@ -1,0 +1,32 @@
+{
+  "schema": "pcsuq_average_length_barplot_v2",
+  "values": {
+    "path": "results/figures/average_lengths.csv",
+    "rows": 102,
+    "sha256": "9df34bbfc8e8d19f8682b046c4748301f85df025fd8a2c48312c60a1f6c9003f"
+  },
+  "datasets": 17,
+  "methods": 6,
+  "seeds": [777, 778, 779, 780, 781, 782, 783, 784, 785, 786],
+  "metric": "Mean test interval length divided by the seed-specific test-response range; plotted bars average seeds and error bars are population standard deviations (ddof=0).",
+  "comparability": {
+    "current_oob_arms_exactly_paired": true,
+    "standard_and_current_oob_claimed_exactly_paired": false,
+    "note": "The standard arms are historical 50/50 split baselines with the repository's first-5000 non-test-row cap. The current OOB arms are uncapped; the canonical OOB snapshot retains its historical five-feature Computer ablation. This is a method overview, not a fully protocol-aligned causal comparison."
+  },
+  "source_provenance": [
+    {
+      "role": "historical_standard_additive_and_studentized_aggregate",
+      "sha256": "ddcdd7d79ba8a3ca4035d04c2637fa48e4ef99b8de904801e85b9e2e7d23af36"
+    },
+    {
+      "role": "current_uncapped_full_feature_aligned_oob",
+      "sha256": "f617dbd02407f8f5c59c2a49cdf7b74c4b04e88183f835ffa1fce26593b48382"
+    },
+    {
+      "role": "current_screened_native_forest_oob_studentized",
+      "sha256": "84eb181bd68335ab263b0f059761dcf85473f2b8071e2c3ff7d52787aa24ad3d"
+    }
+  ],
+  "output": "figures/average_lengths.png"
+}

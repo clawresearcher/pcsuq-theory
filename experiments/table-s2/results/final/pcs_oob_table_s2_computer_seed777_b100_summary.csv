@@ -1,3 +1,0 @@
-dataset,implementation,n_boot,seeds,selected_models,coverage_mean,coverage_std,mean_width_scaled_mean,mean_width_scaled_std,mean_width_mean,gamma_mean,fit_seconds_mean,prediction_seconds_mean
-data_computer,local_PCS_Regression_oob,100,1,XGBoost,0.9158023184868822,,0.0715413038531773,,7.082589081464552,2.0630501583218575,35.920574426651,0.6778082847595215
-data_computer,original_PCS_UQ.PCS_OOB,100,1,XGBoost,0.912751677852349,,0.07140610675561047,,7.0692045688054375,2.0674276491627097,39.603593587875366,0.6974890232086182

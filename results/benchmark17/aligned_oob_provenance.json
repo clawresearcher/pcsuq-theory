@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "created_unix": 1783869429.2929623,
+  "datasets": [
+    "data_naval_propulsion",
+    "data_energy_efficiency",
+    "data_computer",
+    "data_miami_housing",
+    "data_diamond",
+    "data_insurance",
+    "data_elevator",
+    "data_airfoil",
+    "data_powerplant",
+    "data_concrete",
+    "data_debutanizer",
+    "data_superconductor",
+    "data_parkinsons",
+    "data_ca_housing",
+    "data_kin8nm",
+    "data_qsar",
+    "data_protein_structure"
+  ],
+  "expected_jobs": 170,
+  "expected_rows": 1020,
+  "feature_scope_caveat": "Historical canonical snapshot: data_computer uses the recorded five-feature ablation; current runner defaults use every ordered X.csv column.",
+  "methods": [
+    "additive_oob",
+    "pcs_uq_oob",
+    "pcs_uq_plus_oob",
+    "clear_oob",
+    "clear_plus_oob",
+    "clear_aleatoric_oob"
+  ],
+  "protocol": "aligned_two_stage_oob_v1",
+  "rows": 1020,
+  "seeds": [
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786
+  ],
+  "strict_response_exclusion": false,
+  "two_stage_oob": true,
+  "valid_jobs": 170
+}

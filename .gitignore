@@ -7,15 +7,13 @@ __pycache__/
 
 # Local orchestration and logs
 .hermes/
-notes/logs/
 **/_logs/
 **/logs/
 *.log
 
-# Bulky generated experiment intermediates
-experiments/**/raw/
-experiments/**/jobs/
-experiments/**/state/
+# Benchmark jobs are external; only compact promoted results are tracked.
+jobs/
+state/
 **/models/
 *.npz
 *.tar
@@ -23,3 +21,6 @@ experiments/**/state/
 *.tgz
 *.tar.bz2
 *.tar.xz
+build/
+dist/
+*.egg-info/

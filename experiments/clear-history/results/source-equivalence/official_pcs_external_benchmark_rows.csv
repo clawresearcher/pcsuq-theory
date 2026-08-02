@@ -1,7 +1,0 @@
-stage,dataset,run_key,method,coverage,mean_width,normalized_width,lambda,gamma,beta,calibration_pinball_loss,test_pinball_loss,n_train,n_calib,n_test,n_bootstraps,component_generation_path
-smoke,data_parkinsons,run_0,clear,0.9666666666666667,14.464083025278219,0.3538890634931229,3.0,0.6952214516264943,0.0,0.21024682665320882,0.20969399889417686,50,30,30,2,official-generated aleatoric + local external calibration
-smoke,data_parkinsons,run_0,clear-plus-beta0,0.9666666666666667,14.464083025278219,0.3538890634931229,3.0,0.6952214516264943,0.0,0.21024682665320882,0.20969399889417686,50,30,30,2,official-generated aleatoric + local external calibration
-smoke,data_parkinsons,run_0,clear-plus,0.9666666666666667,13.580092817930367,0.33226069852393014,3.0,0.5954874894817324,1.0,0.1949727623905604,0.20420406632937976,50,30,30,2,official-generated aleatoric + local external calibration
-benchmark,data_parkinsons,run_0,clear,0.908,10.381465459967261,0.21651508842844877,3.0,0.46823074252269237,0.0,0.1477564815078618,0.2352620750076882,600,250,250,5,official-generated aleatoric + local external calibration
-benchmark,data_parkinsons,run_0,clear-plus-beta0,0.908,10.381465459967261,0.21651508842844877,3.0,0.46823074252269237,0.0,0.1477564815078618,0.2352620750076882,600,250,250,5,official-generated aleatoric + local external calibration
-benchmark,data_parkinsons,run_0,clear-plus,0.9,10.416905615139008,0.2172542257265998,3.0,0.4309548448812586,1.0,0.14690926872573817,0.23492143270589125,600,250,250,5,official-generated aleatoric + local external calibration

@@ -1,0 +1,60 @@
+# PCS-UQ
+
+Research code and promoted evidence for regression prediction intervals built from
+PCS-UQ, CLEAR, additive conformal, and studentized conformal constructions.
+
+This repository intentionally contains only the current implementation, compact
+result tables, reproducible figures, and concise protocol records. Historical
+pilots, copied source trees, raw scheduler outputs, intermediate plots, and
+superseded reports remain available in Git history rather than in the working
+repository.
+
+## Layout
+
+- `src/pcsuq/` — interval engine, shared bootstrap components, and benchmark contracts.
+- `scripts/` — current 17-dataset runners, collectors, analyses, and figure builders.
+- `results/` — compact promoted tables and provenance manifests; no fitted models.
+- `figures/` — figures regenerated from tracked compact tables.
+- `studies/` — scientific claims, protocol definitions, and limitations.
+- `tests/` — numerical, protocol, provenance, and rendering checks.
+
+## Install and verify
+
+```bash
+uv sync --locked --extra test --extra benchmark --extra figures
+uv run pytest -q
+uv run ruff check .
+uv run python -m compileall -q src scripts tests
+```
+
+The core package needs NumPy and scikit-learn. Benchmark runners additionally
+need pandas, XGBoost, quantile-forest, and pygam.
+
+## Figures
+
+```bash
+python -m scripts.plot_average_lengths
+python -m scripts.plot_width_ratios
+```
+
+Both commands read only tracked files under `results/figures/`. They fail closed
+when a source hash, row count, dataset registry, method registry, or numerical
+identity differs from the promoted projection.
+
+![Average normalized interval length](figures/average_lengths.png)
+
+## Scientific scope
+
+The aligned OOB benchmark has 17 datasets, seeds 777–786, and six policies.
+Its two-stage methods are **approximately OOB**: each row is directly omitted
+from its focal center/scale prediction, but indirect response dependence remains
+through the learned two-stage pipeline. We do not claim strict
+leave-one-response-out validity.
+
+The average-length overview mixes historical capped 50/50 split baselines with
+current uncapped full-feature OOB arms. It is useful descriptively but is not a
+fully protocol-aligned causal comparison. Exact caveats and current studentized
+selection are recorded in `studies/benchmark17/`.
+
+The TALENT tables are a frozen **partial** snapshot from 2026-07-13, not a
+complete 100-dataset benchmark. See `studies/talent.md`.

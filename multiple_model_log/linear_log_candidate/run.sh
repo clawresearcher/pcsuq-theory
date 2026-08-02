@@ -1,1 +1,0 @@
-python multiple_model_log/log_mean_experiment.py --mean linear_plus_log --noise-sd 0.15 --methods linear,log_linear,linear_log_linear --n 200 --train-frac 0.5 --n-boot 50 --out-dir multiple_model_log/linear_log_candidate

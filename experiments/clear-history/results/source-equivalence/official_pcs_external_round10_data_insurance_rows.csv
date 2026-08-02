@@ -1,4 +1,0 @@
-stage,dataset,run_key,method,coverage,mean_width,normalized_width,lambda,gamma,beta,calibration_pinball_loss,test_pinball_loss,n_train,n_calib,n_test,n_bootstraps,component_generation_path
-benchmark,data_insurance,run_0,clear,0.9402985074626866,17381.86715729562,0.2951809779181263,0.3,1.1835393454222132,0.0,367.43604704597817,339.3905745421179,802,268,268,3,official-generated aleatoric + local external calibration
-benchmark,data_insurance,run_0,clear-plus-beta0,0.9402985074626866,17381.86715729562,0.2951809779181263,0.3,1.1835393454222132,0.0,367.43604704597817,339.3905745421179,802,268,268,3,official-generated aleatoric + local external calibration
-benchmark,data_insurance,run_0,clear-plus,0.9402985074626866,17381.86715729562,0.2951809779181263,0.3,1.1835393454222132,0.0,367.43604704597817,339.3905745421179,802,268,268,3,official-generated aleatoric + local external calibration

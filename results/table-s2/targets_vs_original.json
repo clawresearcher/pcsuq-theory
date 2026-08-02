@@ -1,0 +1,7 @@
+{
+  "script": "historical export removed in clean-break refactor; recover from git history at commit 7f1e9fd",
+  "table_tex": "/tmp/papers/pcsuq_tex/tables/pcs_vs_pcs13.tex",
+  "aggregate_root": "/root/repos/PCS_UQ/experiments/results/regression",
+  "output": "results/table-s2/targets_vs_original.csv",
+  "interpretation": "The PCS-UQ notebook/table path uses mean_width_scaled_mean for the column labeled Mean Width, not raw mean_width_mean. Checked-out aggregate PKLs are joined here for audit, but are not assumed to be the exact final TeX source for every dataset."
+}

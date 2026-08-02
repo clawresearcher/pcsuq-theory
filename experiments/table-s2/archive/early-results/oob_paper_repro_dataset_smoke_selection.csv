@@ -1,9 +1,0 @@
-config_hash,dataset,seed,candidate_model,candidate_status,candidate_score,candidate_seconds,candidate_warnings,candidate_error,n_selection_train,n_selection_val
-23d36d561ee8770b,data_energy_efficiency,0,OLS,ok,0.9153509273877242,0.002240419387817383,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,Ridge,ok,0.9142388692704478,0.0029075145721435547,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,Lasso,ok,0.8378415009769751,0.04741072654724121,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,ElasticNet,ok,0.8195390040530479,0.04653787612915039,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,RandomForest,ok,0.9840647219161566,0.11313796043395996,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,ExtraTrees,ok,0.9845717933839184,0.08095264434814453,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,AdaBoost,ok,0.960172407856789,0.0761256217956543,,,460,154
-23d36d561ee8770b,data_energy_efficiency,0,MLP,ok,0.7571627610573795,0.26891207695007324,Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet.,,460,154
