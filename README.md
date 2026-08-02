@@ -37,6 +37,10 @@ python -m scripts.plot_average_lengths
 python -m scripts.plot_width_ratios
 ```
 
+The paper-style 17-dataset subgroup analysis is documented in
+`studies/subgroups.md`; it combines retained historical paper summaries with
+exactly paired current OOB row-level artifacts.
+
 Both commands read only tracked files under `results/figures/`. They fail closed
 when a source hash, row count, dataset registry, method registry, or numerical
 identity differs from the promoted projection.

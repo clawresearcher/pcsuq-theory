@@ -1,0 +1,87 @@
+{
+  "schema_version": "pcsuq_subgroup_analysis_v1",
+  "target_coverage": 0.9,
+  "datasets": 17,
+  "seeds": [
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786
+  ],
+  "methods": [
+    "Standard additive",
+    "Standard studentized",
+    "Bagged additive",
+    "PCS-UQ (paper)",
+    "OOB PCS-UQ",
+    "OOB studentized",
+    "OOB CLEAR"
+  ],
+  "paper_contract": {
+    "groups": "fixed labels from each dataset's bin_df.pkl",
+    "feature_selection": "the five features stored in the paper artifact (originally chosen by the paper's feature-importance workflow)",
+    "headline_group_selection": "the first two stored groups per headline feature, matching the notebook's sg_select=[0,1] for California housing",
+    "metric": "seed-level subgroup coverage and mean width divided by that seed's full test-response range, then mean and population SD over seeds",
+    "headline_datasets": {
+      "data_miami_housing": [
+        "TOT_LVG_AREA",
+        "House area"
+      ],
+      "data_insurance": [
+        "smoker_yes",
+        "Smoking status"
+      ],
+      "data_airfoil": [
+        "frequency",
+        "Frequency"
+      ],
+      "data_concrete": [
+        "Age",
+        "Concrete age"
+      ],
+      "data_powerplant": [
+        "AT",
+        "Ambient temperature"
+      ],
+      "data_energy_efficiency": [
+        "Roof_Area",
+        "Roof area"
+      ],
+      "data_ca_housing": [
+        "med_income",
+        "Median income"
+      ]
+    }
+  },
+  "protocol_warning": "Historical paper methods and current aligned OOB methods are shown together but are not one common protocol. Compare subgroup behavior descriptively, not causally.",
+  "current_oob_pairing": "OOB PCS-UQ, OOB studentized, and OOB CLEAR use identical test row IDs within every dataset/seed.",
+  "source_sha256": {
+    "paper_results": "2cf92c3279604a77ebf40f0063644b3b714ce094ea25df3ebdbdb8d9de52d213"
+  },
+  "source_sets": {
+    "aligned_oob_arrays": {
+      "file_count": 170,
+      "sha256": "a1e7aa4b5721c84ce4216996d9287d3930593cb30cb75b27869b7320c6868469"
+    },
+    "screened_studentized_arrays": {
+      "file_count": 170,
+      "sha256": "3ceb8e72b015156fbfdc40280b31f87871a7bac3463112d8cb3b7518e63b01d1"
+    },
+    "subgroup_definitions_and_responses": {
+      "file_count": 34,
+      "sha256": "0fe6419cec0b8be97ab7052b255415ff83515db7f8d3a21c1a3e9cc76525858b"
+    }
+  },
+  "output_sha256": {
+    "all_top5_subgroups.csv": "ebad833819094f25c0c45db428fe3316e22fa674eaf8e2afc70b6df4108520c6",
+    "paper_headline_subgroups.csv": "31230863845ff53aec884443e64891cf9d874e5be7a8ea562a289898f5b7b52b",
+    "method_summary.csv": "28ed09e2292e048111b5b78f9d15ecc818f80965fffa1f485b63850eb0bc44ba",
+    "current_oob_job_subgroups.csv": "d24b12056ee5c7ed861b0bb813dc9708de692d9034efc7648c2f319967560c5b"
+  }
+}
