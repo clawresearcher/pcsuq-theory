@@ -52,7 +52,8 @@ through the learned two-stage pipeline. We do not claim strict
 leave-one-response-out validity.
 
 The average-length overview mixes historical capped 50/50 split baselines with
-current uncapped full-feature OOB arms. It is useful descriptively but is not a
+current uncapped OOB arms; the canonical OOB snapshot retains its historical
+five-feature Computer ablation. It is useful descriptively but is not a
 fully protocol-aligned causal comparison. Exact caveats and current studentized
 selection are recorded in `studies/benchmark17/`.
 

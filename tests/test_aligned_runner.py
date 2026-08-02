@@ -27,6 +27,8 @@ def test_frozen_result_csvs_are_byte_exact_and_complete():
             "408eefc6d574f860b5a02ab25dd312042913d4530108d9cb20785f7a81986250",
         ROOT / "results/benchmark17/studentized_screened_jobs.csv":
             "84eb181bd68335ab263b0f059761dcf85473f2b8071e2c3ff7d52787aa24ad3d",
+        ROOT / "results/benchmark17/studentized_screened_candidates.csv":
+            "0b9dd2f2cf1ef7f5b7a207ad403c603e76765cea3e5b3c5b4aad41f248bfdd2b",
     }
     assert {path: sha256(path) for path in paths} == paths
 
@@ -43,6 +45,38 @@ def test_frozen_result_csvs_are_byte_exact_and_complete():
     assert len(main) == 170
     assert set(main.groupby("dataset")["seed"].nunique()) == {10}
     assert np.all(np.abs(main["n_train"] - main["n_calib"]) <= 1)
+
+
+def test_screened_studentized_selection_is_reconstructible_from_retained_scores():
+    candidates = pd.read_csv(
+        ROOT / "results/benchmark17/studentized_screened_candidates.csv"
+    )
+    jobs = pd.read_csv(ROOT / "results/benchmark17/studentized_screened_jobs.csv")
+    assert len(candidates) == 17 * 10 * 8
+    assert set(candidates.groupby(["dataset", "seed"]).size()) == {8}
+    assert candidates[["dataset", "seed", "candidate"]].duplicated().sum() == 0
+    assert candidates["status"].eq("ok").all()
+
+    ordered = candidates.sort_values(
+        ["dataset", "seed", "screen_rmse", "candidate_order"]
+    )
+    winners = ordered.groupby(["dataset", "seed"], as_index=False).first()
+    selected = candidates.loc[candidates["selected"]].copy()
+    assert len(selected) == 170
+    pd.testing.assert_frame_equal(
+        winners[["dataset", "seed", "candidate", "screen_rmse"]]
+        .sort_values(["dataset", "seed"])
+        .reset_index(drop=True),
+        selected[["dataset", "seed", "candidate", "screen_rmse"]]
+        .sort_values(["dataset", "seed"])
+        .reset_index(drop=True),
+    )
+    recorded = jobs[["dataset", "seed", "selected_scale", "selected_scale_screen_rmse"]]
+    merged = winners.merge(recorded, on=["dataset", "seed"], validate="one_to_one")
+    assert (merged["candidate"] == merged["selected_scale"]).all()
+    np.testing.assert_allclose(
+        merged["screen_rmse"], merged["selected_scale_screen_rmse"], rtol=0, atol=1e-15
+    )
 
 
 def test_uncapped_outer_and_screening_splits_are_exact():

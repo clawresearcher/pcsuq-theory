@@ -23,6 +23,8 @@
     "main_jobs": "942/1000",
     "represented_datasets": 99,
     "plotted_datasets": 97,
+    "six_method_exact_paired_datasets": 91,
+    "comparability_note": "The 97-dataset figure is a broader method-wise/pairwise partial summary, not one common six-method exactly paired panel.",
     "exclusions": ["mv", "Brazilian_houses_reproduced"],
     "retained_name": "BNG(mv)"
   },

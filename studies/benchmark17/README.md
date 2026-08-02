@@ -47,6 +47,24 @@ the fixed native-RF OOB ablation. It passed the frozen prospective selection
 rule and is the primary practical OOB studentized arm. The fixed native forest
 remains an ablation.
 
+`results/benchmark17/studentized_screened_candidates.csv` retains all eight
+candidate RMSEs for every dataset/seed. Together with
+`studentized_screened_jobs.csv`, it reconstructs the declared minimum-RMSE,
+then-registry-order choice exactly. `studentized_screened_audit.json` retains
+the aggregate source hashes and dataset identities. Raw validation predictions
+and per-job NPZs remain external, so the compact repository verifies the
+recorded tournament but cannot independently replay each candidate prediction.
+
+## Fixed split-studentized ablation
+
+`xgb_rf_abs_oof5_75` is ordinary uncapped split conformal: a fixed XGBoost
+center, five-fold OOF absolute residual targets for a fixed RF scale learner,
+a 75/25 construction/calibration split, a thin 5%-median-residual floor, and no
+`q >= 1` floor. The retained 170-job evaluation is strong, but its candidate
+tournament was run earlier under the obsolete row cap. The uncapped result
+therefore evaluates the previously selected RF protocol; it does **not** prove
+that RF remains optimal among all old scale candidates under uncapped data.
+
 ## Average-length overview
 
 `results/figures/average_lengths.csv` has exactly 102 rows: 17 datasets × 6
@@ -57,7 +75,10 @@ The current OOB arms are exactly paired with each other. The “standard additiv
 and “standard studentized” arms are historical paper-style 50/50 split results
 using the old first-5,000 non-test-row cap. Current OOB arms are uncapped; the
 canonical OOB snapshot also retains its five-feature Computer ablation. The
-plot is therefore an overview, not a fully aligned causal comparison.
+plot is therefore an overview, not a fully aligned causal comparison. The
+retained CSV is a compact projection: it can regenerate and integrity-check the
+figure, but not rederive historical standard bars from the deleted source
+pickles without using Git history and the original PCS_UQ repository.
 
 ## Reproduction boundaries
 
