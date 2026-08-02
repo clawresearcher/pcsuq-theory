@@ -1,411 +1,527 @@
 # ASTRA Analysis Specification
-# Released ASTRA core only. Concrete output paths remain in descriptions until
-# Output.target from PR #58 is part of the released validator.
+# Draft ASTRA RFCs #52 and #55 plus PR #58. Released validators are expected
+# to reject sources, in-file universes/multiverses, # projections, and targets.
 
 id: pcsuq_theory
 version: "0.0.12"
-name: "PCS-UQ scientific analyses"
+name: "PCS-UQ end-to-end scientific analyses"
 tags: [prediction_intervals, regression, uncertainty_quantification, reproduction]
 description: |
-  Scientific interface for the promoted PCS-UQ regression evidence. It registers
-  three coherent units: the heterogeneous 17-dataset overview, the current paired
-  subgroup benchmark, and preservation of the exact arXiv v3 subgroup figures.
-  ASTRA describes dependencies and choices; it does not erase the protocol
-  incompatibilities documented in studies/ or claim that schema validity proves
-  scientific correctness.
+  End-to-end graph from the 17 processed regression datasets in the pinned
+  PCS_UQ repository through deterministic row splits, model fitting, OOB
+  calibration, screened PCS-studentization, row-level arrays, subgroup metrics,
+  aggregation, figures, and reports. External artifacts are named rather than
+  hidden behind promoted CSVs. ASTRA is descriptive; draft syntax is used even
+  though released tooling cannot yet validate it.
+
+sources:
+  - id: pcs_uq
+    label: "Original PCS-UQ data and legacy experiment repository"
+    description: |
+      Provides the 17 processed regression datasets (X.csv, y.csv, bin_df.pkl,
+      importances.csv), legacy runner/aggregation code, and historical result
+      pickles. Raw download-to-processed-data lineage is documented in
+      experiments/notebooks/download_process_data_regression.ipynb; the analyses
+      here begin at the checked-in processed data.
+    uri: /root/repos/PCS_UQ
+    ref: b004ebc3b22f08e2c70324903acc5b798c91140a
+
+  - id: aligned_store
+    label: "Frozen aligned-OOB artifact store"
+    description: |
+      Local external store containing 170 dataset/seed row-level NPZs, audit
+      JSONs, and metric rows. The merged source manifest is SHA-256
+      cb801af4825cadba651af5e7ea4d1a329b009e9248e9fbea8c401be178fd4975.
+      This store has no ASTRA document or Git revision; content hashes in the
+      promoted manifests are therefore the current provenance boundary.
+    uri: /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2
+
+  - id: studentized_store
+    label: "Frozen screened PCS-studentized artifact archive"
+    description: |
+      External 170-job components/audits/rows archive, SHA-256
+      95527875f6e48524a907bd92031efcb4aff19c46e7288b78ce67c8affcdac454.
+      It has no upstream ASTRA document or Git identity, so artifact-level source
+      references cannot yet resolve under RFC #55.
+    uri: /root/pcsuq-artifacts/studentized-17/raw/screened-native-oob-full-777-786-v1.tar.gz
+
+  - id: arxiv_v3
+    label: "PCS-UQ arXiv v3 source bundle"
+    description: "Immutable publication source and exact S1-S7 vector assets."
+    uri: https://arxiv.org/e-print/2505.08784v3
+    ref: sha256:35e6af0511027124515be93dd8041a676765fc65fe9bb100350d2fc9bfb6cc1e
 
 inputs:
-  - id: benchmark17_projection
-    label: "17-dataset promoted tables"
+  - id: regression_data
+    label: "Processed 17-dataset regression corpus"
     type: data
-    source: results/benchmark17/
+    source: pcs_uq:processed_regression_data
     description: |
-      Compact promoted job, dataset, selection, and audit tables for historical
-      split baselines and current OOB methods. Raw job arrays and fitted models are
-      intentionally external and are not represented by this tracked projection.
+      17 directories at experiments/data/regression/data_*/. Each has X.csv and
+      y.csv; subgroup analysis additionally consumes bin_df.pkl and importances.csv.
+      There are 68 checked-in dataset files at the pinned revision.
 
-  - id: figure_projection
-    label: "Overview figure inputs"
+  - id: legacy_experiment_code
+    label: "Legacy PCS-UQ fitting and aggregation implementation"
     type: data
-    source: results/figures/
+    source: pcs_uq:legacy_regression_pipeline
     description: |
-      Hash-pinned compact tables and manifests from which the average-length and
-      width-ratio overview figures regenerate.
+      run_regression_exp.py performs seeded 80/20 splits, caps the non-test pool
+      at 5,000, fits legacy methods, and writes metrics; agg_results.py aggregates.
 
-  - id: subgroup_projection
-    label: "Current subgroup audit rows"
+  - id: aligned_store_bytes
+    label: "Aligned OOB row-level arrays"
     type: data
-    source: results/subgroups/current_oob_job_subgroups.csv
+    source: aligned_store:aligned_oob_jobs
     description: |
-      Seed-level subgroup metrics for four exactly paired current OOB methods over
-      17 datasets and seeds 777-786. The upstream row-level arrays are external;
-      their source-set digests are retained in results/subgroups/manifest.json.
+      170 aligned_oob_arrays.npz files. Six interval families share exact
+      test_row_ids and y_test within each dataset/seed job.
+
+  - id: studentized_store_bytes
+    label: "Screened PCS-studentized row-level components"
+    type: data
+    source: studentized_store:screened_studentized_jobs
+    description: |
+      170 components.npz/audit/rows jobs sharing test rows with aligned_store_bytes.
 
   - id: subgroup_contract
-    label: "Subgroup definitions and provenance"
+    label: "Fixed subgroup definitions"
     type: data
     source: results/subgroups/manifest.json
-    description: |
-      Fixed subgroup definitions, method/source hashes, omitted-row accounting,
-      output hashes, and the two width normalizations retained by the analysis.
 
-  - id: arxiv_v3_assets
-    label: "arXiv v3 figure assets"
+  - id: arxiv_assets
+    label: "Exact arXiv v3 S1-S7 assets"
     type: data
-    source: figures/paper-s1-s7/
-    description: |
-      Byte-identical vector PDFs from arXiv:2505.08784v3 and deterministic 300-DPI
-      PNG renders, pinned by results/subgroups/paper_s1_s7_manifest.json.
+    source: arxiv_v3:figures_s1_s7
 
-  - id: talent_partial_snapshot
-    label: "TALENT partial promoted snapshot"
+  - id: talent_snapshot
+    label: "Frozen partial TALENT projection"
     type: data
     source: results/talent/
-    description: |
-      Frozen 2026-07-13 partial benchmark projection: 1,026 complete artifacts,
-      7,182 finite metric rows, and promoted summaries. It is not a completed
-      100-dataset benchmark and does not retain seed identifiers for an independent
-      exact-pairing reconstruction.
 
   - id: paper_reference_projection
-    label: "Paper-reference audit tables"
+    label: "Forensic paper-reference projection"
     type: data
     source: results/table-s2/
-    description: |
-      Compact audit tables comparing recovered original-repository PCS summaries,
-      paper table labels, aligned-study values, and the bounded Kin8nm diagnosis.
-      These are reference evidence rather than a current benchmark run.
 
 outputs:
+  - id: processed_regression_data
+    label: "Processed PCS-UQ regression corpus"
+    type: data
+    description: |
+      Cross-source declaration of the 17 X/y matrices and subgroup metadata.
+      Produced upstream by PCS_UQ's data-processing notebook; not regenerated here.
+    inputs: [regression_data]
+    target: /root/repos/PCS_UQ/experiments/data/regression/
+
+  - id: legacy_job_metrics
+    label: "Legacy per-seed method and subgroup metrics"
+    type: data
+    description: |
+      Historical job pickles: external 80/20 split, first-5000 non-test cap,
+      method fitting, held-out intervals, and subgroup metrics.
+    inputs: [regression_data, legacy_experiment_code]
+    decisions: [dataset_scope, seed_policy, outer_split, row_cap, method_roster]
+    target: /root/repos/PCS_UQ/experiments/results/regression/
+
+  - id: legacy_aggregates
+    label: "Legacy aggregate pickles"
+    type: data
+    description: |
+      all_results_train_size_0.8.pkl and all_subgroup_results_train_size_0.8.pkl,
+      formed from per-seed job metrics by PCS_UQ agg_results.py.
+    inputs: [legacy_job_metrics]
+    decisions: [seed_aggregation]
+    target: /root/repos/PCS_UQ/experiments/results/regression/aggregated_results/
+
+  - id: aligned_oob_jobs
+    label: "Current aligned approximately-OOB jobs"
+    type: data
+    description: |
+      For every dataset/seed: load all X columns; split 80/20 pool/test and pool
+      75/25 screen train/validation; screen center and aleatoric candidates; fit
+      B_ep=1000/B_al=100 shared components; exact-rank calibrate six intervals;
+      retain rows, arrays, and audit JSON. This is two-stage approximately OOB,
+      not strict response-exclusion OOB.
+    inputs: [regression_data]
+    decisions: [dataset_scope, seed_policy, outer_split, feature_policy, oob_protocol]
+    target: /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2/
+    recipe:
+      command: >-
+        python -m scripts.aligned_oob --dataset DATASET --seed SEED
+        --data-root /root/repos/PCS_UQ/experiments/data/regression
+        --out-dir /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2
+
+  - id: screened_studentized_jobs
+    label: "Screened PCS-studentized jobs"
+    type: data
+    description: |
+      Consume frozen aligned centers and row identities; screen eight native
+      RF/ExtraTrees local-MAE models on the internal 75/25 split; refit the winner
+      on the full pool; obtain pool OOB/test all-tree scales; exact-rank calibrate;
+      retain 170 components/audit/rows jobs.
+    inputs: [aligned_oob_jobs, regression_data]
+    decisions: [dataset_scope, seed_policy, studentized_screen]
+    target: /root/pcsuq-artifacts/studentized-17/screened-native-oob-full-777-786-v1/
+    recipe:
+      command: >-
+        python -m scripts.studentized_screened_oob --datasets DATASETS
+        --seeds 777 778 779 780 781 782 783 784 785 786 --n-estimators 100
+        --artifact-root /root/pcsuq-artifacts/aligned-oob-17/full-feature-merged-v2
+        --data-root /root/repos/PCS_UQ/experiments/data/regression
+        --reference-rows results/benchmark17/aligned_oob_jobs.csv
+        --output-dir /root/pcsuq-artifacts/studentized-17/screened-native-oob-full-777-786-v1
+
+  - id: promoted_benchmark_tables
+    label: "Promoted 17-dataset tables"
+    type: table
+    description: |
+      Hash-pinned compact tables under results/benchmark17 combining historical
+      split baselines, current OOB rows, screened PCS-studentized rows, candidate
+      selection evidence, and protocol manifests.
+    inputs: [legacy_aggregates, aligned_oob_jobs, screened_studentized_jobs]
+    decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
+    target: results/benchmark17/
+
+  - id: overview_values
+    label: "Overview plotting values"
+    type: table
+    description: "102 method/dataset bars and width-ratio projections."
+    inputs: [promoted_benchmark_tables]
+    decisions: [comparison_protocol, method_roster, width_normalization, seed_aggregation]
+    target: results/figures/
+
   - id: average_length_figure
     label: "Average normalized interval length"
     type: figure
-    description: |
-      Heterogeneous 17-dataset descriptive overview materialized at
-      figures/average_lengths.png. It mixes historical capped 50/50 split
-      baselines with current OOB arms and is not a fully aligned causal comparison.
-    inputs: [benchmark17_projection, figure_projection]
+    description: "Mixed-protocol descriptive overview; not an aligned causal comparison."
+    inputs: [overview_values]
     decisions: [comparison_protocol, width_normalization, seed_aggregation]
+    target: figures/average_lengths.png
     recipe:
       command: python -m scripts.plot_average_lengths
 
-  - id: width_ratio_figure
-    label: "Width-ratio overview"
+  - id: width_ratio_figures
+    label: "17-dataset and TALENT width ratios"
     type: figure
-    description: |
-      Width-ratio overview materialized at figures/width_ratios.png from the
-      promoted compact projection and its explicit method/dataset registry.
-    inputs: [benchmark17_projection, figure_projection]
-    decisions: [comparison_protocol, width_normalization, seed_aggregation]
+    inputs: [overview_values, talent_snapshot]
+    decisions: [comparison_protocol, width_normalization, talent_snapshot_scope]
+    target: figures/
     recipe:
       command: python -m scripts.plot_width_ratios
 
-  - id: subgroup_audit_table
-    label: "Current paired subgroup audit"
+  - id: subgroup_job_metrics
+    label: "Current and historical subgroup metrics"
     type: table
     description: |
-      Seed-level current subgroup table materialized at
-      results/subgroups/current_oob_job_subgroups.csv. It retains raw width sums,
-      subgroup response extrema, omitted-row counts, and both subgroup- and
-      full-test-range width normalizations.
-    inputs: [subgroup_contract]
-    decisions: [subgroup_definitions, method_roster, width_normalization, seed_aggregation]
+      Join fixed group labels to retained test row IDs and interval arrays; compute
+      coverage, raw width sums, response extrema, omitted rows, subgroup-range
+      widths, and full-test-range widths per seed/group/method.
+    inputs:
+      - regression_data
+      - legacy_aggregates
+      - aligned_oob_jobs
+      - screened_studentized_jobs
+      - subgroup_contract
+    decisions: [subgroup_definitions, method_roster, width_normalization, seed_policy]
+    target: results/subgroups/current_oob_job_subgroups.csv
     recipe:
       command: python -m scripts.subgroup_analysis
 
-  - id: subgroup_summary_table
-    label: "Current paper-style subgroup coordinates"
+  - id: subgroup_coordinates
+    label: "Current S1-S7-style mean coordinates"
     type: table
     description: |
-      The 56 mean coordinates and population standard deviations materialized at
-      results/subgroups/current_paper_style_values.csv for seven datasets, two
-      displayed panels, and four exactly paired current methods.
-    inputs: [subgroup_projection, subgroup_contract]
-    decisions: [subgroup_definitions, method_roster, width_normalization, seed_aggregation, ca_panel_policy]
+      Aggregate seed-level subgroup metrics to 56 coordinates and ddof=0 SDs;
+      merge California upper bins from raw width sums and union response extrema.
+    inputs: [subgroup_job_metrics]
+    decisions: [seed_aggregation, ca_panel_policy, width_normalization]
+    target: results/subgroups/current_paper_style_values.csv
     recipe:
       command: python -m scripts.plot_current_subgroups
 
   - id: subgroup_figures
-    label: "Current paper-style subgroup figures"
+    label: "Current paired S1-S7-style figures"
     type: figure
-    description: |
-      Seven S1-S7-style PNGs materialized under figures/current-subgroups/. They
-      reuse the paper's visual grammar but show current exactly paired OOB methods,
-      including the screened PCS-studentized method.
-    inputs: [subgroup_projection, subgroup_contract]
-    decisions: [subgroup_definitions, method_roster, width_normalization, seed_aggregation, ca_panel_policy, figure_axis_policy]
+    inputs: [subgroup_coordinates]
+    decisions: [method_roster, figure_axis_policy]
+    target: figures/current-subgroups/
     recipe:
       command: python -m scripts.plot_current_subgroups
+
+  - id: protocol_robustness_tables
+    label: "Cross-protocol robustness projection"
+    type: table
+    description: |
+      Draft #52 multiverse projection over promoted, current-paired, and
+      historical-reference outputs. This is a declared scientific dependency;
+      collection binding/execution is not implemented by the current runner.
+    inputs:
+      - promoted_benchmark_tables#protocol_robustness
+      - subgroup_coordinates#normalization_sensitivity
+    decisions: []
+    target: results/astra/protocol_robustness/
+
+  - id: method_sensitivity_figure
+    label: "Method-roster sensitivity figure"
+    type: figure
+    description: |
+      Planned universe-invariant figure consuming subgroup coordinates across
+      every generated method-roster universe. No materialized artifact exists yet.
+    inputs: [subgroup_coordinates#method_sensitivity]
+    decisions: []
+    target: figures/astra/method_sensitivity.png
 
   - id: exact_paper_figures
     label: "Exact arXiv v3 S1-S7 assets"
     type: figure
-    description: |
-      Exact arXiv:2505.08784v3 vector assets and deterministic PNG renders under
-      figures/paper-s1-s7/. These are preserved publication artifacts, not a
-      numerical regeneration from a producer-bound v3 result bundle.
-    inputs: [arxiv_v3_assets]
+    inputs: [arxiv_assets]
     decisions: [paper_asset_policy]
+    target: figures/paper-s1-s7/
     recipe:
       command: python -m scripts.paper_s1_s7
 
   - id: subgroup_report
     label: "Subgroup scientific record"
     type: report
-    description: |
-      Narrative contract, provenance, omissions, and comparability limitations in
-      studies/subgroups.md and studies/current-subgroup-figures.md.
-    inputs: [subgroup_audit_table, subgroup_summary_table, subgroup_figures]
-    decisions: [comparison_protocol, subgroup_definitions, width_normalization, ca_panel_policy]
+    inputs: [subgroup_job_metrics, subgroup_coordinates, subgroup_figures]
+    decisions: [comparison_protocol, subgroup_definitions, width_normalization]
+    target: studies/subgroups.md
 
   - id: benchmark_report
     label: "17-dataset benchmark record"
     type: report
-    description: |
-      Protocol and interpretation record at studies/benchmark17/README.md,
-      including screened PCS-studentized selection and mixed-protocol caveats.
-    inputs: [average_length_figure, width_ratio_figure]
+    inputs: [promoted_benchmark_tables, average_length_figure, width_ratio_figures]
     decisions: [comparison_protocol, method_roster, width_normalization]
-
-  - id: paper_figure_report
-    label: "Exact paper-figure provenance"
-    type: report
-    description: |
-      Provenance and limitations for the preserved arXiv assets at
-      studies/paper-s1-s7.md.
-    inputs: [exact_paper_figures]
-    decisions: [paper_asset_policy]
-
-  - id: talent_partial_tables
-    label: "TALENT partial benchmark summaries"
-    type: table
-    description: |
-      Frozen partial summaries under results/talent/, including the headline,
-      global, and official-split sensitivity projections. Missing jobs remain
-      missing rather than being interpreted as failures or zeros.
-    inputs: [talent_partial_snapshot]
-    decisions: [talent_snapshot_scope, comparison_protocol, method_roster]
+    target: studies/benchmark17/README.md
 
   - id: talent_partial_report
     label: "TALENT partial-snapshot record"
     type: report
-    description: |
-      Scope, completion counts, exclusions, and pairing limitations materialized
-      at studies/talent.md.
-    inputs: [talent_partial_tables]
-    decisions: [talent_snapshot_scope, comparison_protocol]
-
-  - id: paper_reference_tables
-    label: "Paper-reference audit"
-    type: table
-    description: |
-      Recovered Table-S2-era comparisons under results/table-s2/. They diagnose
-      sensitivity to historical defaults, feature scope, row caps, and environment
-      state; they are not relabeled as current aligned results.
-    inputs: [paper_reference_projection]
-    decisions: [paper_reference_mode, comparison_protocol]
+    inputs: [talent_snapshot]
+    decisions: [talent_snapshot_scope]
+    target: studies/talent.md
 
   - id: paper_reference_report
-    label: "Paper-reference audit record"
+    label: "Forensic paper-reference audit"
     type: report
-    description: "Interpretation and forensic limitations at studies/table-s2.md."
-    inputs: [paper_reference_tables]
+    inputs: [paper_reference_projection, legacy_aggregates]
     decisions: [paper_reference_mode]
+    target: studies/table-s2.md
+
+  - id: paper_figure_report
+    label: "Exact paper-figure provenance"
+    type: report
+    inputs: [exact_paper_figures]
+    decisions: [paper_asset_policy]
+    target: studies/paper-s1-s7.md
+
+universes:
+  - id: promoted
+    description: "Promoted mixed overview plus current exactly paired subgroup interpretation."
+    decisions:
+      dataset_scope: regression17
+      seed_policy: seeds_777_786
+      outer_split: seeded_80_20
+      row_cap: mixed_by_protocol
+      feature_policy: all_features_current
+      oob_protocol: two_stage_approximately_oob
+      studentized_screen: eight_native_forests
+      comparison_protocol: descriptive_mixed
+      method_roster: current_four
+      width_normalization: subgroup_response_range
+      seed_aggregation: mean_sd_ddof0
+      subgroup_definitions: fixed_interpretable
+      ca_panel_policy: merge_upper_bins
+      figure_axis_policy: paper_ranges_expand
+      paper_asset_policy: byte_identical
+      talent_snapshot_scope: frozen_partial
+      paper_reference_mode: forensic
+
+  - id: current_paired
+    description: "Current four-method OOB family only, exactly paired on held-out rows."
+    decisions:
+      dataset_scope: regression17
+      seed_policy: seeds_777_786
+      outer_split: seeded_80_20
+      row_cap: uncapped
+      feature_policy: all_features_current
+      oob_protocol: two_stage_approximately_oob
+      studentized_screen: eight_native_forests
+      comparison_protocol: current_exact_pairing
+      method_roster: current_four
+      width_normalization: subgroup_response_range
+      seed_aggregation: mean_sd_ddof0
+      subgroup_definitions: fixed_interpretable
+      ca_panel_policy: merge_upper_bins
+      figure_axis_policy: paper_ranges_expand
+      paper_asset_policy: byte_identical
+      talent_snapshot_scope: frozen_partial
+      paper_reference_mode: forensic
+
+  - id: historical_reference
+    description: "Legacy capped split baselines and historical aggregate only."
+    decisions:
+      dataset_scope: regression17
+      seed_policy: seeds_777_786
+      outer_split: seeded_80_20
+      row_cap: first_5000_pool_rows
+      feature_policy: legacy_recorded
+      oob_protocol: legacy_split
+      studentized_screen: legacy_random_forest
+      comparison_protocol: historical_only
+      method_roster: legacy_paper_four
+      width_normalization: subgroup_response_range
+      seed_aggregation: mean_sd_ddof0
+      subgroup_definitions: fixed_interpretable
+      ca_panel_policy: legacy_select_first_two
+      figure_axis_policy: paper_ranges_expand
+      paper_asset_policy: byte_identical
+      talent_snapshot_scope: frozen_partial
+      paper_reference_mode: forensic
+
+multiverses:
+  - id: protocol_robustness
+    description: "Promoted, current-paired, and historical-reference interpretations."
+    universes: [promoted, current_paired, historical_reference]
+
+  - id: normalization_sensitivity
+    description: "Current paired subgroup output under both retained width denominators."
+    decisions:
+      comparison_protocol: current_exact_pairing
+      width_normalization: [subgroup_response_range, full_test_response_range]
+
+  - id: method_sensitivity
+    description: "All declared method-roster interpretations at otherwise promoted defaults."
+    decisions:
+      method_roster: "*"
+
+  - id: registered_robustness
+    description: "Union of named protocol paths and generated metric/method sensitivities."
+    universes: [protocol_robustness, normalization_sensitivity, method_sensitivity]
 
 decisions:
+  dataset_scope:
+    label: "Dataset scope"
+    default: regression17
+    options:
+      regression17: {label: "All 17 checked-in regression datasets"}
+      headline7: {label: "Seven S1-S7 datasets"}
+
+  seed_policy:
+    label: "Split seeds"
+    default: seeds_777_786
+    options:
+      seeds_777_786: {label: "Ten seeds 777-786"}
+      single_777: {label: "Seed 777 only"}
+
+  outer_split:
+    label: "Outer pool/test split"
+    default: seeded_80_20
+    options:
+      seeded_80_20: {label: "sklearn shuffled 80/20 split by seed"}
+      alternate_split: {label: "Alternative split policy", excluded: true, excluded_reason: "Not promoted."}
+
+  row_cap:
+    label: "Non-test pool cap"
+    default: mixed_by_protocol
+    options:
+      mixed_by_protocol: {label: "Historical capped/current uncapped"}
+      first_5000_pool_rows: {label: "First 5,000 pool rows"}
+      uncapped: {label: "No row cap"}
+
+  feature_policy:
+    label: "Predictor feature scope"
+    default: all_features_current
+    options:
+      all_features_current: {label: "All ordered X.csv columns for current jobs"}
+      legacy_recorded: {label: "Historical recorded feature scope"}
+      legacy_computer_top5: {label: "Five-feature Computer ablation", excluded: true, excluded_reason: "Superseded for current jobs."}
+
+  oob_protocol:
+    label: "Interval protocol"
+    default: two_stage_approximately_oob
+    options:
+      two_stage_approximately_oob: {label: "Two-stage approximately OOB"}
+      legacy_split: {label: "Legacy split conformal/paper protocol"}
+      strict_response_exclusion: {label: "Strict response-exclusion OOB", excluded: true, excluded_reason: "Not established by retained current jobs."}
+
+  studentized_screen:
+    label: "Studentized scale learner"
+    default: eight_native_forests
+    options:
+      eight_native_forests: {label: "Eight RF/ExtraTrees local-MAE candidates"}
+      legacy_random_forest: {label: "Legacy RandomForest studentization"}
+
   comparison_protocol:
-    label: "Comparison protocol family"
-    rationale: |
-      Historical split and current OOB arms answer related questions but differ in
-      caps, splits, features, and interval construction; the distinction changes
-      what comparisons support.
+    label: "Comparison interpretation"
     default: descriptive_mixed
     options:
-      descriptive_mixed:
-        label: "Descriptive mixed-protocol overview"
-        description: |
-          Preserve the promoted overview and state that cross-family differences
-          are descriptive rather than fully aligned method effects.
-      current_exact_pairing:
-        label: "Current exactly paired OOB comparison"
-        description: |
-          Restrict interpretation to current methods sharing test rows, responses,
-          dataset scope, seeds, and response-range denominators.
-      historical_only:
-        label: "Historical protocol only"
-        description: |
-          Restrict interpretation to retained historical split/paper artifacts.
+      descriptive_mixed: {label: "Descriptive mixed-protocol overview"}
+      current_exact_pairing: {label: "Current exactly paired OOB family"}
+      historical_only: {label: "Historical family only"}
 
   method_roster:
-    label: "Interval-method roster"
-    rationale: |
-      The method set determines both the scientific comparison and whether exact
-      row pairing is available.
+    label: "Methods shown"
     default: current_four
     options:
-      current_four:
-        label: "Current four-method OOB roster"
-        description: "Additive OOB, PCS-UQ, screened PCS-studentized, and CLEAR."
-      overview_six:
-        label: "Six-method heterogeneous overview"
-        description: |
-          Historical standard additive/studentized plus current additive, PCS-UQ,
-          PCS-studentized, and CLEAR arms.
-      legacy_paper_four:
-        label: "Legacy paper four-method roster"
-        description: |
-          PCS, split conformal, legacy studentized conformal, and majority vote;
-          not interchangeable with the current four-method roster.
+      current_four: {label: "Additive OOB, PCS-UQ, PCS-studentized, CLEAR"}
+      overview_six: {label: "Historical standard plus current four"}
+      legacy_paper_four: {label: "PCS, split, legacy studentized, majority vote"}
 
   width_normalization:
-    label: "Interval-width normalization"
-    rationale: |
-      Dividing by a subgroup-specific versus full-test response range materially
-      changes coordinates and aggregate comparisons.
+    label: "Width denominator"
     default: subgroup_response_range
     options:
-      subgroup_response_range:
-        label: "Seed/subgroup response range"
-        description: |
-          Mean interval width divided by that seed and displayed subgroup's
-          response range; matches the legacy subgroup metric implementation.
-      full_test_response_range:
-        label: "Seed/full-test response range"
-        description: |
-          Mean subgroup interval width divided by that seed's full held-out test
-          response range; retained as a secondary cross-subgroup comparison metric.
-      raw_width:
-        label: "Unnormalized width"
-        description: "Mean interval width in the response's native units."
+      subgroup_response_range: {label: "Seed/displayed-subgroup response range"}
+      full_test_response_range: {label: "Seed/full-test response range"}
+      raw_width: {label: "Native response units"}
+
+  seed_aggregation:
+    label: "Repeated-split aggregation"
+    default: mean_sd_ddof0
+    options:
+      mean_sd_ddof0: {label: "Mean and population SD over seeds"}
+      pooled_rows: {label: "Pool held-out occurrences", excluded: true, excluded_reason: "Changes the estimand."}
 
   subgroup_definitions:
     label: "Subgroup construction"
-    rationale: |
-      Fixed interpretable groups define the estimand and can omit observations at
-      left-open or out-of-range boundaries.
-    default: stored_displayed
+    default: fixed_interpretable
     options:
-      stored_displayed:
-        label: "Stored/displayed legacy-compatible groups"
-        description: |
-          One interpretable feature per dataset, fixed stored/displayed bins, and
-          explicit accounting for rows outside the cuts.
-      automatic_top_five:
-        label: "Automatic top-five feature groups"
-        description: |
-          Superseded broader analysis using the five stored importance features;
-          excluded from the current paper-style contract.
-        excluded: true
-        excluded_reason: "It does not match the one-feature-per-dataset subgroup contract."
-
-  seed_aggregation:
-    label: "Random-split aggregation"
-    rationale: "Coverage and width vary across repeated train/test splits."
-    default: mean_sd_777_786
-    options:
-      mean_sd_777_786:
-        label: "Mean and population SD over seeds 777-786"
-        description: |
-          Compute metrics per seed and subgroup, then report the arithmetic mean
-          and ddof=0 standard deviation across ten seeds.
-      pooled_rows:
-        label: "Pool held-out rows across seeds"
-        description: |
-          Pool repeated held-out row occurrences before computing metrics; this is
-          scientifically different and is not used by promoted outputs.
-        excluded: true
-        excluded_reason: "The registered analyses aggregate per-seed metrics."
+      fixed_interpretable: {label: "One feature per dataset with fixed cuts"}
+      automatic_top5: {label: "Five importance features", excluded: true, excluded_reason: "Not the paper-style contract."}
 
   ca_panel_policy:
-    label: "California Housing displayed high-income panel"
-    rationale: |
-      Stored data has three income bins while the paper-style display has two
-      panels, so the high-income construction changes its range-normalized width.
+    label: "California high-income panel"
     default: merge_upper_bins
     options:
-      merge_upper_bins:
-        label: "Merge both bins above 7"
-        description: |
-          Combine raw width sums and response extrema for (7,9.5] and (9.5,15]
-          within seed, then normalize by the merged response range.
-      omit_highest_bin:
-        label: "Select only the first two stored bins"
-        description: |
-          Legacy notebook behavior that omits the highest stored bin; excluded for
-          the current two-panel claim because it does not represent all income >7.
-        excluded: true
-        excluded_reason: "The current panel is explicitly labeled Income > $70K."
+      merge_upper_bins: {label: "Merge all bins above 7 from raw components"}
+      legacy_select_first_two: {label: "Notebook first-two-category selection"}
 
   figure_axis_policy:
-    label: "Paper-style figure axes"
-    rationale: |
-      Tight data-driven limits exaggerate small differences and weaken visual
-      comparability with the publication panels.
-    default: paper_ranges_with_expansion
+    label: "Figure axes"
+    default: paper_ranges_expand
     options:
-      paper_ranges_with_expansion:
-        label: "Paper ranges, expanded only to avoid clipping"
-        description: |
-          Start from v3 S1-S7 limits and expand when current values fall outside.
-      data_driven_zoom:
-        label: "Data-driven tight zoom"
-        description: "Use tight limits around current points."
-        excluded: true
-        excluded_reason: "It overstates visual separation and departs from the paper grammar."
+      paper_ranges_expand: {label: "Paper ranges expanded only to avoid clipping"}
+      tight_zoom: {label: "Tight data zoom", excluded: true, excluded_reason: "Overstates visual separation."}
 
   paper_asset_policy:
-    label: "Published-figure preservation mode"
-    rationale: |
-      Exact publication bytes and numerical regeneration are different scientific
-      objects when the producer-bound v3 result bundle is unavailable.
-    default: byte_identical_assets
+    label: "Paper figure treatment"
+    default: byte_identical
     options:
-      byte_identical_assets:
-        label: "Preserve byte-identical arXiv assets"
-        description: |
-          Verify the seven vector PDFs against arXiv v3 hashes and deterministically
-          render PNGs without claiming numerical regeneration.
-      legacy_coordinate_reconstruction:
-        label: "Reconstruct from a legacy aggregate"
-        description: |
-          Infer coordinates from an older local aggregate not source-bound to the
-          v3 assets.
-        excluded: true
-        excluded_reason: "The exact v3 producer bundle is not publicly retained."
+      byte_identical: {label: "Preserve exact arXiv assets"}
+      reconstruct_legacy_values: {label: "Infer from unbound legacy aggregate", excluded: true, excluded_reason: "No producer-bound v3 bundle."}
 
   talent_snapshot_scope:
-    label: "TALENT snapshot interpretation"
-    rationale: |
-      The retained TALENT run is incomplete; treating missing jobs as observed
-      failures or silently declaring a completed 100-dataset benchmark would alter
-      the estimand and overstate the evidence.
+    label: "TALENT scope"
     default: frozen_partial
     options:
-      frozen_partial:
-        label: "Frozen partial snapshot"
-        description: |
-          Report only completed finite artifacts and preserve explicit completion,
-          exclusion, and pairing limitations.
-      completed_100_dataset:
-        label: "Completed 100-dataset benchmark"
-        description: "Interpret the retained snapshot as complete."
-        excluded: true
-        excluded_reason: "Only 942 of 1,000 main jobs completed and colleges has no complete main job."
+      frozen_partial: {label: "Retained partial snapshot"}
+      completed_100_dataset: {label: "Pretend completion", excluded: true, excluded_reason: "58 main jobs are missing."}
 
   paper_reference_mode:
-    label: "Paper-reference evidence mode"
-    rationale: |
-      The retained tables mix recovered repository aggregates, paper labels, and
-      bounded diagnostics whose exact final TeX lineage is not uniformly proven.
-    default: forensic_audit
+    label: "Paper-reference interpretation"
+    default: forensic
     options:
-      forensic_audit:
-        label: "Forensic reference audit"
-        description: |
-          Preserve provenance and discrepancies without asserting literal artifact
-          parity for every paper table cell.
-      literal_reproduction:
-        label: "Literal paper-table reproduction"
-        description: "Claim every retained value is the exact final publication source."
-        excluded: true
-        excluded_reason: "Exact final-source lineage is not established for every dataset."
+      forensic: {label: "Forensic audit"}
+      literal: {label: "Literal publication lineage", excluded: true, excluded_reason: "Not established for every cell."}

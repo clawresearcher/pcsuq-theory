@@ -32,17 +32,18 @@ need pandas, XGBoost, quantile-forest, and pygam.
 
 ## ASTRA scientific interface
 
-`astra.yaml` registers the promoted benchmark summaries, current paired subgroup
-analysis, preserved arXiv assets, TALENT partial snapshot, and paper-reference
-audit as inspectable scientific objects. `universes/baseline.yaml` records the
-promoted interpretation choices. ASTRA is descriptive here: validation establishes
-that the dependencies and choices are well formed, not that every result is true
-or every mixed-protocol comparison is causally identified.
+`astra.yaml` now registers the complete processed-data-to-report graph, including
+the pinned `aagarwal1996/PCS_UQ` data/code source, external aligned and
+PCS-studentized row-level stores, fitting/calibration stages, aggregations,
+subgroup construction, figures, and reports. It deliberately uses draft ASTRA
+issues #52/#55 and PR #58 for sources, immutable cross-source references,
+in-file universes/multiverses, cross-universe artifact projection, and concrete
+targets.
 
-```bash
-uvx --from astra-tools astra validate astra.yaml
-uvx --from astra-tools astra validate universes/baseline.yaml --analysis astra.yaml
-```
+The released validator does not support that draft surface, so validation is
+expected to fail. `ASTRA_RFC_NOTES.md` records the exact compatibility and
+provenance gaps; this is preferable to deleting scientific edges for a green
+schema check.
 
 ## Figures
 
