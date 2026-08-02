@@ -1,6 +1,5 @@
 {
-  "schema_version": "pcsuq_subgroup_analysis_v1",
-  "target_coverage": 0.9,
+  "contract": "PCS-UQ Section 4.3 / Table S2 / Figures S1-S2: one fixed feature per dataset",
   "datasets": 17,
   "seeds": [
     777,
@@ -14,53 +13,261 @@
     785,
     786
   ],
-  "methods": [
-    "Standard additive",
-    "Standard studentized",
-    "Bagged additive",
-    "PCS-UQ (paper)",
-    "OOB PCS-UQ",
-    "OOB studentized",
-    "OOB CLEAR"
-  ],
-  "paper_contract": {
-    "groups": "fixed labels from each dataset's bin_df.pkl",
-    "feature_selection": "the five features stored in the paper artifact (originally chosen by the paper's feature-importance workflow)",
-    "headline_group_selection": "the first two stored groups per headline feature, matching the notebook's sg_select=[0,1] for California housing",
-    "metric": "seed-level subgroup coverage and mean width divided by that seed's full test-response range, then mean and population SD over seeds",
-    "headline_datasets": {
-      "data_miami_housing": [
-        "TOT_LVG_AREA",
-        "House area"
-      ],
-      "data_insurance": [
-        "smoker_yes",
-        "Smoking status"
-      ],
-      "data_airfoil": [
-        "frequency",
-        "Frequency"
-      ],
-      "data_concrete": [
-        "Age",
-        "Concrete age"
-      ],
-      "data_powerplant": [
-        "AT",
-        "Ambient temperature"
-      ],
-      "data_energy_efficiency": [
-        "Roof_Area",
-        "Roof area"
-      ],
-      "data_ca_housing": [
-        "med_income",
-        "Median income"
+  "target_coverage": 0.9,
+  "group_specs": {
+    "data_airfoil": {
+      "label": "Airfoil",
+      "feature": "frequency",
+      "groups": [
+        [
+          0,
+          4500
+        ],
+        [
+          4500,
+          20000
+        ]
+      ]
+    },
+    "data_ca_housing": {
+      "label": "CA Housing",
+      "feature": "med_income",
+      "groups": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          9.5
+        ],
+        [
+          9.5,
+          15
+        ]
+      ]
+    },
+    "data_computer": {
+      "label": "Computer",
+      "feature": "freeswap",
+      "groups": [
+        [
+          0,
+          500000
+        ],
+        [
+          500000,
+          1200000
+        ],
+        [
+          1200000,
+          3000000
+        ]
+      ]
+    },
+    "data_concrete": {
+      "label": "Concrete",
+      "feature": "Age",
+      "groups": [
+        [
+          0,
+          50
+        ],
+        [
+          50,
+          400
+        ]
+      ]
+    },
+    "data_debutanizer": {
+      "label": "Debutanizer",
+      "feature": "u4",
+      "groups": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.4,
+          1
+        ]
+      ]
+    },
+    "data_diamond": {
+      "label": "Diamond",
+      "feature": "y",
+      "groups": [
+        [
+          -0.001,
+          5.5
+        ],
+        [
+          5.5,
+          7
+        ],
+        [
+          7,
+          7.9
+        ],
+        [
+          7.9,
+          60
+        ]
+      ]
+    },
+    "data_elevator": {
+      "label": "Elevator",
+      "feature": "SaTime1",
+      "source": "stored"
+    },
+    "data_energy_efficiency": {
+      "label": "Energy",
+      "feature": "Roof_Area",
+      "groups": [
+        [
+          0,
+          200
+        ],
+        [
+          200,
+          400
+        ]
+      ]
+    },
+    "data_insurance": {
+      "label": "Insurance",
+      "feature": "smoker_yes",
+      "groups": [
+        0,
+        1
+      ]
+    },
+    "data_kin8nm": {
+      "label": "Kin8nm",
+      "feature": "theta3",
+      "source": "stored"
+    },
+    "data_miami_housing": {
+      "label": "Miami",
+      "feature": "TOT_LVG_AREA",
+      "groups": [
+        [
+          0,
+          2850
+        ],
+        [
+          2850,
+          10000
+        ]
+      ]
+    },
+    "data_naval_propulsion": {
+      "label": "Naval",
+      "feature": "Gas_Turbine_rate_of_revolutions",
+      "groups": [
+        [
+          0,
+          1500
+        ],
+        [
+          1500,
+          2500
+        ],
+        [
+          2500,
+          4000
+        ]
+      ]
+    },
+    "data_parkinsons": {
+      "label": "Parkinsons",
+      "feature": "age",
+      "groups": [
+        [
+          0,
+          50
+        ],
+        [
+          50,
+          64
+        ],
+        [
+          64,
+          70
+        ],
+        [
+          70,
+          100
+        ]
+      ]
+    },
+    "data_powerplant": {
+      "label": "Powerplant",
+      "feature": "AT",
+      "groups": [
+        [
+          0,
+          17
+        ],
+        [
+          17,
+          40
+        ]
+      ]
+    },
+    "data_protein_structure": {
+      "label": "Protein",
+      "feature": "F4_Fractional_area_of_exposed_non_polar_part_of_residue",
+      "groups": [
+        [
+          0,
+          125
+        ],
+        [
+          125,
+          220
+        ],
+        [
+          220,
+          400
+        ]
+      ]
+    },
+    "data_qsar": {
+      "label": "QSAR",
+      "feature": "FCFP6_1024_652_1.0",
+      "groups": [
+        0,
+        1
+      ]
+    },
+    "data_superconductor": {
+      "label": "Superconductor",
+      "feature": "range_ThermalConductivity",
+      "groups": [
+        [
+          -0.001,
+          350
+        ],
+        [
+          350,
+          450
+        ]
       ]
     }
   },
-  "protocol_warning": "Historical paper methods and current aligned OOB methods are shown together but are not one common protocol. Compare subgroup behavior descriptively, not causally.",
-  "current_oob_pairing": "OOB PCS-UQ, OOB studentized, and OOB CLEAR use identical test row IDs within every dataset/seed.",
+  "historical_gaps": {
+    "naval": "historical aggregate uses stale quantile bins rather than the paper's fixed cuts; historical Naval rows excluded",
+    "superconductor": "historical aggregate uses four stale quantile-like bins rather than the paper's two fixed bins; historical rows excluded",
+    "computer": "historical labels differ only in numeric formatting and are normalized to the same fixed intervals"
+  },
+  "historical_substitutions": [
+    {
+      "dataset": "data_naval_propulsion",
+      "requested_feature": "Gas_Turbine_rate_of_revolutions",
+      "historical_feature": "Gas_Turbine_rate_of_revolutions"
+    }
+  ],
   "source_sha256": {
     "paper_results": "2cf92c3279604a77ebf40f0063644b3b714ce094ea25df3ebdbdb8d9de52d213"
   },
@@ -69,19 +276,14 @@
       "file_count": 170,
       "sha256": "a1e7aa4b5721c84ce4216996d9287d3930593cb30cb75b27869b7320c6868469"
     },
-    "screened_studentized_arrays": {
+    "studentized_components": {
       "file_count": 170,
       "sha256": "3ceb8e72b015156fbfdc40280b31f87871a7bac3463112d8cb3b7518e63b01d1"
-    },
-    "subgroup_definitions_and_responses": {
-      "file_count": 34,
-      "sha256": "0fe6419cec0b8be97ab7052b255415ff83515db7f8d3a21c1a3e9cc76525858b"
     }
   },
   "output_sha256": {
-    "all_top5_subgroups.csv": "ebad833819094f25c0c45db428fe3316e22fa674eaf8e2afc70b6df4108520c6",
-    "paper_headline_subgroups.csv": "31230863845ff53aec884443e64891cf9d874e5be7a8ea562a289898f5b7b52b",
-    "method_summary.csv": "28ed09e2292e048111b5b78f9d15ecc818f80965fffa1f485b63850eb0bc44ba",
-    "current_oob_job_subgroups.csv": "d24b12056ee5c7ed861b0bb813dc9708de692d9034efc7648c2f319967560c5b"
+    "fixed_subgroups.csv": "3ecf90c286090998219fa65de660ec2441ef07f405e662aa89f65b52a4012481",
+    "current_oob_job_subgroups.csv": "1cdd6417b3e3722c20a0e7214644a5bf33e273b60f6d5caeb26066e500461a37",
+    "method_summary.csv": "ec6935fb47621bf22a3fdcfb665a56e5c938de54c5010e88209d0c7638e4d52b"
   }
 }

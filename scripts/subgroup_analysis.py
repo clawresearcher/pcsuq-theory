@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Reproduce the PCS-UQ paper's regression subgroup analysis.
+"""Run the PCS-UQ paper's fixed 17-dataset subgroup benchmark.
 
-The paper defines subgroups from fixed bins on the five most important features
-per dataset, evaluates coverage and response-range-scaled width on each seed's
-held-out test rows, and averages metrics across seeds 777--786. The headline
-figure uses one named feature for seven datasets; the full output includes all
-17 datasets and all recorded top-five features.
+The paper chooses one interpretable feature per dataset, forms 2--4 fixed
+subgroups, computes coverage and test-range-scaled mean width on each held-out
+split, and averages each subgroup metric over seeds 777--786.
 """
 
 from __future__ import annotations
@@ -27,7 +25,6 @@ PAPER_RESULTS = Path(
     "/root/repos/PCS_UQ/experiments/results/regression/aggregated_results/"
     "all_subgroup_results_train_size_0.8.pkl"
 )
-
 SEEDS = tuple(range(777, 787))
 TARGET = 0.9
 
@@ -37,22 +34,10 @@ PAPER_METHODS = {
     ("majority_vote", ""): "Bagged additive",
     ("pcs_oob", ""): "PCS-UQ (paper)",
 }
-
-PAPER_FEATURES = {
-    "data_miami_housing": ("TOT_LVG_AREA", "House area"),
-    "data_insurance": ("smoker_yes", "Smoking status"),
-    "data_airfoil": ("frequency", "Frequency"),
-    "data_concrete": ("Age", "Concrete age"),
-    "data_powerplant": ("AT", "Ambient temperature"),
-    "data_energy_efficiency": ("Roof_Area", "Roof area"),
-    "data_ca_housing": ("med_income", "Median income"),
-}
-
 OOB_METHODS = {
     "pcs_uq_oob": "OOB PCS-UQ",
     "clear_oob": "OOB CLEAR",
 }
-
 METHOD_ORDER = (
     "Standard additive",
     "Standard studentized",
@@ -62,7 +47,6 @@ METHOD_ORDER = (
     "OOB studentized",
     "OOB CLEAR",
 )
-
 COLORS = {
     "Standard additive": "#B86B5A",
     "Standard studentized": "#4E7193",
@@ -72,7 +56,6 @@ COLORS = {
     "OOB studentized": "#276678",
     "OOB CLEAR": "#8A4F36",
 }
-
 MARKERS = {
     "Standard additive": "o",
     "Standard studentized": "^",
@@ -81,6 +64,28 @@ MARKERS = {
     "OOB PCS-UQ": "P",
     "OOB studentized": "D",
     "OOB CLEAR": "v",
+}
+
+# One feature and fixed groups per dataset, matching Table S2 / the preprocessing
+# notebook. The two overrides repair stale saved bin_df.pkl columns.
+GROUP_SPECS: dict[str, dict[str, Any]] = {
+    "data_airfoil": {"label": "Airfoil", "feature": "frequency", "groups": [(0, 4500), (4500, 20000)]},
+    "data_ca_housing": {"label": "CA Housing", "feature": "med_income", "groups": [(0, 7), (7, 9.5), (9.5, 15)]},
+    "data_computer": {"label": "Computer", "feature": "freeswap", "groups": [(0, 500000), (500000, 1200000), (1200000, 3000000)]},
+    "data_concrete": {"label": "Concrete", "feature": "Age", "groups": [(0, 50), (50, 400)]},
+    "data_debutanizer": {"label": "Debutanizer", "feature": "u4", "groups": [(0, 0.4), (0.4, 1)]},
+    "data_diamond": {"label": "Diamond", "feature": "y", "groups": [(-0.001, 5.5), (5.5, 7), (7, 7.9), (7.9, 60)]},
+    "data_elevator": {"label": "Elevator", "feature": "SaTime1", "source": "stored"},
+    "data_energy_efficiency": {"label": "Energy", "feature": "Roof_Area", "groups": [(0, 200), (200, 400)]},
+    "data_insurance": {"label": "Insurance", "feature": "smoker_yes", "groups": [0, 1]},
+    "data_kin8nm": {"label": "Kin8nm", "feature": "theta3", "source": "stored"},
+    "data_miami_housing": {"label": "Miami", "feature": "TOT_LVG_AREA", "groups": [(0, 2850), (2850, 10000)]},
+    "data_naval_propulsion": {"label": "Naval", "feature": "Gas_Turbine_rate_of_revolutions", "groups": [(0, 1500), (1500, 2500), (2500, 4000)]},
+    "data_parkinsons": {"label": "Parkinsons", "feature": "age", "groups": [(0, 50), (50, 64), (64, 70), (70, 100)]},
+    "data_powerplant": {"label": "Powerplant", "feature": "AT", "groups": [(0, 17), (17, 40)]},
+    "data_protein_structure": {"label": "Protein", "feature": "F4_Fractional_area_of_exposed_non_polar_part_of_residue", "groups": [(0, 125), (125, 220), (220, 400)]},
+    "data_qsar": {"label": "QSAR", "feature": "FCFP6_1024_652_1.0", "groups": [0, 1]},
+    "data_superconductor": {"label": "Superconductor", "feature": "range_ThermalConductivity", "groups": [(-0.001, 350), (350, 450)]},
 }
 
 
@@ -111,234 +116,208 @@ def source_set_digest(files: list[Path], root: Path) -> dict[str, Any]:
     return {"file_count": len(records), "sha256": hashlib.sha256(payload).hexdigest()}
 
 
-def subgroup_label(value: Any) -> str:
-    if isinstance(value, pd.Interval):
-        return str(value)
+def label(value: Any) -> str:
     return str(value)
 
 
-def load_dataset(data_root: Path, dataset: str) -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
+def normalized_label(value: Any) -> str:
+    if isinstance(value, pd.Interval):
+        left = f"{float(value.left):g}"
+        right = f"{float(value.right):g}"
+        return f"({left}, {right}]"
+    return str(value)
+
+
+def interval_group(series: pd.Series, bounds: list[tuple[float, float]]) -> pd.Series:
+    edges = [bounds[0][0], *[hi for _, hi in bounds]]
+    return pd.cut(series, edges)
+
+
+def subgroup_values(data_root: Path, dataset: str) -> tuple[np.ndarray, pd.Series, str]:
     root = data_root / dataset
     X = pd.read_csv(root / "X.csv")
     y = np.loadtxt(root / "y.csv", dtype=float).ravel()
     with (root / "bin_df.pkl").open("rb") as handle:
         bins = pickle.load(handle)
-    if len(X) != len(y) or len(bins) != len(y):
-        raise ValueError(f"{dataset}: data lengths do not agree")
-    if not X.index.equals(bins.index):
-        raise ValueError(f"{dataset}: X.csv and bin_df.pkl row order differs")
-    return X, y, bins
+    if len(X) != len(y) or len(bins) != len(y) or not X.index.equals(bins.index):
+        raise ValueError(f"{dataset}: data rows disagree")
+    spec = GROUP_SPECS[dataset]
+    feature = spec["feature"]
+    groups = spec.get("groups")
+    if groups is None:
+        values = bins[feature]
+    elif isinstance(groups[0], tuple):
+        values = interval_group(X[feature], groups)
+    else:
+        values = X[feature]
+    return y, values, feature
 
 
-def aligned_job_root(aligned_root: Path, dataset: str, seed: int) -> Path:
+def expected_labels(data_root: Path, dataset: str) -> list[Any]:
+    _, values, _ = subgroup_values(data_root, dataset)
+    return list(pd.unique(values.dropna()))
+
+
+def aligned_job_root(root: Path, dataset: str, seed: int) -> Path:
     branch = "override-jobs" if dataset == "data_computer" else "jobs"
-    return aligned_root / branch / dataset / f"seed_{seed}"
+    return root / branch / dataset / f"seed_{seed}"
 
 
-def aggregate_rows(job_rows: pd.DataFrame) -> pd.DataFrame:
+def aggregate_rows(rows: pd.DataFrame) -> pd.DataFrame:
     keys = ["dataset", "feature", "subgroup", "method", "protocol_family"]
     records = []
-    for key, group in job_rows.groupby(keys, sort=False, observed=True):
-        if set(group["seed"]) != set(SEEDS):
+    for key, group in rows.groupby(keys, sort=False, observed=True):
+        if set(group.seed) != set(SEEDS):
             raise ValueError(f"incomplete seed set for {key}")
-        records.append(
-            {
-                **dict(zip(keys, key, strict=True)),
-                "n_seeds": len(group),
-                "mean_test_rows": group["n_test"].mean(),
-                "mean_subgroup_rows": group["n_subgroup"].mean(),
-                "coverage_mean": group["coverage"].mean(),
-                "coverage_std": group["coverage"].std(ddof=0),
-                "coverage_abs_error": abs(group["coverage"].mean() - TARGET),
-                "mean_width_scaled_mean": group["mean_width_scaled"].mean(),
-                "mean_width_scaled_std": group["mean_width_scaled"].std(ddof=0),
-            }
-        )
+        records.append({
+            **dict(zip(keys, key, strict=True)),
+            "n_seeds": len(group),
+            "mean_test_rows": group.n_test.mean(),
+            "mean_subgroup_rows": group.n_subgroup.mean(),
+            "coverage_mean": group.coverage.mean(),
+            "coverage_std": group.coverage.std(ddof=0),
+            "coverage_abs_error": abs(group.coverage.mean() - TARGET),
+            "mean_width_scaled_mean": group.mean_width_scaled.mean(),
+            "mean_width_scaled_std": group.mean_width_scaled.std(ddof=0),
+        })
     return pd.DataFrame(records)
 
 
-def paper_rows(paper_results: Path, *, headline_only: bool) -> pd.DataFrame:
-    with paper_results.open("rb") as handle:
+def historical_rows(paths: Paths) -> tuple[pd.DataFrame, list[dict[str, str]]]:
+    with paths.paper_results.open("rb") as handle:
         results = pickle.load(handle)
-    rows = []
-    for dataset, dataset_results in results.items():
-        features = list(dataset_results[("pcs_oob", "")])
-        if headline_only:
-            if dataset not in PAPER_FEATURES:
-                continue
-            features = [PAPER_FEATURES[dataset][0]]
+    rows: list[dict[str, Any]] = []
+    substitutions = []
+    for dataset, spec in GROUP_SPECS.items():
+        feature = spec["feature"]
+        wanted = expected_labels(paths.data_root, dataset)
+        available = results[dataset][("pcs_oob", "")]
+        if dataset == "data_naval_propulsion":
+            # The historical aggregate has the intended feature but stale
+            # quantile bins rather than the paper's fixed cuts.
+            substitutions.append({"dataset": dataset, "requested_feature": feature, "historical_feature": feature})
+            continue
+        paper_feature = feature
+        if feature not in available:
+            substitutions.append({"dataset": dataset, "requested_feature": feature, "historical_feature": "missing"})
+            continue
         for method_key, method in PAPER_METHODS.items():
-            for feature in features:
-                groups = list(dataset_results[method_key][feature].items())
-                if headline_only:
-                    # The paper notebook explicitly selected the first two
-                    # California-income bins and all other headline features
-                    # already have exactly two bins.
-                    groups = groups[:2]
-                for subgroup, metrics in groups:
-                    rows.append(
-                        {
-                            "dataset": dataset,
-                            "feature": feature,
-                            "subgroup": subgroup_label(subgroup),
-                            "method": method,
-                            "protocol_family": "paper_historical",
-                            "n_seeds": len(SEEDS),
-                            "mean_test_rows": np.nan,
-                            "mean_subgroup_rows": np.nan,
-                            "coverage_mean": metrics["coverage_mean"],
-                            "coverage_std": metrics["coverage_std"],
-                            "coverage_abs_error": abs(metrics["coverage_mean"] - TARGET),
-                            "mean_width_scaled_mean": metrics["mean_width_scaled_mean"],
-                            "mean_width_scaled_std": metrics["mean_width_scaled_std"],
-                        }
-                    )
-    return pd.DataFrame(rows)
+            groups = results[dataset][method_key][paper_feature]
+            normalized_wanted = {normalized_label(value) for value in wanted}
+            for subgroup, metrics in groups.items():
+                if dataset == "data_superconductor" or normalized_label(subgroup) not in normalized_wanted:
+                    continue
+                rows.append({
+                    "dataset": dataset,
+                    "feature": feature,
+                    "subgroup": label(subgroup),
+                    "method": method,
+                    "protocol_family": "paper_historical",
+                    "n_seeds": len(SEEDS),
+                    "mean_test_rows": np.nan,
+                    "mean_subgroup_rows": np.nan,
+                    "coverage_mean": metrics["coverage_mean"],
+                    "coverage_std": metrics["coverage_std"],
+                    "coverage_abs_error": abs(metrics["coverage_mean"] - TARGET),
+                    "mean_width_scaled_mean": metrics["mean_width_scaled_mean"],
+                    "mean_width_scaled_std": metrics["mean_width_scaled_std"],
+                })
+    return pd.DataFrame(rows), substitutions
 
 
-def current_job_rows(
-    paths: Paths,
-    paper: dict[str, Any],
-    *,
-    headline_only: bool,
-) -> pd.DataFrame:
-    datasets = tuple(PAPER_FEATURES) if headline_only else tuple(
-        sorted(path.name for path in paths.data_root.iterdir() if (path / "X.csv").exists())
-    )
+def current_job_rows(paths: Paths) -> pd.DataFrame:
     rows = []
-    for dataset in datasets:
-        _, y, bins = load_dataset(paths.data_root, dataset)
-        if headline_only:
-            features = [PAPER_FEATURES[dataset][0]]
-            headline_groups = {
-                subgroup_label(value)
-                for value in list(paper[dataset][("pcs_oob", "")][features[0]])[:2]
-            }
-        else:
-            # Match the paper: use the recorded top-five feature set.
-            features = list(paper[dataset][("pcs_oob", "")])
-            headline_groups = None
+    for dataset in GROUP_SPECS:
+        y, groups, feature = subgroup_values(paths.data_root, dataset)
         for seed in SEEDS:
-            aligned_path = aligned_job_root(paths.aligned_root, dataset, seed)
-            with np.load(aligned_path / "aligned_oob_arrays.npz", allow_pickle=False) as aligned:
+            job = aligned_job_root(paths.aligned_root, dataset, seed)
+            with np.load(job / "aligned_oob_arrays.npz", allow_pickle=False) as aligned:
                 test_ids = np.asarray(aligned["test_row_ids"], dtype=np.int64)
                 y_test = np.asarray(aligned["y_test"], dtype=float)
                 intervals = {
-                    label: np.asarray(aligned[f"interval_{name}"], dtype=float)
-                    for name, label in OOB_METHODS.items()
+                    method: np.asarray(aligned[f"interval_{name}"], dtype=float)
+                    for name, method in OOB_METHODS.items()
                 }
-            studentized_path = paths.screened_root / dataset / f"seed_{seed}" / "components.npz"
-            with np.load(studentized_path, allow_pickle=False) as studentized:
+            with np.load(paths.screened_root / dataset / f"seed_{seed}" / "components.npz", allow_pickle=False) as studentized:
                 studentized_ids = np.asarray(studentized["test_row_ids"], dtype=np.int64)
                 studentized_y = np.asarray(studentized["y_test"], dtype=float)
                 intervals["OOB studentized"] = np.asarray(studentized["intervals"], dtype=float)
-            if not np.array_equal(test_ids, studentized_ids):
-                raise ValueError(f"{dataset} seed {seed}: OOB method test rows differ")
-            if not np.array_equal(y_test, studentized_y):
-                raise ValueError(f"{dataset} seed {seed}: OOB method y_test differs")
+            if not np.array_equal(test_ids, studentized_ids) or not np.array_equal(y_test, studentized_y):
+                raise ValueError(f"{dataset} seed {seed}: OOB methods use different rows")
             if not np.array_equal(y_test, y[test_ids]):
-                raise ValueError(f"{dataset} seed {seed}: artifact/data row identity mismatch")
+                raise ValueError(f"{dataset} seed {seed}: artifact/data row mismatch")
             response_range = float(np.ptp(y_test))
-            if response_range <= 0:
-                raise ValueError(f"{dataset} seed {seed}: nonpositive test response range")
-            for feature in features:
-                subgroup_values = bins.iloc[test_ids][feature]
-                for subgroup in pd.unique(subgroup_values):
-                    if pd.isna(subgroup):
-                        continue
-                    if headline_groups is not None and subgroup_label(subgroup) not in headline_groups:
-                        continue
-                    mask = np.asarray(subgroup_values == subgroup)
-                    if not mask.any():
-                        continue
-                    for method, interval in intervals.items():
-                        inside = (y_test >= interval[:, 0]) & (y_test <= interval[:, 1])
-                        width = interval[:, 1] - interval[:, 0]
-                        rows.append(
-                            {
-                                "dataset": dataset,
-                                "seed": seed,
-                                "feature": feature,
-                                "subgroup": subgroup_label(subgroup),
-                                "method": method,
-                                "protocol_family": "current_aligned_oob",
-                                "n_test": len(test_ids),
-                                "n_subgroup": int(mask.sum()),
-                                "coverage": float(inside[mask].mean()),
-                                "mean_width_scaled": float(width[mask].mean() / response_range),
-                            }
-                        )
+            split_groups = groups.iloc[test_ids]
+            for subgroup in pd.unique(split_groups.dropna()):
+                mask = np.asarray(split_groups == subgroup)
+                for method, interval in intervals.items():
+                    inside = (y_test >= interval[:, 0]) & (y_test <= interval[:, 1])
+                    width = interval[:, 1] - interval[:, 0]
+                    rows.append({
+                        "dataset": dataset,
+                        "seed": seed,
+                        "feature": feature,
+                        "subgroup": label(subgroup),
+                        "method": method,
+                        "protocol_family": "current_aligned_oob",
+                        "n_test": len(test_ids),
+                        "n_subgroup": int(mask.sum()),
+                        "coverage": float(inside[mask].mean()),
+                        "mean_width_scaled": float(width[mask].mean() / response_range),
+                    })
     return pd.DataFrame(rows)
 
 
 def method_summary(aggregated: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for method, group in aggregated.groupby("method", sort=False):
-        rows.append(
-            {
-                "method": method,
-                "protocol_family": group["protocol_family"].iloc[0],
-                "n_dataset_feature_subgroups": len(group),
-                "n_datasets": group["dataset"].nunique(),
-                "coverage_macro_mean": group["coverage_mean"].mean(),
-                "coverage_macro_mean_abs_error": group["coverage_abs_error"].mean(),
-                "worst_subgroup_coverage": group["coverage_mean"].min(),
-                "subgroups_below_0_85": int((group["coverage_mean"] < 0.85).sum()),
-                "mean_width_scaled_macro_mean": group["mean_width_scaled_mean"].mean(),
-            }
-        )
-    frame = pd.DataFrame(rows)
-    order = {name: i for i, name in enumerate(METHOD_ORDER)}
-    return frame.sort_values("method", key=lambda x: x.map(order)).reset_index(drop=True)
+        rows.append({
+            "method": method,
+            "protocol_family": group.protocol_family.iloc[0],
+            "n_subgroups": len(group),
+            "n_datasets": group.dataset.nunique(),
+            "coverage_macro_mean": group.coverage_mean.mean(),
+            "coverage_macro_mean_abs_error": group.coverage_abs_error.mean(),
+            "worst_subgroup_coverage": group.coverage_mean.min(),
+            "subgroups_below_0_85": int((group.coverage_mean < 0.85).sum()),
+            "mean_width_scaled_macro_mean": group.mean_width_scaled_mean.mean(),
+        })
+    return pd.DataFrame(rows).set_index("method").reindex(METHOD_ORDER).reset_index()
 
 
-def plot_headline(aggregated: pd.DataFrame, output: Path) -> None:
-    figure_order = tuple(PAPER_FEATURES)
-    titles = {dataset: title for dataset, (_, title) in PAPER_FEATURES.items()}
-    fig, axes_grid = plt.subplots(7, 2, figsize=(12, 25), constrained_layout=True)
-    axes = np.asarray(axes_grid, dtype=object)
-    legend_handles: dict[str, Any] = {}
-    for row_index, dataset in enumerate(figure_order):
-        dataset_rows = aggregated[aggregated["dataset"] == dataset]
-        groups = list(dict.fromkeys(dataset_rows["subgroup"]))
-        for column_index, ax in enumerate(axes[row_index]):
-            if column_index >= len(groups):
-                ax.axis("off")
+def plot_results(aggregated: pd.DataFrame, output: Path) -> None:
+    fig, axes_grid = plt.subplots(6, 3, figsize=(15, 22), constrained_layout=True)
+    axes = np.asarray(axes_grid, dtype=object).ravel()
+    for ax, (dataset, spec) in zip(axes, GROUP_SPECS.items(), strict=False):
+        panel = aggregated[aggregated.dataset == dataset]
+        for method in METHOD_ORDER:
+            points = panel[panel.method == method]
+            if points.empty:
                 continue
-            subgroup = groups[column_index]
-            panel = dataset_rows[dataset_rows["subgroup"] == subgroup]
-            for method in METHOD_ORDER:
-                method_row = panel[panel["method"] == method]
-                if method_row.empty:
-                    continue
-                value = method_row.iloc[0]
-                artist = ax.scatter(
-                    value["mean_width_scaled_mean"],
-                    value["coverage_mean"],
-                    marker=MARKERS[method],
-                    s=85,
-                    color=COLORS[method],
-                    edgecolor="white",
-                    linewidth=0.6,
-                    alpha=0.95,
-                    label=method,
-                )
-                legend_handles.setdefault(method, artist)
-            ax.axhline(TARGET, color="#222222", linestyle="--", linewidth=1)
-            ax.set_title(f"{titles[dataset]}: {subgroup}", loc="left", fontsize=10, fontweight="bold")
-            ax.set_xlabel("Mean width / test-response range")
-            ax.set_ylabel("Subgroup coverage")
-            ax.grid(alpha=0.2, linestyle=":")
-            ax.set_ylim(max(0.55, panel["coverage_mean"].min() - 0.04), 1.02)
-    fig.legend(
-        [legend_handles[name] for name in METHOD_ORDER],
-        METHOD_ORDER,
-        loc="lower center",
-        ncol=4,
-        frameon=False,
-        bbox_to_anchor=(0.5, -0.01),
-    )
-    fig.suptitle("PCS-UQ paper subgroup diagnostics with current OOB extensions", fontsize=17)
+            ax.errorbar(
+                points.mean_width_scaled_mean,
+                points.coverage_mean,
+                xerr=points.mean_width_scaled_std,
+                yerr=points.coverage_std,
+                color=COLORS[method],
+                marker=MARKERS[method],
+                linestyle="none",
+                markersize=5,
+                alpha=0.82,
+                capsize=2,
+                label=method,
+            )
+        ax.axhline(TARGET, color="#222222", linestyle="--", linewidth=1)
+        ax.set_title(f"{spec['label']}: {spec['feature']}", loc="left", fontweight="bold")
+        ax.set_xlabel("Mean width / test-response range")
+        ax.set_ylabel("Subgroup coverage")
+        ax.grid(alpha=0.2, linestyle=":")
+        ax.set_ylim(max(0.55, panel.coverage_mean.min() - 0.04), 1.02)
+    for ax in axes[len(GROUP_SPECS):]:
+        ax.axis("off")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper center", ncol=4, frameon=False)
+    fig.suptitle("PCS-UQ fixed subgroup benchmark across 17 datasets", fontsize=18, fontweight="bold")
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -359,82 +338,47 @@ def main() -> None:
     args = parse_args()
     paths = Paths(args.data_root, args.aligned_root, args.screened_root, args.paper_results, args.output_dir, args.figure)
     paths.output_dir.mkdir(parents=True, exist_ok=True)
-
-    with paths.paper_results.open("rb") as handle:
-        paper = pickle.load(handle)
-    current_full_jobs = current_job_rows(paths, paper, headline_only=False)
-    current_full = aggregate_rows(current_full_jobs)
-    paper_full = paper_rows(paths.paper_results, headline_only=False)
-    full = pd.concat([paper_full, current_full], ignore_index=True)
-
-    current_headline = aggregate_rows(current_job_rows(paths, paper, headline_only=True))
-    paper_headline = paper_rows(paths.paper_results, headline_only=True)
-    headline = pd.concat([paper_headline, current_headline], ignore_index=True)
-
-    full.to_csv(paths.output_dir / "all_top5_subgroups.csv", index=False)
-    headline.to_csv(paths.output_dir / "paper_headline_subgroups.csv", index=False)
-    method_summary(full).to_csv(paths.output_dir / "method_summary.csv", index=False)
-    current_full_jobs.to_csv(paths.output_dir / "current_oob_job_subgroups.csv", index=False)
-    plot_headline(headline, paths.figure)
-
+    historical, substitutions = historical_rows(paths)
+    current_jobs = current_job_rows(paths)
+    current = aggregate_rows(current_jobs)
+    combined = pd.concat([historical, current], ignore_index=True)
+    summary = method_summary(combined)
+    files = {
+        "fixed_subgroups.csv": combined,
+        "current_oob_job_subgroups.csv": current_jobs,
+        "method_summary.csv": summary,
+    }
+    for name, frame in files.items():
+        frame.to_csv(paths.output_dir / name, index=False)
+    plot_results(combined, paths.figure)
     manifest = {
-        "schema_version": "pcsuq_subgroup_analysis_v1",
-        "target_coverage": TARGET,
-        "datasets": int(full["dataset"].nunique()),
+        "contract": "PCS-UQ Section 4.3 / Table S2 / Figures S1-S2: one fixed feature per dataset",
+        "datasets": len(GROUP_SPECS),
         "seeds": list(SEEDS),
-        "methods": list(METHOD_ORDER),
-        "paper_contract": {
-            "groups": "fixed labels from each dataset's bin_df.pkl",
-            "feature_selection": "the five features stored in the paper artifact (originally chosen by the paper's feature-importance workflow)",
-            "headline_group_selection": "the first two stored groups per headline feature, matching the notebook's sg_select=[0,1] for California housing",
-            "metric": "seed-level subgroup coverage and mean width divided by that seed's full test-response range, then mean and population SD over seeds",
-            "headline_datasets": PAPER_FEATURES,
+        "target_coverage": TARGET,
+        "group_specs": GROUP_SPECS,
+        "historical_gaps": {
+            "naval": "historical aggregate uses stale quantile bins rather than the paper's fixed cuts; historical Naval rows excluded",
+            "superconductor": "historical aggregate uses four stale quantile-like bins rather than the paper's two fixed bins; historical rows excluded",
+            "computer": "historical labels differ only in numeric formatting and are normalized to the same fixed intervals",
         },
-        "protocol_warning": "Historical paper methods and current aligned OOB methods are shown together but are not one common protocol. Compare subgroup behavior descriptively, not causally.",
-        "current_oob_pairing": "OOB PCS-UQ, OOB studentized, and OOB CLEAR use identical test row IDs within every dataset/seed.",
-        "source_sha256": {
-            "paper_results": sha256_file(paths.paper_results),
-        },
+        "historical_substitutions": substitutions,
+        "source_sha256": {"paper_results": sha256_file(paths.paper_results)},
         "source_sets": {
             "aligned_oob_arrays": source_set_digest(
                 [
-                    aligned_job_root(paths.aligned_root, dataset, seed)
-                    / "aligned_oob_arrays.npz"
-                    for dataset in sorted(paper)
+                    aligned_job_root(paths.aligned_root, dataset, seed) / "aligned_oob_arrays.npz"
+                    for dataset in GROUP_SPECS
                     for seed in SEEDS
                 ],
                 paths.aligned_root,
             ),
-            "screened_studentized_arrays": source_set_digest(
-                [
-                    paths.screened_root / dataset / f"seed_{seed}" / "components.npz"
-                    for dataset in sorted(paper)
-                    for seed in SEEDS
-                ],
-                paths.screened_root,
-            ),
-            "subgroup_definitions_and_responses": source_set_digest(
-                [
-                    paths.data_root / dataset / filename
-                    for dataset in sorted(paper)
-                    for filename in ("bin_df.pkl", "y.csv")
-                ],
-                paths.data_root,
-            ),
+            "studentized_components": source_set_digest(list(paths.screened_root.rglob("components.npz")), paths.screened_root),
         },
-        "output_sha256": {
-            name: sha256_file(paths.output_dir / name)
-            for name in (
-                "all_top5_subgroups.csv",
-                "paper_headline_subgroups.csv",
-                "method_summary.csv",
-                "current_oob_job_subgroups.csv",
-            )
-        },
+        "output_sha256": {name: sha256_file(paths.output_dir / name) for name in files},
     }
     (paths.output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(method_summary(full).to_string(index=False))
-    print(f"wrote {paths.output_dir} and {paths.figure}")
+    print(summary.to_string(index=False))
 
 
 if __name__ == "__main__":
